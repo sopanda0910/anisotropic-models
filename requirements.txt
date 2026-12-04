@@ -1,0 +1,10 @@
+dynesty==3.2.0
+emcee==3.1.6
+h5py==3.16.0
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+tqdm==4.70.1
+# LIMEPY (external cross-check; not on PyPI under this name):
+# pip install git+https://github.com/mgieles/limepy

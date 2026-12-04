@@ -1,0 +1,27 @@
+PASS  T1 Hernquist isotropic: rho from analytic DF                   max rel err = 3.26e-12 (tol 2e-03)
+PASS  T1 Hernquist isotropic: rho sigma_r^2 vs Jeans                 max rel err = 2.39e-03 (tol 3e-03)
+PASS  T1 Hernquist isotropic: beta = 0                               max rel err = 1.46e-13 (tol 2e-03)
+PASS  T1 Plummer isotropic: rho from analytic DF                     max rel err = 7.92e-12 (tol 2e-03)
+PASS  T1 Plummer isotropic: rho sigma_r^2 vs Jeans                   max rel err = 1.54e-03 (tol 3e-03)
+PASS  T1 Plummer isotropic: beta = 0                                 max rel err = 1.46e-13 (tol 2e-03)
+PASS  T2 Hernquist beta=1/2 (Binney 3.41): rho                       max rel err = 2.37e-12 (tol 3e-03)
+PASS  T2 Hernquist beta=1/2: beta(r) = 0.5                           max rel err = 4.33e-16 (tol 3e-03)
+PASS  T3 Hernquist beta=-1/2, OUR f1: rho                            max rel err = 3.98e-12 (tol 3e-03)
+PASS  T3 Hernquist beta=-1/2: beta(r) = -0.5                         max rel err = 2.84e-11 (tol 3e-03)
+INFO  T3 Binney (3.43) as printed reproduces rho to max rel err 9.16e-01
+PASS  T4 Eddington inversion, Hernquist                              max rel err = 4.25e-03 (tol 1e-02)
+PASS  T5 Volterra inversion, Hernquist beta=+0.0                     max rel err = 1.41e-04 (tol 2e-02)
+PASS  T5 Volterra inversion, Hernquist beta=+0.5                     max rel err = 1.48e-02 (tol 2e-02)
+PASS  T5 Volterra inversion, Hernquist beta=-0.5                     max rel err = 6.27e-03 (tol 2e-02)
+PASS  T6 Fig 3.7 sigma_los(R=0.01a), beta=+0.5 vs read-off 0.445     max rel err = 2.25e-03 (tol 5e-02)
+PASS  T6 Fig 3.7 sigma_los(R=0.01a), beta=+0.0 vs read-off 0.25      max rel err = 4.33e-03 (tol 5e-02)
+PASS  T6 Fig 3.7 sigma_los(R=0.01a), beta=-0.5 vs read-off 0.185     max rel err = 4.44e-03 (tol 5e-02)
+PASS  T7 Cuddeford-Louis Plummer alpha=+0: rho recovered             max rel err = 2.45e-05 (tol 1e-02)
+PASS  T7 Cuddeford-Louis Plummer alpha=+1: rho recovered             max rel err = 5.03e-03 (tol 1e-02)
+PASS  T7 Cuddeford-Louis Plummer alpha=-1: rho recovered             max rel err = 7.33e-03 (tol 1e-02)
+WARN  alpha=-1.0: f1 has negative values (min -1.61e-02)
+INFO  standard beta(10b): alpha=+1 -> 0.694, alpha=-1 -> -0.948
+PASS  T8 Fig 3.11 beta'(10b)=beta/(2-beta), alpha=+1 vs read-off 0.53 max rel err = 1.57e-03 (tol 3e-02)
+PASS  T8 Fig 3.11 beta'(10b)=beta/(2-beta), alpha=-1 vs read-off -0.32 max rel err = 5.24e-03 (tol 3e-02)
+
+22 passed, 0 failed

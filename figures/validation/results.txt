@@ -1,0 +1,23 @@
+PASS	T1 Hernquist isotropic: rho from analytic DF	3.256e-12	0.002
+PASS	T1 Hernquist isotropic: rho sigma_r^2 vs Jeans	2.395e-03	0.003
+PASS	T1 Hernquist isotropic: beta = 0	1.462e-13	0.002
+PASS	T1 Plummer isotropic: rho from analytic DF	7.923e-12	0.002
+PASS	T1 Plummer isotropic: rho sigma_r^2 vs Jeans	1.541e-03	0.003
+PASS	T1 Plummer isotropic: beta = 0	1.462e-13	0.002
+PASS	T2 Hernquist beta=1/2 (Binney 3.41): rho	2.374e-12	0.003
+PASS	T2 Hernquist beta=1/2: beta(r) = 0.5	4.331e-16	0.003
+PASS	T3 Hernquist beta=-1/2, OUR f1: rho	3.976e-12	0.003
+PASS	T3 Hernquist beta=-1/2: beta(r) = -0.5	2.843e-11	0.003
+INFO	T3 info: Binney (3.43) as printed, rho rel err	9.156e-01	nan
+PASS	T4 Eddington inversion, Hernquist	4.247e-03	0.01
+PASS	T5 Volterra inversion, Hernquist beta=+0.0	1.412e-04	0.02
+PASS	T5 Volterra inversion, Hernquist beta=+0.5	1.481e-02	0.02
+PASS	T5 Volterra inversion, Hernquist beta=-0.5	6.266e-03	0.02
+PASS	T6 Fig 3.7 sigma_los(R=0.01a), beta=+0.5 vs read-off 0.445	2.245e-03	0.05
+PASS	T6 Fig 3.7 sigma_los(R=0.01a), beta=+0.0 vs read-off 0.25	4.332e-03	0.05
+PASS	T6 Fig 3.7 sigma_los(R=0.01a), beta=-0.5 vs read-off 0.185	4.442e-03	0.05
+PASS	T7 Cuddeford-Louis Plummer alpha=+0: rho recovered	2.446e-05	0.01
+PASS	T7 Cuddeford-Louis Plummer alpha=+1: rho recovered	5.033e-03	0.01
+PASS	T7 Cuddeford-Louis Plummer alpha=-1: rho recovered	7.325e-03	0.01
+PASS	T8 Fig 3.11 beta'(10b)=beta/(2-beta), alpha=+1 vs read-off 0.53	1.566e-03	0.03
+PASS	T8 Fig 3.11 beta'(10b)=beta/(2-beta), alpha=-1 vs read-off -0.32	5.236e-03	0.03
