@@ -1,0 +1,19 @@
+PASS	M1 one component = single-mass King (r_t)	0.000e+00	0.0001
+PASS	M2 2 comp (0.5, 1.0), W0=5: r_t vs LIMEPY (17.68)	5.553e-05	0.001
+PASS	M2 2 comp (0.5, 1.0), W0=5: alpha_j vs LIMEPY (max rel, alpha_j > 1e-3)	1.323e-04	0.002
+PASS	M2 2 comp (0.5, 1.0), W0=5: component density shapes rho_j/rho_j(0) (max rel, all j)	1.801e-04	0.002
+PASS	M2 2 comp (0.5, 1.0), W0=5: component <v^2>_j (max rel, all j)	5.666e-05	0.002
+PASS	M3 5 comp, segregated, W0=6: r_t vs LIMEPY (1314)	1.651e-03	0.005
+PASS	M3 5 comp, segregated, W0=6: alpha_j vs LIMEPY (max rel, alpha_j > 1e-3)	3.040e-03	0.01
+PASS	M3 5 comp, segregated, W0=6: component density shapes rho_j/rho_j(0) (max rel, all j)	9.274e-03	0.02
+PASS	M3 5 comp, segregated, W0=6: component <v^2>_j (max rel, all j)	2.265e-03	0.005
+PASS	M4 2 comp, Michie ra=8 (eta=0), W0=5: r_t vs LIMEPY (20.56)	6.343e-06	0.002
+PASS	M4 2 comp, Michie ra=8 (eta=0), W0=5: alpha_j vs LIMEPY (max rel, alpha_j > 1e-3)	2.999e-05	0.002
+PASS	M4 2 comp, Michie ra=8 (eta=0), W0=5: component density shapes rho_j/rho_j(0) (max rel, all j)	3.429e-04	0.002
+PASS	M4 2 comp, Michie ra=8 (eta=0), W0=5: component <v^2>_j (max rel, all j)	1.195e-05	0.002
+PASS	M4 2 comp, Michie ra=8 (eta=0), W0=5: component beta_j(r) (max abs, all j)	2.126e-06	0.01
+PASS	M5 mass fractions match targets (max abs)	7.846e-05	0.0001
+PASS	M5 heavier components colder at the centre (monotonic <v_r^2>)	-1.289e-01	0.0
+PASS	M5 heavier components more concentrated (monotonic r_h)	0.000e+00	0.0
+PASS	M6 PDMF: white-dwarf mass fraction 0.32 in [0.15, 0.5]	0.000e+00	0.0
+PASS	M6 PDMF: MS bin masses increasing	0.000e+00	0.0

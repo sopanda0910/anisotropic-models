@@ -229,3 +229,137 @@ can hold, and whether anisotropy can mimic a central IMBH.
   respect this (THEORY §11.3). Figure: `figures/families/black_hole.png`
   (`scripts/plot_black_hole.py`).
 * Started the 15-cluster qualitative survey (agent): docs/SURVEY.md, figures/survey/.
+
+### 2026-12-04 — Items 1 & 2: rotation–dispersion consistency, observable layer
+* Finding that triggered this: in 47 Tuc sigma_T/sigma_R ~ 0.90 *about the rotating mean*, but
+  sqrt(sigma_T^2 + <v_T>^2)/sigma_R ~ 1.10-1.20 (total tangential motion exceeds radial). NGC 6752
+  (no rotation) unaffected. The kappa-tanh family cannot raise the total ratio above 1.
+* Built `gcdf/observe.py` (THEORY §12.1): predicts exactly what the pipeline measures (annulus
+  dispersions about the annulus mean, LOS profile, LOS sinusoid amplitude), physical scaling
+  (r0 [arcmin], v0 [km/s], d [kpc]; PM vs LOS gives a kinematic distance), `load_profiles`,
+  binned chi^2 with 2% floor, `fit_scales`.
+* New families (THEORY §10.3-10.4): rigid rotator f_King(eps + omega Lz) (closed-form even part
+  T.26) and differential rotator f_King(eps + omega Lz/(1+(Lz/L1)^2)) (Varri & Bertin 2012;
+  tabulated even part). Both are flattened: kinematics now computed from the full
+  f(E, L, Lz) in the spherical potential (monopole approximation, `gcdf/axisym.py`, T.29).
+  Using spherical even-part moments with the full streaming was wrong (negative dispersions).
+* Validation `tests/validate_observe.py`: 20/20 (closed forms, brute-force 3-D integrals,
+  Monte Carlo of annulus measurements at 35 deg inclination, scale recovery, axisym = spherical
+  where both exact).
+* 47 Tuc qualitative scan (`scripts/rotation_anisotropy_check.py`, coarse grid, 7 binned datasets,
+  108 points; data/interim/NGC104_rotation_families.csv, figures/observe/NGC104_rotation_families.png):
+  - Best chi2 ~ 1000/108 for both King+tanh and differential+CL-radial: no family fits yet.
+  - Differential rotation reproduces the shape of the rotation curve (Gaia <v_T> chi2 123 vs
+    642 for tanh) and gives ellipticity ~0.13 at r_h (observed ~0.09), but its outskirts become
+    too radial about the mean.
+  - No model reaches the observed total ratio ~1.13 flat over 3.6-20'; models peak at ~1.07.
+    Data sigma_T about the mean stays high out to 40' (ratio -> 1), models fall to ~0.7.
+  - Every family pulls the distance to ~4.07 kpc vs the prior 4.52 +- 0.09: a PM-vs-LOS scale
+    tension of ~10%. Suspected cause: tracer mass mismatch (LOS = giants, HST/Gaia PMs include
+    lower-mass MS stars) -> mass segregation / partial energy equipartition (item 5). Must be
+    resolved before quantitative anisotropy claims.
+
+### 2026-12-04 — 15-cluster qualitative survey (docs/SURVEY.md, figures/survey/) and what it implies
+Sample: 15 clusters (NGC 104, 6752, 6121, 6397, 5139, 6656, 5904, 3201, 6809, 288, 6218, 6254, 362,
+7099, 7078); no fitting. omega Cen has no HST (not in HACKS); NGC 3201 Gaia cone 0.6 deg.
+Robust features:
+1. Cores isotropic inside 0.5 r_h in all 14 HST clusters (sigma_T/sigma_R 0.98-1.04).
+2. Strong rotators (47 Tuc, M15, M5, omega Cen; v/sigma 0.5-0.7) are also the flattest (eps 0.09-0.15);
+   rotation peaks at ~1.2-2 r_h and falls ~R^-1; PM and LOS rotation agree.
+3. Most apparent radial anisotropy beyond r_h is rotation: with <v_T> included the total ratio is
+   1.13 (47 Tuc, M5), ~1.0-1.09 (omega Cen, M22). Genuine radial bias survives in NGC 3201 (6 sigma),
+   NGC 6752 (3.6 sigma), M15 outskirts (3.5 sigma), NGC 6397 (2.8 sigma). M4, M55 tangential.
+   Grouped: core-collapsed clusters radial outside r_h; concentrated/extended-core groups tangential
+   in total.
+4. Outer sigma falls ~R^-0.5 to 0.4-0.6 r_t, well above isotropic King (g=1) at catalogue
+   concentration (reference W0 not fitted: caveat).
+5. Faint stars 3-10% hotter than bright ones (mass segregation / partial equipartition); M15 LOS
+   sigma 5-15% below PM sigma; 47 Tuc fits pull d to 4.07 vs 4.52 kpc (same symptom).
+6. No central sigma rise (excludes >~15% rise at 2-17"); a 0.5% BH (r_infl 1-10") is untestable
+   with these data.
+Implications for modelling priorities (proposed to user):
+  (a) multi-mass (mass-dependent sigma) is needed before any anisotropy/distance claim;
+  (b) outskirts: free truncation g (Wilson-like g ~ 1.5-2), potential escapers, then DM;
+  (c) rotators: differential rotator (flattened) + beta(E)-CL allowing tangential outer alpha;
+  (d) OM ruled out (beta -> 1 never seen); Michie only as baseline; BH deprioritised (needs MUSE).
+
+
+### 2026-12-04 — Multi-mass models (Phase 2, priority (a))
+Code: gcdf/multimass.py (solve_multimass: composite DF sum_j f_j in the unchanged Mode II solver,
+LIMEPY conventions s_j^2 = mu_j^-2delta, r_a,j = r_a mu_j^eta, alpha_j iteration; ComponentView
+gives each mass component's kinematics in the total potential), gcdf/massfunction.py
+(present-day MF: 5 MS bins, 3 WD bins, NS; crude mass-luminosity relation for tracer masses),
+gcdf/observe.py (tracer tags gaia / hst_bright / hst_faint / los; chi2 accepts one curve set per
+tracer). THEORY §14.
+Validation: tests/validate_multimass.py 19/19 vs LIMEPY (2 components <= 1.3e-4; strongly
+segregated 5 components <= 0.9% in density shapes, 0.2% in <v^2>; Michie beta_j(r) 2e-6).
+First test, 47 Tuc (scripts/multimass_check.py; data/interim/NGC104_multimass_check.csv,
+figures/observe/NGC104_multimass_check.png), King + tanh rotation, free (r0, v0, d):
+  - single-mass best W0 8.5: chi2 1153/132, d = 4.03 kpc
+  - multi-mass (delta = 1/2) best W0 6: chi2 1956/132, d = 4.06 kpc
+  Tracer masses: LOS giants 0.85, HST bright 0.78, Gaia 0.70, HST faint 0.63 M_sun.
+Conclusions:
+  1. Mass segregation does NOT remove the distance tension (4.03 -> 4.06 vs 4.52). The tracers
+     differ too little in mass (0.63-0.85) for a ~10% sigma difference between LOS and PM
+     samples without also splitting HST bright and faint by more than observed.
+  2. delta = 1/2 over-predicts the mass dependence in the 47 Tuc core: the model makes HST
+     bright stars ~10% colder than faint; the data show <~4%. delta (degree of equipartition)
+     must be a free parameter, probably ~0.1-0.2.
+  3. The tension is a core PM-vs-LOS ratio. Kinematic distances for 47 Tuc below the photometric
+     one are known in the literature (e.g. Watkins et al. 2015 ~4.15 kpc; to verify). Remaining
+     candidates: PM systematics, LOS sample/binaries, catalogue distance. Not a modelling gap we
+     can close with the DF; treat d as free (with a widened prior) in fits and report it.
+  4. The Gaia sigma_R shape mismatch at 4-20' persists in both: outskirts/anisotropy (priority b, c).
+Next: delta free in fits; outskirts (free g, escapers).
+
+### 2026-12-04 — Step back: star-level Gaia + population context (docs/GAIA_QUALITATIVE.md, docs/POPULATION.md)
+Why: avoid designing models around a few binned moments of a small sample.
+Star-level Gaia (15 clusters, membership-robust mixture fits, errors deconvolved, x1.3 tested):
+  - v_R distributions flat-topped like isotropic King everywhere measured (11 clusters); strong
+    radial Michie/OM excluded by shapes as well as ratios. kappa_T - kappa_R confirms SURVEY
+    anisotropy signs independently (radial: NGC 3201, 6752 outskirts; tangential: M4, omega Cen).
+  - Rotation is SKEWED: h3(v_T) ~ -0.2 (47 Tuc), -0.1..-0.2 (omega Cen, M5, M22); the tanh
+    rotating King gives -0.03..-0.06. Not yet checked: the inclined differential rotator.
+  - 2-10% of members at 0.3-0.4 r_t above the critical (Jacobi) energy -> potential escapers;
+    no unbound population detected.
+  - Gaia-only mass dependence eta ~ 0.15-0.35 inside 3 r_h (NGC 6397, M4, NGC 6752).
+  - Nulls: no ellipsoid tilt, no <v_R>, no PA dependence (except omega Cen 2%). Flattening aligned
+    with rotation (not tidal), except NGC 3201 outer elongation (marginal).
+  - G<19 member density falls below King(catalogue r_c, r_t) beyond ~0.3 r_t in most clusters.
+    Caveat (mine): G<19 tracers are heavier than average -> mass segregation alone shrinks their
+    extent; also catalogue r_t is itself a model output. Test with multi-mass tracer profiles
+    before concluding "truncation at 0.5 r_J".
+Population (167 clusters, Baumgardt/Harris/de Boer/Vasiliev catalogues):
+  - Sample = nearby, massive, compact; representative of the ~35 Gaia-feasible clusters except
+    nearer. Missing: low-mass, Roche-filling, dynamically old/depleted clusters.
+  - de Boer 2019 truncation g median 1.6 (only 19% < 1); equipartition eta_c ~ 0.35, eta_h ~ 0.1;
+    rotation correlates with flattening; MF slope with dynamical age.
+  - Hint (exploratory, 10 slow rotators, ~80 correlations tried): anisotropy sign tracks Roche
+    filling (compact -> radial, filling -> tangential).
+  - Recommended additions: M3, M13, NGC 4372, M107, M71, NGC 6362, NGC 2808, M2 (then M92,
+    NGC 6352, NGC 6144, M68, NGC 6723).
+
+### 2026-12-04 — Extended sample (28 clusters), skewed rotation, per-star likelihood
+Sample extension (agent; docs/DATA.md §16, docs/SURVEY.md §8, figures/survey_ext/, gaia_qual_ext/):
+  M3, M13, NGC 4372, M107, M71, NGC 6362, NGC 2808, M2 + M92, NGC 6352, NGC 6144, M68, NGC 6723.
+  Original 15 reproduce byte-identically. Pre-registered test of "anisotropy tracks Roche
+  filling among slow rotators": new clusters alone rho = +0.65 (p = 0.04, N = 10); all 20 slow
+  rotators rho = +0.68 (p = 0.001). Exceptions M13 (radial at middling filling), M71. Edge-on
+  rotators (NGC 2808, M13) can masquerade as slow. M2, M3 isotropic once rotation included.
+  Flat-topped v_R, escapers (1-7%), steep outskirts confirmed; h3 not independently confirmed.
+Rotation skew (agent; THEORY §15-16, gcdf/rotframe.py, figures/rotation_skew/):
+  Only the rotating-frame family with energy-dependent Omega, f(E - Omega(eps) L_z, ...),
+  Omega = Omega0 (eps/W0)^p, p ~ 1.5-2, gets h3 ~ -0.2 with a flat rotation curve (bound
+  stars rotate, fast wings do not). tanh short by ~2x (earlier face-on comparison unfair);
+  step-like odd parts skew the wrong way; two-component rotators go bimodal. Open: kappa_T
+  too low, ellipticity too small. tanh retired as the explanation of the skew.
+Per-star likelihood (THEORY §12.2; gcdf/vdf.py, gcdf/likelihood.py, scripts/fit_star.py):
+  - Projected VDF tables P(v_R, v_T, v_z | R) (T.35), checked vs gcdf.project to <= 7e-4.
+  - Per-star mixture (T.36) with full error covariance, fitted error scales, field model
+    rebuilt from the XD fit minus cluster-like components (NGC 288 had a sigma ~0.15 mas/yr
+    "field" Gaussian on the cluster PM, which would eat the wings).
+  - Star counts with astrometric completeness c(R) (T.37), only where c >= 0.5.
+  - Mocks: scales and error scales recovered (Gaia s 1.17-1.20 vs 1.2; r0 within 2% with
+    counts); true W0 preferred over W0 +- 1 by Delta lnL 3.7-29 (2 mocks).
+  - Fit cost ~5 min per model shape (L-BFGS-B over 7 scales); parallel over the shape grid.
+  First real fit running: NGC 288 King W0 = 3-8.

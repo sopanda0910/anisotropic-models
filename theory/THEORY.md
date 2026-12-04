@@ -667,6 +667,87 @@ mass. Validation O5 recovers (r₀, v₀, d) from a noiseless mock to ≤ 4×10�
 sign. Bins beyond 0.5 r_t (escapers, tides) are dropped. The per-star likelihood (T.21)
 replaces this once a family is chosen.
 
+### 12.2 The per-star likelihood as implemented (`gcdf/vdf.py`, `gcdf/likelihood.py`)
+
+**Why switch from binned χ².** A binned σ profile keeps only the second moment of the
+velocities in each ring. The star-level Gaia analysis (docs/GAIA_QUALITATIVE.md) showed that
+the *shape* of the velocity distributions (how flat-topped or peaked, how lopsided) carries
+independent information about anisotropy, and it is exactly what separates anisotropy from
+the distance and from mis-estimated measurement errors. A likelihood built star by star uses
+all of it, needs no binning choices, handles each star's own errors and membership, and lets
+the error scale of each dataset be fitted rather than assumed.
+
+**Step 1: what the model predicts at one projected radius.** At projected radius R the model
+predicts a full distribution of the three observable velocity components: (v_R, v_T) in the
+plane of the sky (radial and tangential relative to the cluster centre) and v_z along the line
+of sight. It is the DF integrated along the line of sight:
+
+  P(v_R, v_T, v_z | R) = (1/Σ(R)) ∫ dz f(E, L),
+  E = |v|²/2 + Φ(√(R² + z²)),   L² = (R² + z²) v_T² + (z v_R − R v_z)²,           (T.35)
+
+(for a star at sky position (R, 0) and depth z; L follows from L = r × v). We tabulate it on a
+regular 3D velocity grid (33 cells per axis, spanning ± the local escape speed) at ~36 radii.
+Summing over v_z gives the proper-motion distribution, summing over (v_R, v_T) gives the
+line-of-sight distribution, and the normalisation Σ(R) is the projected density. Check: the
+second moments of the tables reproduce the existing projection code (`gcdf/project.py`) to
+≤7×10⁻⁴ for King, Michie and tangential Cuddeford–Louis models; a table takes ~0.3–1.3 s.
+
+**Step 2: one star.** A star at R_i with measured velocity u_i (mas/yr or km/s) and error
+covariance C_i is either a cluster member or a field star:
+
+  L_i = η · p_cl(u_i | R_i) + (1 − η) · p_field(u_i),                                   (T.36)
+  p_cl(u | R) = ∫ P(v | R/r₀) N(u − v/k; s² C_i + f² I) dv.
+
+* k converts model velocities to the data's units: k = 4.7405 d / v₀ for PMs, 1/v₀ for LOS.
+  The scales are r₀ (arcmin per model length), v₀ (km/s per model velocity) and the distance d.
+* s and f are the dataset's error scale and floor (s is fitted: Gaia errors may be
+  underestimated). The full 2D covariance, including the correlation between the R and T
+  errors (median |ρ| ≈ 0.3 in Gaia), is used: each grid cell acts as a small Gaussian of the
+  cell's own variance (width²/12), so the convolution stays exact to second order even when
+  the measurement errors are smaller than a cell.
+* p_field: for Gaia, the field-star PM mixture from the membership step (docs/DATA.md §4),
+  convolved with the star's (scaled) errors. **Field components that sit on the cluster's own
+  PM with dispersions < 0.5 mas/yr are removed**: in NGC 288 the membership fit had put a
+  narrow "field" Gaussian right on the cluster (σ = 0.13–0.19 mas/yr), which would absorb the
+  cluster's high-velocity wings — precisely the stars that test the DF. For HST, a broad
+  Gaussian; for LOS, a 40 km/s Gaussian around the systemic velocity (catches binaries and
+  interlopers beyond the escape speed).
+* η, the cluster fraction, is *not* fixed by a prior membership cut. It is either maximised
+  separately in each spatial cell at every evaluation (velocity-only mode), or replaced by
+  the star counts (Step 3).
+
+**Step 3: star counts (positions).** Kinematics alone constrain the cluster's size scale
+r₀ only loosely (in mocks ±10%). The positions of the Gaia stars add the projected density.
+Treating the stars as a Poisson process with intensity N Σ̂(R) c(R) (cluster) + n c(R)
+(field), the extended likelihood is
+
+  ln 𝓛 = Σ_i ln[ N Σ̂(R_i) p_cl,i + n p_field,i ] − N ∫ Σ̂ c dA − n ∫ c dA,               (T.37)
+
+with Σ̂ the model's normalised surface density, N and n the cluster and field numbers (both
+maximised exactly at each evaluation), and c(R) the astrometric completeness: the fraction of
+all Gaia sources with G < 19 at radius R that pass the quality cuts. The parallax cut is not
+part of c, because it removes foreground field stars, not members; that only rescales n. Only
+radii where c ≥ 0.5 are used (detection itself fails in crowded cores, which c cannot see);
+HST covers the centre.
+
+**Step 4: fitting.** The model shape (W₀, anisotropy, …) fixes the tables. For each shape, the
+scales and nuisances (r₀, v₀, d, the error scales, the LOS zero point) are optimised by
+L-BFGS-B; the membership fractions or counts are maximised exactly inside every evaluation
+(Newton's method on a concave function), so the profile likelihood is smooth. The distance has
+the catalogue prior (σ at least 2%). Mock tests: catalogues drawn from a known model, with the
+real stars' positions and errors (`mock_like`, `mock_positions`).
+
+**Known limitations (to be lifted):**
+* Spherical, non-rotating models only. An inclined rotator's distribution depends on position
+  angle as well as R; tables over (R, PA) are the planned extension.
+* One tracer mass per dataset. Multi-mass models will use each star's own mass from its
+  magnitude.
+* Stars beyond the model's tidal radius can only be field stars. Real escapers (THEORY §16,
+  docs/GAIA_QUALITATIVE.md) will therefore pull r_t outwards until an escaper term is added;
+  for now fits use R < 0.5 r_t (catalogue).
+* LOS and PM measurements of the same star are treated as independent (product of the 1D and
+  2D marginals rather than the 3D joint distribution).
+
 ---
 
 ## 13. Why combine Gaia, HST and MUSE
@@ -679,3 +760,334 @@ replaces this once a family is chosen.
 
 Together they give 3D kinematics from the centre to the tidal radius. That is needed to
 separate β(r) from M(r), dark matter and an IMBH.
+
+---
+
+## 14. Multi-mass models: mass segregation and partial energy equipartition
+
+**Why (survey, 2026-12-04).** In every cluster with HST data, faint (lower-mass) stars are
+3–10% hotter than bright ones. In M15 the LOS dispersion (giants) is 5–15% below the PM
+dispersion. In 47 Tuc, single-mass fits pull the kinematic distance to 4.07 kpc, against
+4.52 ± 0.09. All three are signs that different tracers have different kinematics because
+they have different masses. The anisotropy enters through the ratio of PM to LOS
+dispersions, and so does the distance, so a single-mass model confuses mass segregation
+with anisotropy. This has to be modelled before any anisotropy claim.
+
+### 14.1 Model (`gcdf/multimass.py`), LIMEPY conventions (Gieles & Zocchi 2015)
+
+Components j with stellar mass m_j and total mass M_j share one potential. Each has the same
+form of DF in a scaled energy:
+
+  f_j(E, L) = c_j f₁(E/s_j²) h_j(E, L),   s_j² = μ_j^{−2δ},   μ_j = m_j/m̄,   m̄ = ΣM_j/ΣN_j.   (T.30)
+
+δ = ½ by default: heavier stars are colder, and the shared potential makes them more
+concentrated. Their effective central depth is W₀/s_j² = W₀ μ_j. Michie anisotropy radii scale
+as r_a,j = r_a μ_j^η (GZ15 eq. 25), with the factor exp(−L²/(2r_a,j² s_j²)). Any of our
+anisotropy factors can be given per component.
+
+The density is linear in f, so the model is the ordinary Mode II integration with the
+composite DF f = Σ f_j. The amplitudes c_j fix the central density fractions α_j (Σα_j = 1,
+total ρ(0) = 9/(4π), so r₀ = 1 for the mean-mass scale s = 1). The α_j are iterated as in
+LIMEPY:
+
+  α_j ← α_j (M_j,target / M_j,model)^{1/2},  renormalised,                                (T.31)
+
+until the mean-square mass-fraction error is < 10⁻¹⁰. The first iterations use a coarse
+integration step, and the last few use full resolution. Strongly segregated models, with
+heavy remnants at W₀μ_j ≳ 20, are very sensitive to the fractions, hence the tight tolerance.
+
+Each observed tracer uses the component (interpolated in ln m between the two nearest bins)
+at its own mean stellar mass, moving in the *total* potential.
+
+### 14.2 Mass function and tracer masses (`gcdf/massfunction.py`)
+
+* Present-day MF: main sequence dN/dm ∝ m^{−a_low} (0.1–0.5) and m^{−a_high} (0.5–m_TO), in bins
+  with edges 0.1, 0.3, 0.5, 0.65, 0.75, m_TO = 0.85, so that each tracer has its own bin.
+  Remnants come from a Kroupa IMF (slope 2.3), matched to the MS at m_TO. White dwarfs use
+  m_WD = 0.109 m_i + 0.394 (Kalirai et al. 2008). Neutron stars are 1.4 M☉ with retention
+  f_NS (default 0.05); black holes have retention f_BH (default 0). The slopes and retention
+  fractions are fit parameters, since the present-day MF of an evolved cluster is flattened
+  by escapers. With the defaults, white dwarfs carry ≈ 32% of the mass.
+* Tracer masses: the sample mean of m(M) = m_TO − 0.085(M − 4.0) below the turn-off, and m_TO
+  above it. M is the absolute magnitude (F606W for HST, G for Gaia and LOS stars); extinction
+  is neglected. For 47 Tuc: LOS giants 0.85, HST bright 0.78, Gaia 0.70, HST faint 0.63 M☉.
+  This is a placeholder for isochrone-based masses.
+
+### 14.3 Validation (`tests/validate_multimass.py`)
+
+Against LIMEPY:
+* one component reproduces the single-mass King model;
+* two components agree to ≤ 5×10⁻⁴ in r_t, α_j, component densities and ⟨v²⟩_j;
+* a strongly segregated five-component model agrees to ≤ 1% in density shapes, 0.2% in
+  ⟨v²⟩_j and 0.2% in r_t;
+* the Michie-anisotropic multi-mass model matches β_j(r).
+
+Also checked: heavier components are colder and more concentrated.
+
+---
+
+## 15. Skewed rotation: which rotating DFs make the proper-motion distribution lopsided?
+
+Code: `gcdf/rotframe.py` (new; the rotating-frame family and an exact sampler for any
+f(E, L, L_z)), `scripts/rotation_skew_check.py` (`validate`, `run`, `figs`). Outputs are in
+`figures/rotation_skew/`: `model_curves.csv` (all model curves), `summary.csv` (averages
+over 1.5–8 R_h), `families_i35.png`, `families_i0.png`, `h3_kappa_plane.png`,
+`data_rotators.png` and `validation.txt`.
+
+### 15.1 What h₃ measures, and what the data say
+
+In each ring the tangential proper motions v_T form a one-dimensional velocity distribution.
+Its mean is the rotation and its width is σ_T. **h₃** is the coefficient of the third Hermite
+term in a Gram–Charlier fit (docs/GAIA_QUALITATIVE.md §2). It measures *lopsidedness*: the
+skewness is ≈ √6 h₃, so h₃ = −0.2 means a skewness of about −0.5. We always quote
+h₃ · sign⟨v_T⟩. Negative values mean the distribution has a steep edge on the side of the
+rotation and a long tail towards slow and counter-rotating stars.
+
+In 47 Tuc, between 1.8 and 8 r_h, the Gaia DR4 rings give:
+* h₃ · sign⟨v_T⟩ = −0.23 (rings range from −0.17 to −0.33, each ±0.015);
+* ⟨v_T⟩/σ_R = 0.64, nearly flat (0.73 → 0.60 between 1.8 and 5.5 r_h);
+* σ_T/σ_R = 0.92 about the mean, and √(σ_T² + ⟨v_T⟩²)/σ_R = 1.12;
+* κ_T = +0.13, κ_R = −0.35, so κ_T − κ_R = +0.47 (κ is the generalized-Gaussian excess
+  kurtosis).
+
+ω Cen, M5 and M22 have h₃ ≈ −0.10 to −0.15 with κ_T − κ_R ≈ +0.3 to +0.45. The null test,
+h₃(v_R), is ≈ 0 in both the data and every model.
+
+### 15.2 Method (a capability check, not a fit)
+
+* Every family is built at W₀ = 8.5 (King r_t/R_h ≈ 12.6). The rotation axis is inclined at
+  i = 35° to the line of sight (47 Tuc's value from comparing LOS and PM rotation). Results are
+  also given at 0° (face-on) and 90°.
+* Each model has **one** amplitude parameter (κ, ω, u_max, Ω₀ or the cold component's κ). It
+  is set by least squares so that ⟨v_T⟩/σ_R at 35° matches 47 Tuc's six rings between 1.8 and
+  5.5 r_h. Everything else is a prediction. Radii are in units of the model's projected
+  half-mass radius R_h.
+* **Sampling** (`sample_full`). Draw (x, v) from the spherical orientation average f_even.
+  Keep each star with probability ∝ f_sym/f_even, where f_sym is the part of f that is even in
+  L_z. Then choose the sign of L_z with P(+) = f(+|L_z|)/[f(+|L_z|) + f(−|L_z|)], by reversing
+  v_φ. This is exact for any f(E, L, L_z) in the monopole approximation.
+  * The rejection step is needed for the rigid, differential and rotating-frame families. Their
+    even part depends on L_z², so they are flattened, and assigning the sign alone would
+    sample a different, rounder DF.
+  * For κ-tanh the weight is identically 1.
+* **Validation** (`validation.txt`):
+  * ⟨v_φ⟩(r, θ) from the samples agrees with the exact axisymmetric moments (`gcdf.axisym`)
+    within 2.2σ in narrow (r, θ) cells, for rigid, differential, sharp-tanh and Ω(ε) models.
+  * The ratio of stars in equatorial and polar bands matches to ≈ 1%.
+  * Projected ⟨v_T⟩/σ_R and σ_T/σ_R agree with ShapeCurves to ≤ 0.03.
+  * The new orientation-average tabulator reproduces T.26 (median 5×10⁻⁶, max 4×10⁻³).
+* **Measurement.** 10⁶ stars per model (2×10⁶ for rigid and the King + tanh models at
+  L0 ≤ 1 R_h), in rings of width 1.31 in R. Within each ring the PMs are rescaled to the ring's
+  median radius exactly as the data were. Then, with the same estimators as for the data
+  (no errors): Gram–Charlier ML for h₃ (4×10⁴ stars per ring, statistical error ≈ 0.012) and
+  generalized-Gaussian ML for κ. LOS amplitude A/s_rot, ellipticity and the total ratio come
+  from the exact projected moments (ShapeCurves, axisym).
+
+### 15.3 Results (i = 35°, averages over 1.5–8 R_h; `summary.csv`)
+
+| family | ⟨v_T⟩/σ_R (shape) | σ_T/σ_R | total | h₃ | κ_T | κ_T−κ_R |
+|---|---|---|---|---|---|---|
+| **47 Tuc** | 0.64 (flat, slope −0.13) | 0.92 | 1.12 | **−0.23** | +0.13 | +0.47 |
+| 1. King + κ tanh(L_z/L₀), L₀ = 0.01–0.3 R_hσ (κ ≈ 0.95) | 0.66 (flat) | 0.75 | 1.00 | −0.05 | −0.05…+0.06 | +0.43…+0.54 |
+| 1. same, L₀ = 1 / 3 R_hσ (κ = 1, under-rotates) | 0.59 / 0.36 | 0.80 / 0.93 | 1.00 | −0.08 / −0.12 | −0.24 / −0.37 | +0.24 / +0.12 |
+| 0. GAIA_QUALITATIVE reference (W₀=7, κ=0.9, L₀=0.5 r_half) | 0.59 | 0.80 | 1.00 | −0.11 | +0.02 | +0.50 |
+| 2. rigid rotator f_K(ε+ωL_z) | 0.76 (rises 0.36 → 0.97) | 0.86 | 1.18 | −0.16 (to −0.30 at 6 R_h) | −0.52 | −0.01 |
+| 3. differential, L₁ = 0.3 / 1 R_hσ | 0.67 / 0.70 (flat) | 0.64 / 0.70 | 0.93 / 0.99 | −0.02 / −0.06 | −0.04 / −0.24 | +0.54 / +0.35 |
+| 4. rotating frame, Michie f(E_J, L), rigid Ω | 0.74 (rising) | 0.71 | 1.03 | −0.04 | −0.36 | +0.20 |
+| 4. rotating frame, tangential CL(E_J), rigid Ω | 0.47 (rising; r_t/R_h = 5) | 1.03 | 1.15 | −0.20 | −0.84 | −0.21 |
+| 4. rotating frame, Ω(L_z) differential × Michie | 0.66 (flat) | 0.63 | 0.92 | −0.01 | +0.01 | +0.59 |
+| **4. rotating frame, Ω(ε) = Ω₀(ε/W₀)^p, King, p = 1** | 0.68 (flat) | 0.86 | 1.09 | −0.16 | −0.33 | +0.11 |
+| **  p = 1.5** | 0.67 (flat) | 0.84 | 1.07 | −0.17 | −0.17 | +0.27 |
+| **  p = 1.75** | 0.69 (falls 0.86 → 0.35) | 0.84 | 1.10 | −0.18 | −0.06 | +0.38 |
+| **  p = 2** | 0.58 (falls 0.91 → 0.46) | 0.89 | 1.08 | −0.20 | −0.01 (+0.15…+0.37 inside 3 R_h) | +0.40 |
+| 4. Ω(ε), p = 2, × Michie r_a = 20 | 0.62 (falls) | 0.72 | 0.96 | −0.09 | +0.12 | +0.41 |
+| 5. hot King + cold all-prograde component, f = 0.2–0.4 | 0.05–0.21 (cannot reach 0.64) | 0.98 | 1.00 | −0.03…−0.13 | −0.4…−0.5 | 0.0…+0.13 |
+| 5. hot King + cold rigid rotator, f = 0.2–0.4 | 0.57–0.66 (rising) | 1.05–1.19 | 1.25–1.33 | −0.34…−0.38 | −0.37…−0.79 | −0.3…+0.15 |
+
+Face-on (i = 0°):
+* κ-tanh with a sharp odd part has h₃ = **+0.17** (the opposite sign).
+* The GAIA_QUALITATIVE reference has h₃ = −0.02 and κ_T = +0.45.
+* The rigid and Ω(ε) models stay negative (−0.12 and −0.02 to −0.17).
+
+Every model has h₃(v_R) within ±0.01 of zero.
+
+Notes on the two-component rows:
+* In the toys with a cold rigid component, the Gram–Charlier fit hits its |h₃| ≤ 0.6 bound in
+  some rings.
+* The cold component follows the multi-mass s_j² = T_c/T_h scaling, so it is more centrally
+  concentrated. For the all-prograde version this leaves too few cold stars beyond 1.5 R_h to
+  carry the observed rotation, even at κ = 1.
+
+### 15.4 Why: where the skew comes from
+
+Three separate mechanisms produce h₃ ≠ 0:
+
+1. **Mixing along the line of sight and around the ring.** Stars at different depths, and at
+   different position angles in the ring, have different mean v_T.
+   * Face-on, a ring whose depth-mixed mean rotation is slower than at the midplane gives a
+     mild tail towards slow motion (the GAIA_QUALITATIVE reference: −0.02 to −0.05).
+   * At i = 35° the PM rotation also varies with position angle between ≈ V cos i and V. The
+     ring then mixes a range of means, which gives h₃ ≈ −0.05 to −0.11 for the κ-tanh family
+     (about −0.1 for the gentle tanh). This part is purely geometric, and it is about half of
+     the observed value at most.
+2. **The shape of the odd part, i.e. which stars rotate.** At a fixed point:
+   * A gentle bias f_even[1 + κ x] only shifts a symmetric distribution: h₃ ≈ 0.
+   * A step-like odd part (sign(L_z), small L₀) makes nearly *all* stars prograde. That is a
+     half-distribution with a steep retrograde edge, and its skew is **positive**. This is why
+     the sharp tanh is +0.17 face-on and only −0.06 at 35°.
+   * So "steepening the odd function", suggested in GAIA_QUALITATIVE, goes the wrong way.
+   * Negative skew needs the opposite: the **slow, bound core** of the velocity distribution
+     carries the rotation, while the **fast wings do not rotate**. The wings then form a nearly
+     symmetric pedestal centred on zero, which shows up as a tail towards slow and retrograde
+     motion. The same structure peaks the distribution (κ_T ↑).
+   * The Ω(ε) rotating-frame family does exactly this: bound stars (large ε) spin at Ω₀ and
+     loosely bound ones at ≈ 0. A larger p means a sharper contrast, so h₃ becomes more
+     negative and κ_T higher.
+3. **The truncation of a rotating-frame DF.** For f(E_J) with E_J = E − ΩL_z, the
+   rotating-frame energy cut is a sphere in velocity centred on the mean rotation, which on
+   its own is symmetric. However, the model also requires E < E_max (bound in the inertial
+   frame), and that sphere is centred on v = 0. Where the rotation speed is a sizeable fraction
+   of the escape speed, this second cut trims the fast prograde side. The result is a steep
+   prograde edge and a retrograde tail.
+   * This gives the rigid rotator h₃ ≈ −0.15 to −0.30 beyond 3 R_h, even face-on. It grows
+     with v/σ, so it rises outwards with the rigid rotation curve.
+   * Because both sides are truncated, the distribution is flat-topped (κ_T ≈ −0.5).
+   * The tangential CL(E_J) and the cold-rigid two-component toys are extreme versions:
+     skewed, but very flat-topped or bimodal (κ_T −0.4 to −0.8).
+
+A two-population mixture is not automatically peaked. If the rotating component is cold and
+its mean is offset by more than its own dispersion, v_T becomes **bimodal** (κ < 0). This is
+what the two-component toys with a cold rigid component show: h₃ is too strongly negative,
+κ_T is too low, σ_T/σ_R > 1 and the rotation curve rises. Positive κ_T together with negative
+h₃ needs a *continuous* gradient of rotation with binding energy, not two separate groups.
+
+### 15.5 The rotating-frame family f(E_J, L) and its relation to f(E, L, L_z)
+
+  f(E, L, L_z) = f₁(E_J) h₀(E_J, L) · Θ(E_max − E) Θ(E_max − E_J),   E_J = E − u(E, L, L_z),     (T.33)
+
+with u = ΩL_z (rigid; for h₀ = 1 this is §10.3, T.25), u = ΩL_z/(1+(L_z/L₁)²) (T.28) or
+u = Ω(ε) L_z (energy-dependent spin, Ω(ε) = Ω₀(ε/W₀)^p).
+
+The idea: take a non-rotating anisotropic DF and view it from a frame rotating at Ω. Every
+choice of u is a function of the integrals of the spherical potential, so (T.33) is simply a
+physically motivated sub-family of f(E, L, L_z). It is not a new class of model. Its even part
+is not spherical (it is flattened at O(u²)), so:
+* the potential is solved from its orientation average (`orientation_average_h`, then
+  `solve_rotframe`);
+* the kinematics are computed from the full f (axisym, T.29).
+
+What the frame adds physically:
+1. Rotation comes with extra tangential *total* energy. The total ratio is 1.07–1.10, against
+   1.00 for κ-tanh and 1.12 in the data. This is the §10.3 point.
+2. The inertial cut produces a built-in prograde edge (mechanism 3).
+
+Ω(ε) lets the rotation be carried mainly by the bound stars, which is mechanism 2.
+
+The anisotropic versions do not help:
+* Michie × rotating frame lowers σ_T/σ_R about the mean (0.71) below 47 Tuc's 0.92, and
+  kills h₃.
+* Tangential CL(E_J) truncates at r_t ≈ 5 R_h, too small, and is far too flat-topped.
+
+### 15.6 Answer and recommendation
+
+* **No family reproduces all of 47 Tuc at once.** The closest is the **rotating-frame DF with
+  an energy-dependent spin, Ω(ε) = Ω₀(ε/W₀)^p with p ≈ 1.5–2**. It gets at the same time:
+  * h₃ = −0.17 to −0.20 (observed −0.23; individual rings reach −0.23);
+  * the flat rotation curve at p = 1.5;
+  * σ_T/σ_R about the mean = 0.84–0.89 (0.92 observed);
+  * total ratio 1.07–1.10 (1.12 observed);
+  * κ_T − κ_R = +0.27 to +0.40 (+0.47 observed);
+  * LOS A/s_rot ≈ 0.4–0.5 (47 Tuc 0.4–0.6).
+* What is still missing:
+  * κ_T itself is −0.17 to −0.01, against +0.13 observed. Part of this is a ≈ 0.1 baseline
+    offset that also appears in κ_R (−0.43 in the model, −0.35 in the data).
+  * Larger p, which gives higher κ_T and more negative h₃, makes the rotation curve fall too
+    steeply.
+  * Ellipticity is ≈ 0.025, too round compared with the observed ≈ 0.1.
+* **The κ-tanh baseline (family 1) is ruled out as the explanation of the skew.**
+  * At 35° it gives h₃ ≈ −0.05 whatever L₀ is, including the step limit (family 6).
+  * σ_T/σ_R is too low (0.75) and the total ratio is fixed at 1.
+* **Rigid rotator:** right sign and size of h₃, but the wrong rotation-curve shape and
+  κ_T ≈ −0.5.
+* **Differential rotator:** right rotation curve, but h₃ ≈ 0.
+* **Two-component toys:** either they cannot carry the rotation (all-prograde cold component,
+  because of mass segregation), or they become bimodal (cold rigid component).
+* **Fairness of the GAIA_QUALITATIVE reference.**
+  * Its face-on view is not the most favourable case. The same tanh model at 35° gives
+    h₃ = −0.11, twice its face-on −0.02 to −0.05. For a sharp odd part face-on the sign even
+    flips.
+  * Its κ_T of +0.24 to +0.5 is a face-on value. Ring mixing contributed as well, since no
+    within-ring rescaling was applied there. At 35° with rescaling the same model has
+    κ_T ≈ 0.
+  * The conclusion "κ-tanh underpredicts h₃" stands, but by a factor of ≈ 2 at the right
+    inclination, not 3–10.
+  * The interpretation "a fast-rotating subpopulation on a hot majority" should be replaced by
+    **"rotation carried by the bound, slow-moving stars, with non-rotating fast wings"**.
+* **Next steps.**
+  * Adopt (T.33) with Ω(ε) as the rotating family for the per-star likelihood. Make Ω(ε)
+    flexible (e.g. Ω₀ x^p/(1 + (x/x_s)^q), x = ε/W₀) so the falling-curve versus κ_T
+    trade-off can be explored, and include h₃ and κ per ring as data.
+  * Add a flattened even component for the ellipticity (SURVEY).
+  * Check i as a free parameter. The size of h₃ depends on i through mechanism 1.
+
+---
+
+## 16. Design note (future): the frame co-rotating with the Galactic orbit (Hill approximation)
+
+A second, different "rotating frame" is physically special. For a cluster on a circular orbit
+of angular speed Ω_G, the frame that rotates with the orbit, centred on the cluster, makes
+the tidal field **static**. In Hill's approximation (tidal tensor expanded to first order)
+the Jacobi energy
+
+  E_J = ½v² + Φ_cl(r) − ½ T_xx x² + ½ ν² z²   (point-mass galaxy: T_xx = 3Ω_G², ν² = Ω_G²),   (T.34)
+
+is an exact integral of motion, with velocities v measured in the rotating frame, x towards
+the Galactic centre and z normal to the orbit. (For a general galaxy, T_xx = 4Ω_G² − κ_G²,
+with κ_G the epicyclic frequency.) Compared with §15:
+* Ω is fixed by the orbit, Ω_G, not fitted.
+* The axis is the normal to the orbit, not the cluster's internal rotation axis.
+* Only E_J is conserved. L and L_z are not, and the potential is triaxial.
+
+Consequences, as a model for the outskirts:
+1. **Escape criterion.** The effective potential has saddle points at the Lagrange points L1
+   and L2, at the Jacobi radius r_J = (GM/T_xx)^{1/3}. Stars with E_J < E_crit = Φ_eff(L1)
+   are bound for ever. Stars with E_J > E_crit *can* escape, but only through the small necks
+   at L1/L2. Many stay inside r_J for many orbits: these are the **potential escapers**
+   (GAIA_QUALITATIVE §3, F1/F4/F9). A DF of the form f(E_J) with a soft cut-off above E_crit is
+   the natural description.
+2. **Coriolis asymmetry.** In the rotating frame, the Coriolis force −2Ω_G × v pushes
+   prograde orbits (rotating with the Galactic orbit) outwards and retrograde ones inwards.
+   * In Hill's problem, retrograde orbits stay stable to much larger distances than prograde
+     ones: prograde only to ≈ 0.4 r_J, retrograde to much larger distances, even beyond r_J
+     (Hénon 1970, A&A 9, 24).
+   * Numerical (restricted three-body) orbit integrations of clusters in a tidal field
+     likewise find retrograde-rotating clusters more stable than direct or non-rotating ones
+     (Keenan & Innanen 1975, AJ 80, 290).
+   * A tidally limited cluster therefore preferentially loses prograde stars. It develops a
+     net retrograde rotation of its outer parts (with respect to the Galactic orbit), and
+     tends towards a solid-body rotation of about half the orbital angular velocity
+     (Tiongco, Vesperini & Varri 2016, MNRAS 461, 402).
+   * The removal of radial orbits by the tide also changes the outer anisotropy. N-body
+     surveys of tidally limited clusters (Tiongco, Vesperini & Varri 2016, MNRAS 455, 3693)
+     find radial anisotropy in compact, underfilling clusters that later decays towards
+     isotropy, and the outermost regions of tide-filling clusters can become tangentially
+     biased.
+   * This is a *physical* origin for an odd-in-L_z part and for anisotropy in the outskirts,
+     with no free parameter beyond the orbit.
+3. **Triaxial equilibria.** Self-consistent tidal King models in this frame are
+   * Heggie & Ramamani (1995, MNRAS 272, 317): King's DF f(E_J), with the tidal potential
+     included by a low-order spherical-harmonic expansion;
+   * Bertin & Varri (2008, ApJ 689, 1005): triaxial, quasi-relaxed models, f_K(E_J), built as
+     an asymptotic expansion in the tidal strength.
+   Both are elongated towards the Galactic centre and compressed along z, with the edge at the
+   critical Jacobi surface.
+
+Implementation sketch (not built):
+* f = f_K(E_J) [1 + escaper tail for E_J > E_crit], with the potential Φ_cl + Φ_tidal. Use a
+  multipole Poisson solver (l ≤ 2), as in Heggie & Ramamani (1995).
+* Sample orbits in the rotating frame and project with the cluster's known orbit and viewing
+  direction. The PA of the tidal elongation and the sense of outer rotation are then
+  *predictions* tied to the orbit (GAIA_QUALITATIVE §5 tests the PA alignment).
+* Inside ≈ 0.3 r_J the tidal terms are ≲ 10% and the spherical families above are adequate.
+  The Hill-frame model matters for the potential-escaper envelope and for κ_R near 0.3 r_t.
+* It is distinct from (and complementary to) the internal rotating-frame f(E_J, L) of §15.

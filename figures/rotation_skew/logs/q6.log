@@ -1,0 +1,4 @@
+== two_odd_f0.4_T0.7: 5 two-component / cold all-prograde, f=0.4, T_c/T_h=0.7
+  two_odd_f0.4_T0.7: kappa needed = 3.10 > 1, capped at 1
+  two_odd_f0.4_T0.7: amp=1  <vT>/sigR(35deg) at [1.8 2.3 2.9 3.5 4.3 5.5] = [0.22 0.21 0.21 0.21 0.21 0.21]  (47s)
+   i=35, 1.5-8 R_h: vT/sR=0.21 sT/sR=0.98 h3T=-0.129 kggT=-0.37 kggR=-0.50 h3R=+0.011 A/s=0.15 eps=-0.000 acc=1.00 (161s)

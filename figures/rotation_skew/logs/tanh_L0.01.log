@@ -1,0 +1,13 @@
+== tanh_L0.01: 1 King+tanh / L0=0.01 R_h sigma
+  tanh_L0.01: amp=0.9463  <vT>/sigR(35deg) at [1.8 2.3 2.9 3.5 4.3 5.5] = [0.63 0.64 0.66 0.67 0.68 0.7 ]  (3s)
+   i=35, 1.5-8 R_h: vT/sR=0.65 sT/sR=0.76 h3T=-0.064 kggT=+0.04 kggR=-0.49 h3R=-0.003 A/s=0.48 eps=-0.000 acc=1.00 (167s)
+== tanh_L0.3: 1 King+tanh / L0=0.3 R_h sigma
+  tanh_L0.3: amp=0.965  <vT>/sigR(35deg) at [1.8 2.3 2.9 3.5 4.3 5.5] = [0.62 0.64 0.66 0.67 0.68 0.7 ]  (1s)
+   i=35, 1.5-8 R_h: vT/sR=0.65 sT/sR=0.76 h3T=-0.058 kggT=-0.06 kggR=-0.49 h3R=+0.000 A/s=0.48 eps=-0.000 acc=1.00 (120s)
+== tanh_L1: 1 King+tanh / L0=1 R_h sigma
+  tanh_L1: kappa needed = 1.11 > 1, capped at 1
+  tanh_L1: amp=1  <vT>/sigR(35deg) at [1.8 2.3 2.9 3.5 4.3 5.5] = [0.52 0.56 0.59 0.61 0.63 0.66]  (2s)
+   i=35, 1.5-8 R_h: vT/sR=0.59 sT/sR=0.81 h3T=-0.083 kggT=-0.25 kggR=-0.49 h3R=+0.003 A/s=0.43 eps=-0.000 acc=1.00 (172s)
+== tanh_L3: 1 King+tanh / L0=3 R_h sigma
+  tanh_L3: kappa needed = 1.85 > 1, capped at 1
+  tanh_L3: amp=1  <vT>/sigR(35deg) at [1.8 2.3 2.9 3.5 4.3 5.5] = [0.27 0.31 0.34 0.37 0.39 0.42]  (2s)

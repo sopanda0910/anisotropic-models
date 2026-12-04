@@ -1,0 +1,6 @@
+== rf_OmE_p1: 4 rot. frame / Omega(eps)=Omega0 (eps/W0)^1, King
+  rf_OmE_p1: amp=0.6925  <vT>/sigR(35deg) at [1.8 2.3 2.9 3.5 4.3 5.5] = [0.62 0.65 0.67 0.68 0.7  0.71]  (70s)
+   i=35, 1.5-8 R_h: vT/sR=0.67 sT/sR=0.86 h3T=-0.157 kggT=-0.32 kggR=-0.43 h3R=-0.002 A/s=0.48 eps=0.024 acc=0.57 (135s)
+== rf_OmE_p2: 4 rot. frame / Omega(eps)=Omega0 (eps/W0)^2, King
+  rf_OmE_p2: amp=19.8  <vT>/sigR(35deg) at [1.8 2.3 2.9 3.5 4.3 5.5] = [0.77 0.69 0.6  0.51 0.38 0.22]  (154s)
+   i=35, 1.5-8 R_h: vT/sR=0.48 sT/sR=0.91 h3T=-0.191 kggT=-0.09 kggR=-0.43 h3R=+0.001 A/s=0.35 eps=0.016 acc=0.15 (252s)

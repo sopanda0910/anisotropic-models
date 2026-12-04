@@ -1,6 +1,7 @@
 """Download the non-Gaia inputs for the survey clusters (docs/SURVEY.md).
 
 Usage:  .venv/Scripts/python scripts/fetch_survey_aux.py [NGC6121 ...]     (default: gcdata.SURVEY)
+        .venv/Scripts/python scripts/fetch_survey_aux.py --survey2 | --survey3 | --ext
 
 For each cluster, if not already present:
   data/raw/baumgardt/<ngcNNN>.txt         Baumgardt per-star RV compilation
@@ -11,7 +12,7 @@ For each cluster, if not already present:
         https://archive.stsci.edu/hlsps/hacks/bundles/hlsp_hacks_hst_multi_<ngcNNNN>_multi_v1.0_phot-pm-catalog-bundle.tar.gz
 The bundle is streamed to a temporary file, the needed members are extracted with the
 tarfile 'data' filter (no links, no absolute paths), and the bundle is deleted.
-HACKS has no catalogue for NGC 5139 (omega Cen); that cluster gets no HST data here.
+HACKS has no catalogue for NGC 5139 (omega Cen) or NGC 4372; they get no HST data here.
 Note: on this machine archive.stsci.edu is reachable from PowerShell-launched processes
 but not from the Git-Bash sandbox.
 """
@@ -29,7 +30,8 @@ BM_URL = "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/appendix/{}.txt"
 HACKS = "https://archive.stsci.edu/hlsps/hacks"
 BUNDLE = HACKS + "/bundles/hlsp_hacks_hst_multi_{0}_multi_v1.0_phot-pm-catalog-bundle.tar.gz"
 VDISP = HACKS + "/velocity_dispersions/hlsp_hacks_hst_acs-wfc3_{0}_multi_v1.0_vdisp.txt"
-NO_HACKS = {"ngc5139"}
+# not in HACKS (bundle index checked 2026-12-04): omega Cen, NGC 4372 (both URLs give 404)
+NO_HACKS = {"ngc5139", "ngc4372"}
 KEEP = re.compile(r"(pm-catalog\.txt$|acs-wfc_ngc\d{4}_f(606|814)w_v1\.0_phot-catalog-ep\d+\.txt$)")
 
 
@@ -69,7 +71,7 @@ def fetch(name):
 
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or [n for n in g.SURVEY if n not in ("NGC104", "NGC6752")]
+    names = g.survey_names(sys.argv[1:]) or [n for n in g.SURVEY if n not in ("NGC104", "NGC6752")]
     for n in names:
         try:
             fetch(n)

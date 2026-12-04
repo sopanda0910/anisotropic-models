@@ -2,6 +2,7 @@
 
 Usage:  .venv/Scripts/python scripts/fetch_gaia_dr4.py [NGC104 NGC6752 ...]
         .venv/Scripts/python scripts/fetch_gaia_dr4.py --survey     (all of gcdata.SURVEY)
+        .venv/Scripts/python scripts/fetch_gaia_dr4.py --survey2    (gcdata.SURVEY2; --survey3, --ext)
 
 For each cluster this saves, under data/raw/gaia_dr4/:
   <name>_gaia_source.csv.gz       gaiadr4.gaia_source, sources with a proper motion,
@@ -59,10 +60,17 @@ CROWDED_COLS = """source_id, ra, dec, ra_error, dec_error, parallax, parallax_er
  matched, phot_g_mean_mag, phot_proc_mode, n_scans"""
 
 
+# NGC 3201 (b = +8.6 deg): on 2026-12-04 every query on its 1-deg cone, even 1,000-row
+# declination strips, was aborted by the archive's 60-s limit, while a single 0.6-deg cone
+# worked. Use 0.6 deg = 0.6 r_t, the outer limit of the survey analysis anyway.
+RMAX_OVERRIDE = {"NGC3201": 0.6}
+
+
 def survey_cone(name):
     p = g.cluster_params(name)
     rt_deg = p["rt_arcmin"] / 60.0
-    return p["ra0"], p["dec0"], round(min(1.1 * rt_deg, SURVEY_RMAX), 3), None
+    rmax = RMAX_OVERRIDE.get(p["gaia_name"], SURVEY_RMAX)
+    return p["ra0"], p["dec0"], round(min(1.1 * rt_deg, rmax), 3), None
 
 
 def _count(where):
@@ -171,8 +179,7 @@ def fetch(name):
 
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or ["NGC6752", "NGC104"]
-    if names == ["--survey"]:
-        names = g.SURVEY
+    # --survey: the original 15; --survey2 / --survey3 / --ext: extension (docs/DATA.md section 16)
+    names = g.survey_names(sys.argv[1:]) or ["NGC6752", "NGC104"]
     for n in names:
         fetch(n)

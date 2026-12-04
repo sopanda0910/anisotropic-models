@@ -1,0 +1,9 @@
+== rf_OmE_p2: 4 rot. frame / Omega(eps)=Omega0 (eps/W0)^2, King
+  rf_OmE_p2: amp=31.15  <vT>/sigR(35deg) at [1.8 2.3 2.9 3.5 4.3 5.5] = [0.91 0.82 0.74 0.67 0.58 0.46]  (129s)
+   i=35, 1.5-8 R_h: vT/sR=0.65 sT/sR=0.87 h3T=-0.210 kggT=+0.06 kggR=-0.40 h3R=+0.006 A/s=0.46 eps=0.028 acc=0.13 (236s)
+== rf_OmE_p2_michie: 4 rot. frame / Omega(eps) p=2, Michie r_a=20 r0
+  rf_OmE_p2_michie: amp=32.34  <vT>/sigR(35deg) at [1.8 2.3 2.9 3.5 4.3 5.5] = [0.89 0.78 0.7  0.62 0.54 0.45]  (135s)
+   i=35, 1.5-8 R_h: vT/sR=0.62 sT/sR=0.71 h3T=-0.093 kggT=+0.11 kggR=-0.30 h3R=-0.004 A/s=0.49 eps=0.034 acc=0.13 (228s)
+== rf_diff_michie: 4 rot. frame / Omega(Lz) (L1=0.3 R_h), Michie r_a=20 r0
+  rf_diff_michie: amp=2.169  <vT>/sigR(35deg) at [1.8 2.3 2.9 3.5 4.3 5.5] = [0.71 0.68 0.66 0.65 0.64 0.64]  (99s)
+   i=35, 1.5-8 R_h: vT/sR=0.66 sT/sR=0.63 h3T=-0.014 kggT=+0.01 kggR=-0.58 h3R=+0.004 A/s=0.49 eps=0.013 acc=0.29 (190s)

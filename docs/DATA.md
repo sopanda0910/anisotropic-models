@@ -706,3 +706,159 @@ Only new columns were added.
   (`*_pm_pattern.csv`). It also computes the total tangential moment
   √(σ_T² + ⟨v_T⟩²)/σ_R. See SURVEY.md.
 * `run_phase_d.py`: takes `--survey` and skips HST when no HACKS directory exists.
+* **Fix: Gaia×HST cross-match epoch.** The HACKS (ra, dec) are *not* at the stated PM
+  reference epoch. They coincide with the Gaia positions with no propagation: the median
+  separation is 0.00–0.04″ unpropagated, against 0.05–0.17″ after propagating to the HST
+  epoch. The old propagation was harmless for the slow 47 Tuc and NGC 6752, but for M4 and
+  NGC 6397 (|μ| ≈ 18 mas/yr) it left 16 and 79 matches out of ~2,000. `prepare_hst.py` now
+  matches without propagation and records both match counts.
+  - NGC 6752: 474 good matches instead of 407; z-scale (1.46, 1.62) instead of (1.60, 1.57).
+  - 47 Tuc: unchanged (35 matches, z ≈ 2.4–2.6).
+  - The conclusion of §8 (combined Gaia+HST error scale ≈ 1.5) stands.
+  - HST dispersion profiles do not depend on the match and are unchanged.
+* M4: only 314 HACKS stars have a 1D PM error below 0.1 mas/yr (short baseline). If fewer
+  than 10% of stars pass the error cut, it is relaxed to 0.25 σ₀ (0.134 mas/yr for M4,
+  3,213 bright stars).
+* `gcdata.fit_los_rotation`: the starting dispersion is now robust (MAD). With the plain std
+  the ω Cen all-star fit converged to a spurious s ≈ 470 km/s. Re-running NGC 6752 changes
+  its rotation fit by < 1e-4.
+
+### 15.x NGC 3201 cone (2026-12-04)
+
+On 2026-12-04, every query on NGC 3201's 1° cone hit the archive's 60-s job abort. This
+included 1,000-row declination strips. `fetch_gaia_dr4.py` therefore uses
+`RMAX_OVERRIDE = {"NGC3201": 0.6}`: a 0.6° cone with G < 19.5 returned 54,015 rows. That is
+0.6 r_t, the survey's outer analysis limit, but the XD field component is constrained over a
+smaller area than for the other clusters.
+
+---
+
+## 16. Extended sample: 13 more clusters (2026-12-04, third agent)
+
+**What was added.** Eight first-priority clusters, then five second-priority ones, all run
+through exactly the same pipeline as the 15 survey clusters (§15). Every new cluster has the
+usual `data/interim/<NGCnnnn>_*` files and the eight-figure page `figures/data/<NGCnnnn>/`.
+
+* first priority (`gcdata.SURVEY2`): M3 (NGC 5272), M13 (NGC 6205), NGC 4372, M107 (NGC 6171),
+  M71 (NGC 6838), NGC 6362, NGC 2808, M2 (NGC 7089);
+* second priority (`gcdata.SURVEY3`): M92 (NGC 6341), NGC 6352, NGC 6144, M68 (NGC 4590), NGC 6723.
+
+**The original 15 are untouched.** The new clusters live in separate lists; `--survey` and every
+script default still mean the original 15. Checks: re-running `survey_compare.py --survey` into
+a scratch directory gives a `survey_table.csv`/`.json` byte-identical to `figures/survey/`, and
+all 15 `*_pm_pattern.csv` plus NGC 288's profiles and summary have unchanged checksums. No
+`prepare_*` step was re-run for the original clusters.
+
+```
+.venv/Scripts/python scripts/fetch_gaia_dr4.py --survey2          # then --survey3
+.venv/Scripts/python scripts/fetch_survey_aux.py --survey2        # from PowerShell (STScI)
+.venv/Scripts/python scripts/run_phase_d.py --survey2             # then --survey3
+PYTHONPATH=. .venv/Scripts/python scripts/gaia_qualitative.py run --ext
+PYTHONPATH=. .venv/Scripts/python scripts/gaia_qualitative.py figs --ext-figs   # -> figures/gaia_qual_ext/
+.venv/Scripts/python scripts/survey_compare.py --all --out figures/survey_ext   # 28 clusters
+PYTHONPATH=. .venv/Scripts/python scripts/survey_ext_filling.py                 # Roche-filling re-test
+```
+
+### 16.1 What was downloaded
+
+All Gaia cones use the survey rule: radius min(1.1 r_t, 1°), G < 19.5, every piece checked
+against a server-side COUNT(*). No cone needed a reduced radius (no NGC 3201-like override).
+M13 and NGC 2808 (1° cones) were fetched as 8 declination strips. All downloads were checked
+afterwards: row counts equal the server counts and every gzip file is intact.
+
+| Cluster | D [kpc] | cone [°] (= x r_t) | Gaia rows | pass cuts (G<19) | members p>0.5 | Baumgardt RV stars / members | Gaia-DR4 RV members | LOS members, non-binary (union) | HACKS PM stars / bright tracers (F606W lim) |
+|---|---|---|---|---|---|---|---|---|---|
+| M3 (5272) | 10.2 | 0.80 (1.1) | 19,699 | 4,110 | 3,670 | 1,072 / 738 | 378 | 711 | 69,303 / 17,767 (20.7) |
+| M13 (6205) | 7.4 | 1.00 (0.99) | 39,629 | 7,445 | 5,591 | 909 / 496 | 478 | 542 | 63,946 / 24,715 (20.1) |
+| NGC 4372 | 5.7 | 0.82 (1.1) | 85,092 | 29,582 | 3,667 | 2,253 / 244 | 290 | 270 | **not in HACKS** |
+| M107 (6171) | 5.6 | 0.39 (1.1) | 10,754 | 3,641 | 1,595 | 753 / 429 | 214 | 420 | 8,190 / 1,951 (19.5) |
+| M71 (6838) | 4.0 | 0.65 (1.1) | 192,974 | 90,430 | 3,586 | 2,029 / 315 | 296 | 317 | 8,717 / 1,165 (19.0) |
+| NGC 6362 | 7.7 | 0.42 (1.1) | 23,835 | 8,165 | 3,086 | 942 / 415 | 346 | 484 | 19,198 / 4,329 (20.1) |
+| NGC 2808 | 10.1 | 1.00 (1.09) | 110,573 | 27,467 | 2,114 | 3,685 / 1,452 | 362 | 1,427 | 129,546 / 34,758 (20.7) |
+| M2 (7089) | 11.7 | 0.60 (1.1) | 16,690 | 2,582 | 1,476 | 1,155 / 510 | 210 | 521 | 88,359 / 21,265 (21.0) |
+| M92 (6341) | 8.5 | 0.84 (1.1) | 22,547 | 3,915 | 2,348 | 926 / 405 | 182 | 381 | 103,207 / 17,993 (20.3) |
+| NGC 6352 | 5.5 | 0.36 (1.1) | 66,673 | 26,216 | 2,173 | 2,073 / 107 | 237 | 187 | 15,269 / 3,097 (19.4) |
+| NGC 6144 | 8.2 | 0.22 (1.1) | 5,072 | 1,769 | 509 | 129 / 45 | 59 | 63 | 6,774 / 352 (20.3) |
+| M68 (4590) | 10.4 | 0.47 (1.1) | 7,653 | 1,921 | 1,248 | 1,328 / 313 | 109 | 269 | 16,305 / 1,836 (20.8) |
+| NGC 6723 | 8.3 | 0.29 (1.1) | 20,686 | 6,118 | 1,883 | 1,066 / 498 | 232 | 476 | 24,965 / 7,348 (20.3) |
+
+**HACKS coverage.** The HACKS bundle index (`archive.stsci.edu/hlsps/hacks/bundles/`, checked
+2026-12-04) lists 57 clusters. All new clusters are in it **except NGC 4372** (bundle and
+`vdisp.txt` both return 404). NGC 4372 therefore has no HST data, like ω Cen. M71 and M92 have
+two photometric epochs; `prepare_hst.best_phot` picks the one with more measured stars, as
+before. Systemic PMs from the XD fit agree with Baumgardt's to ≤ 0.04 mas/yr, and the member
+parallaxes agree with 1/D to ≤ 0.015 mas, except NGC 6352 (0.214 vs 0.181 mas; see below).
+
+### 16.2 Code changes (all backwards-compatible)
+
+* `gcdata.py`: `SURVEY2`, `SURVEY3`, `survey_names()` (expands `--survey`, `--survey2`,
+  `--survey3`, `--ext` = 2+3, `--all` = all 28), Messier aliases and display names.
+  `cluster_params()` now returns NaN for the rotation columns, which Baumgardt's table omits
+  for NGC 6144 and NGC 6352 (previously an IndexError). Values for clusters that have the
+  columns are unchanged.
+* `fetch_gaia_dr4.py`, `fetch_survey_aux.py`, `run_phase_d.py`: accept the new flags.
+  `fetch_survey_aux.NO_HACKS` now contains `ngc4372`.
+* `prepare_los.py`: reads a **second per-star RV file layout**, found for M3:
+  `RA DEC DCEN RV E_RV P_Mem NRV MJD P_Single G±e B−R±e P_Mem_PM`. All other files (including
+  the 12 other new ones) have the standard layout, which is read exactly as before. In the
+  M3 file P_Mem and P_Mem_PM are **not** the usual membership probabilities. They fall steeply
+  with velocity offset even for obvious members: the median P_Mem is 0.68 at |v − v_sys| < 5 km/s,
+  0.27 at 5–10 km/s and 0.02 at 15–20 km/s, while σ₀ = 8 km/s. A 0.5 cut would therefore have
+  removed the wings of the velocity distribution and biased σ low. For this layout only,
+  members are P_Mem > 0.002 and P_Mem_PM > 0.002, which removes the |dv| > 20 km/s and PM
+  non-members (all have exactly 0). The LOS fits keep their outlier component. This gives
+  738 Baumgardt members; with a 0.5 cut on P_Mem only 428 of the 819 stars within 20 km/s
+  of v_sys would have passed; the central LOS σ is 7.6 ± 0.6 km/s (Baumgardt σ₀ = 8.2).
+* `survey_compare.py`: `--out DIR` (the 28-cluster version is in `figures/survey_ext/`).
+  - New guard: Gaia bins whose 1D σ exceeds 1.5 σ₀ are dropped as failed fits. This affects
+    only NGC 2808's 31′ bin: there the member fraction is 1% and the "cluster" Gaussian
+    captured field stars (σ = 34 km/s). No bin of the original 15 is affected, which was checked.
+  - `fig_central` no longer needs a second HST bin. NGC 6144 has only one.
+* `gaia_qualitative.py` / `gaia_qualitative_figs.py`: sample flags. `figs --ext-figs` writes the
+  28-cluster figures and summary to `figures/gaia_qual_ext/`. Per-cluster files keep going to
+  `figures/gaia_qual/<NGC>_*`, so the 15-cluster `summary_table.csv` and figures in
+  `figures/gaia_qual/` are not overwritten.
+* New `scripts/survey_ext_filling.py`: re-test of the POPULATION.md §4 Roche-filling hint
+  (SURVEY.md §8).
+
+### 16.3 Problems and deviations, cluster by cluster
+
+* **M71 (b = −4.6°)** has the most contaminated field of the sample: 90,430 stars pass the cuts
+  but only 3,586 are members. The member fraction per profile bin falls from 0.93 at the centre
+  to 0.07 at 3 r_h and to 0.2% at 7 r_h. The XD "cluster" dispersion in the 37–55′ bin
+  (0.78 mas/yr) shows that field stars leak into the cluster component there. In practice the
+  usable profile ends at ~3 r_h (≈ 9′, 0.25 r_t). The 3–8 r_h ratios (1.16 ± 0.11) are not
+  trusted. The σ-vs-magnitude diagnostic panel fails in the 11–23′ annulus (300 km/s), which
+  is a display artefact of the same contamination. No cut was changed: a smaller cone would
+  not improve the member/field ratio at a given radius.
+* **NGC 2808 and M2** are distant and dense. Gaia is usable only beyond 2.7 r_h (NGC 2808)
+  and 2.0 r_h (M2), so their 1–3 r_h anisotropy comes from HST alone. NGC 2808's outer bins
+  beyond 0.3 r_t have member fractions of ≤ 1% (see the guard above). Gaia×HST matches are too
+  few for the error-scale test (15 and 3 good pairs; also M3 16, M13 18). The bright HST
+  tracers (F606W < 20.7–21) are mostly fainter than G = 19, so the overlap is small.
+* **NGC 2808** has one significant PM pattern annulus (7.4 r_h, μ_T harmonics, p < 10⁻⁵,
+  rms 2.0 km/s against σ_T = 5.9 km/s). There the member fraction is 0.66; it is probably a
+  field-model residual.
+* **NGC 4372** (E(B−V) = 0.39, b = −9.9°): no HACKS. Only 244 of the 2,253 Baumgardt RV stars
+  are members (the file contains many field stars). The Gaia DR4 − Baumgardt RV error scale is
+  0.66 (the Baumgardt errors are conservative); the LOS profile is unaffected.
+* **NGC 6352** (bulge direction): the member parallax is 0.214 vs 0.181 mas expected from
+  D = 5.54 kpc, an 18% (≈ 0.03 mas) offset. It might be a Gaia zero-point issue in this field or
+  a distance issue; σ in km/s scales with D. Only 107 Baumgardt RV members.
+* **NGC 6144** (ρ Oph region, E(B−V) = 0.36) is the weakest cluster. It has 509 Gaia members,
+  63 LOS stars and 352 bright HST stars (one HST bin). It has no Gaia-reliable bin with
+  ≥ 150 members at 1–3 r_h, so it contributes almost nothing to the comparison and is listed
+  for completeness.
+* **M68, NGC 6723, NGC 6362, M3**: the HST faint sample is < 600 stars (a tight error cut for cold
+  or distant clusters), so no faint/bright ratio.
+* The HST error cut is 0.1 mas/yr for M13, NGC 2808, M2 and M92. It is tightened to
+  0.04–0.085 mas/yr for the colder clusters by the §15 rule; M4's relaxation rule did not
+  trigger for any new cluster.
+* Harris (2010) flags NGC 6723 as "c:" (possibly core-collapsed), but its concentration is low
+  (c = 1.11 Harris, 1.42 Baumgardt). As before, only the definite "c" flag counts, so NGC 6723 is
+  grouped as "extended core". None of the other new clusters is core-collapsed.
+* gaia_qualitative: M2, NGC 6144 and M68 have too few stars above the error limit for any
+  shape ring. NGC 6362's outskirts density could not be normalised by the standard rule, because
+  only one density ring lies between 2 r_h and 0.25 r_t (r_t/r_h ≈ 10).
+* The new Gaia cones reach only 1.1 r_t. The "0.8–1.3 r_t" envelope counts of GAIA_QUALITATIVE
+  §6 therefore cover only part of that range for the new clusters.

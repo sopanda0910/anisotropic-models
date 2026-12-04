@@ -48,10 +48,13 @@ def _gl01(n):
 
 
 def rho_star(df, r, psi, nv=64, neta=32):
-    """Stellar density at radius r where the relative potential is psi (E_max = 0)."""
-    if psi <= 0:
+    """Stellar density at radius r where the relative potential is psi. Stars with
+    E = v^2/2 - psi < E_max exist (E_max = 0 for truncated models; E_max > 0 for models
+    with potential escapers, e.g. SPES, whose density extends beyond psi = 0)."""
+    E_max = getattr(df, "E_max", 0.0)
+    if psi + E_max <= 0:
         return 0.0
-    vmax = np.sqrt(2 * psi)
+    vmax = np.sqrt(2 * (psi + E_max))
     v, dv = v_rule(vmax, nv, psi, getattr(df, "eps_break", None))
     eta, deta = eta_rule(6, 7)
     E = 0.5 * v * v - psi
@@ -67,7 +70,8 @@ class Mode2Model:
         return _mom.moments(self.df, self.pot, r, **kw)
 
     def project(self, R, nr=300):
-        rg = np.geomspace(self.r[1], self.r_t * 0.999 if self.truncated else self.r[-1], nr)
+        edge = getattr(self, "r_edge", self.r_t)
+        rg = np.geomspace(self.r[1], edge * 0.999 if self.truncated else self.r[-1], nr)
         m = self.moments(rg)
         return _proj.project(rg, m["rho"], m["rho_sr2"], m["beta"], R)
 
@@ -84,7 +88,7 @@ class Mode2Model:
 
 def solve_mode2(f1, h, W0, rho_extra=None, x0=-5.0, dx=0.01, x_max=12.0, beyond=4.0,
                 nv=64, neta=32, h_builder=None, n_iter=6, tol=1e-4, verbose=False,
-                normalise=True, M_bh=0.0, bh_p=0.25, eps_b=None):
+                normalise=True, M_bh=0.0, bh_p=0.25, eps_b=None, _df=None, E_max=0.0):
     """Integrate a self-consistent model.
 
     f1, h: energy part and anisotropy factor (callables of E, (E, L)), with E = -eps.
@@ -95,6 +99,12 @@ def solve_mode2(f1, h, W0, rho_extra=None, x0=-5.0, dx=0.01, x_max=12.0, beyond=
     beyond: continue the integration for `beyond` e-folds in r past r_t.
     M_bh: central black-hole mass (model units, G = 1). bh_p: cusp exponent of f ~ eps^p
         inside the BH's well (1/4 = Bahcall-Wolf). eps_b: where the cusp starts (default W0).
+    _df: a ready DF object (callable (E, L) with E_max = 0), used instead of DF(f1, h);
+        f1 and h are then ignored and no normalisation is applied (gcdf.multimass).
+    E_max: energy above which f = 0. 0 for truncated models. E_max > 0 for models with
+        potential escapers (SPES): r_t is then still the radius where psi = 0 (r_crit, the
+        edge of the bound stars) and r_edge > r_t the radius where psi = -E_max, beyond
+        which the density is zero.
     """
     if normalise:
         rho0_raw = rho_star(DF(f1, lambda E, L: np.ones(np.broadcast(E, L).shape)), 1e-12, W0, nv, neta)
@@ -125,7 +135,7 @@ def solve_mode2(f1, h, W0, rho_extra=None, x0=-5.0, dx=0.01, x_max=12.0, beyond=
         model.h = hh
         return model
 
-    df = DF(f1, h, E_max=0.0)
+    df = _df if _df is not None else DF(f1, h, E_max=E_max)
     rx = rho_extra if rho_extra is not None else (lambda r: 0.0)
 
     # y = (psi_*, dpsi_*/dx); total psi = psi_* + M_bh / r
@@ -159,8 +169,8 @@ def solve_mode2(f1, h, W0, rho_extra=None, x0=-5.0, dx=0.01, x_max=12.0, beyond=
         x += dx
         y = y_new
         xs.append(x); ys.append(y.copy())
-        rhos.append(rho_star(df, np.exp(x), p_new, nv, neta) if p_new > 0 else 0.0)
-        if x_t is not None and x > x_t + beyond:
+        rhos.append(rho_star(df, np.exp(x), p_new, nv, neta) if p_new > -E_max else 0.0)
+        if x_t is not None and x > x_t + beyond and p_new <= -E_max:
             break
     xs = np.array(xs); ys = np.array(ys); rhos = np.array(rhos)
     r = np.exp(xs)
@@ -174,6 +184,13 @@ def solve_mode2(f1, h, W0, rho_extra=None, x0=-5.0, dx=0.01, x_max=12.0, beyond=
     m.W0, m.df, m.r, m.psi, m.rho, m.mass, m.mass_star = W0, df, r, psi, rhos, mass, mstar
     m.truncated = x_t is not None
     m.r_t = float(np.exp(x_t)) if m.truncated else float(r[-1])
+    m.E_max = float(E_max)
+    if E_max > 0:
+        cross = np.where(psi <= -E_max)[0]
+        m.r_edge = float(np.interp(-E_max, -psi[cross[0] - 1:cross[0] + 1], r[cross[0] - 1:cross[0] + 1])) \
+            if cross.size else float(r[-1])
+    else:
+        m.r_edge = m.r_t
     if M_bh > 0:
         # core density without the BH cusp: the BH-free DF at psi = W0 (h = 1 at L = 0)
         m.rho0 = rho_star(DF(f1_nobh, lambda E, L: np.ones(np.broadcast(E, L).shape)), 1e-12, W0, nv, neta)
@@ -191,6 +208,41 @@ def solve_mode2(f1, h, W0, rho_extra=None, x0=-5.0, dx=0.01, x_max=12.0, beyond=
     phi = -np.concatenate([psi, psi_ext])
     MM = np.concatenate([mass, np.full_like(r_ext, Mend)])
     m.pot = SphericalPotential(rr, phi, MM, phi_inf=-(psi[-1] - Mend / r[-1]))
+    return m
+
+
+def solve_spes(W0, B, eta, D=3.0, h=None, n_fix=8, tol=1e-4, verbose=False, **kw):
+    """SPES model (Claydon et al. 2019): lowered-isothermal bound stars plus an isothermal
+    tail of potential escapers (gcdf.df.f1_spes). The escaper density never vanishes in an
+    isolated potential, so the model is stopped at r_edge = D r_crit (Claydon et al. use a
+    stop radius D r_crit in projection): the DF is cut at E_cut = -psi(D r_crit), found by
+    fixed-point iteration (the escapers carry little mass, so it converges fast).
+    Returns the Mode2Model with attributes B, eta, D, E_cut, r_crit (= r_t), r_edge, f_pe
+    (mass fraction with E > 0) and m_bound."""
+    from .df import f1_spes, h_isotropic
+    f1 = f1_spes(B, eta)
+    h = h if h is not None else h_isotropic()
+    E_cut = 0.5 * W0                  # first guess
+    for it in range(n_fix):
+        m = solve_mode2(f1, h, W0, E_max=E_cut, **kw)
+        psi_D = float(np.interp(np.log(D * m.r_t), np.log(m.pot.r), -m.pot.phi_grid))
+        new = max(-psi_D, 1e-6)
+        if verbose:
+            print(f"  SPES iteration {it + 1}: E_cut = {new:.6g}, r_crit = {m.r_t:.5g}, r_edge = {m.r_edge:.5g}")
+        if abs(new / E_cut - 1) < tol:
+            E_cut = new
+            break
+        E_cut = new
+    m = solve_mode2(f1, h, W0, E_max=E_cut, **kw)
+    m.B, m.eta, m.D, m.E_cut, m.r_crit = B, eta, D, E_cut, m.r_t
+    # mass in potential escapers (E > 0): bound mass from the DF restricted to E <= 0
+    from .df import DF
+    bound = DF(m.df.f1, h, E_max=0.0)       # the normalised f1 actually used
+    rho_b = np.array([rho_star(bound, ri, pi) for ri, pi in zip(m.r, m.psi)])
+    from scipy.integrate import cumulative_trapezoid
+    mb = cumulative_trapezoid(4 * np.pi * m.r**3 * rho_b, np.log(m.r), initial=0.0)[-1]
+    m.m_bound = float(mb)
+    m.f_pe = float(1 - mb / m.mass_star[-1])
     return m
 
 

@@ -32,17 +32,39 @@ FIGDIR = os.path.join(ROOT, "figures", "data")
 
 ALIASES = {"47TUC": "NGC_104", "OMEGACEN": "NGC_5139", "M4": "NGC_6121", "M22": "NGC_6656",
            "M5": "NGC_5904", "M55": "NGC_6809", "M12": "NGC_6218", "M10": "NGC_6254",
-           "M30": "NGC_7099", "M15": "NGC_7078"}
+           "M30": "NGC_7099", "M15": "NGC_7078",
+           # extended sample (docs/DATA.md section 16)
+           "M3": "NGC_5272", "M13": "NGC_6205", "M107": "NGC_6171", "M71": "NGC_6838",
+           "M2": "NGC_7089", "M92": "NGC_6341", "M68": "NGC_4590"}
 FILE_NAMES = {"NGC_104": ("NGC104", "ngc104", "ngc0104"),
               "NGC_6752": ("NGC6752", "ngc6752", "ngc6752")}
 
 # survey sample (docs/SURVEY.md)
 SURVEY = ["NGC104", "NGC6752", "NGC6121", "NGC6397", "NGC5139", "NGC6656", "NGC5904", "NGC3201",
           "NGC6809", "NGC288", "NGC6218", "NGC6254", "NGC362", "NGC7099", "NGC7078"]
+# extended sample (docs/DATA.md section 16, docs/SURVEY.md section 8). Kept in separate
+# lists so that every default (`--survey`, survey_compare.py without arguments, ...) still
+# means the original 15 clusters and reproduces their outputs.
+SURVEY2 = ["NGC5272", "NGC6205", "NGC4372", "NGC6171", "NGC6838", "NGC6362", "NGC2808", "NGC7089"]
+SURVEY3 = ["NGC6341", "NGC6352", "NGC6144", "NGC4590", "NGC6723"]
 DISPLAY = {"NGC_104": "47 Tuc (NGC 104)", "NGC_5139": "ω Cen (NGC 5139)", "NGC_6121": "M4 (NGC 6121)",
            "NGC_6656": "M22 (NGC 6656)", "NGC_5904": "M5 (NGC 5904)", "NGC_6809": "M55 (NGC 6809)",
            "NGC_6218": "M12 (NGC 6218)", "NGC_6254": "M10 (NGC 6254)", "NGC_7099": "M30 (NGC 7099)",
-           "NGC_7078": "M15 (NGC 7078)"}
+           "NGC_7078": "M15 (NGC 7078)",
+           "NGC_5272": "M3 (NGC 5272)", "NGC_6205": "M13 (NGC 6205)", "NGC_6171": "M107 (NGC 6171)",
+           "NGC_6838": "M71 (NGC 6838)", "NGC_7089": "M2 (NGC 7089)", "NGC_6341": "M92 (NGC 6341)",
+           "NGC_4590": "M68 (NGC 4590)"}
+
+
+def survey_names(args):
+    """Expand the sample flags used by the scripts: --survey (the original 15), --survey2
+    (8 extension clusters), --survey3 (5 second-priority clusters), --ext (= 2 + 3); other
+    arguments are cluster names and are kept as given."""
+    out = []
+    for a in args:
+        out += {"--survey": SURVEY, "--survey2": SURVEY2, "--survey3": SURVEY3,
+                "--ext": SURVEY2 + SURVEY3, "--all": SURVEY + SURVEY2 + SURVEY3}.get(a, [a])
+    return out
 
 
 def canonical_name(name):
@@ -88,7 +110,9 @@ def cluster_params(name):
     comb = {r[0]: r for r in _read_baumgardt_table(os.path.join(RAW, "baumgardt", "combined_table.txt"))}
     orb = {r[0]: r for r in _read_baumgardt_table(os.path.join(RAW, "baumgardt", "orbits_table.txt"))}
     c, o = comb[key], orb[key]
-    f = lambda r, i: float(r[i - 1])  # 1-based column numbers as in the file headers
+    # 1-based column numbers as in the file headers; the rotation columns (35-37) are missing
+    # for clusters without a rotation measurement (NGC 6144, NGC 6352) -> NaN
+    f = lambda r, i: float(r[i - 1]) if len(r) >= i else np.nan
     fn = file_names(key)
     p = dict(
         name=key, gaia_name=fn[0], bm_name=fn[1], hst_name=fn[2], display=display_name(key),

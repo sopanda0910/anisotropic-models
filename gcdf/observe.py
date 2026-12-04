@@ -83,6 +83,12 @@ class ShapeCurves:
                 c, s = np.mean(vl * np.cos(pa)), np.mean(vl * np.sin(pa))
                 self.A_los[k] = 2 * np.hypot(c, s)
         self.eps = np.zeros_like(R)
+        # Near the tidal edge Sigma -> 0 and the streaming/density ratio becomes noisy; a mean
+        # velocity can never exceed the rms speed in that direction (|<v>| <= sqrt(<v^2>), and
+        # a sinusoid's amplitude <= sqrt(2) rms), so enforce those bounds.
+        self.vT = np.minimum(self.vT, self.sig_pmT_tot)
+        self.vR = np.clip(self.vR, -self.sig_pmR_tot, self.sig_pmR_tot)
+        self.A_los = np.minimum(self.A_los, np.sqrt(2) * self.sig_los_tot)
         self.sig_T = np.sqrt(np.maximum(self.sig_pmT_tot**2 - self.vT**2, 0))
         self.sig_R = np.sqrt(np.maximum(self.sig_pmR_tot**2 - self.vR**2, 0))
         self.sig_los = np.sqrt(np.maximum(self.sig_los_tot**2 - self.vlos_ann**2, 0))
@@ -143,11 +149,14 @@ def predict(curves, scales, R_arcmin, key, unit="kms"):
 
 
 # ------------------------------------------------------------------ data side
-def load_profiles(name, r_max_frac_rt=0.5):
+def load_profiles(name, r_max_frac_rt=0.5, include_faint=False):
     """Binned profiles of a cluster from data/interim (see docs/DATA.md), as a dict of
     DataFrames with columns R [arcmin], value, err, unit, key, plus the reference
     parameters. PMs are kept in mas/yr (distance is a fit parameter); LOS in km/s.
-    Bins beyond r_max_frac_rt * r_t (escapers, tides, collapsing counts) are dropped."""
+    Bins beyond r_max_frac_rt * r_t (escapers, tides, collapsing counts) are dropped.
+    Each set carries a `tracer` tag (gaia, hst_bright, hst_faint, los) so that multi-mass
+    models can use the component matching that sample's stellar mass. include_faint adds the
+    HST faint-star profiles (only meaningful with multi-mass models)."""
     import sys
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import gcdata
@@ -156,7 +165,7 @@ def load_profiles(name, r_max_frac_rt=0.5):
     r_cut = r_max_frac_rt * par["rt_arcmin"]
     out = {"params": par, "sets": []}
 
-    def add(fname, R, cols, key, unit, label):
+    def add(fname, R, cols, key, unit, label, tracer):
         path = os.path.join(INTERIM, fname)
         if not os.path.exists(path):
             return
@@ -165,22 +174,26 @@ def load_profiles(name, r_max_frac_rt=0.5):
         keep = (Rv < r_cut) & np.isfinite(d[cols[0]].to_numpy()) & np.isfinite(d[cols[1]].to_numpy())
         if keep.sum() == 0:
             return
-        out["sets"].append(dict(label=label, key=key, unit=unit, R=Rv[keep],
+        out["sets"].append(dict(label=label, key=key, unit=unit, tracer=tracer, R=Rv[keep],
                                 value=d[cols[0]].to_numpy()[keep], err=d[cols[1]].to_numpy()[keep]))
 
-    add(f"{g}_prof_gaia.csv", "R", ("sR", "e_sR"), "sig_R", "masyr", "Gaia sigma_R")
-    add(f"{g}_prof_gaia.csv", "R", ("sT", "e_sT"), "sig_T", "masyr", "Gaia sigma_T")
-    add(f"{g}_prof_gaia.csv", "R", ("mT", "e_mT"), "vT", "masyr", "Gaia <v_T>")
-    add(f"{g}_prof_hst.csv", "R", ("sR", "e_sR"), "sig_R", "masyr", "HST sigma_R")
-    add(f"{g}_prof_hst.csv", "R", ("sT", "e_sT"), "sig_T", "masyr", "HST sigma_T")
-    add(f"{g}_prof_los.csv", "R", ("s", "e_s"), "sig_los", "kms", "LOS sigma")
-    add(f"{g}_rot_los.csv", "R", ("A", "e_A"), "A_los", "kms", "LOS rotation A")
+    add(f"{g}_prof_gaia.csv", "R", ("sR", "e_sR"), "sig_R", "masyr", "Gaia sigma_R", "gaia")
+    add(f"{g}_prof_gaia.csv", "R", ("sT", "e_sT"), "sig_T", "masyr", "Gaia sigma_T", "gaia")
+    add(f"{g}_prof_gaia.csv", "R", ("mT", "e_mT"), "vT", "masyr", "Gaia <v_T>", "gaia")
+    add(f"{g}_prof_hst.csv", "R", ("sR", "e_sR"), "sig_R", "masyr", "HST sigma_R", "hst_bright")
+    add(f"{g}_prof_hst.csv", "R", ("sT", "e_sT"), "sig_T", "masyr", "HST sigma_T", "hst_bright")
+    if include_faint:
+        add(f"{g}_prof_hst_faint.csv", "R", ("sR", "e_sR"), "sig_R", "masyr", "HST faint sigma_R", "hst_faint")
+        add(f"{g}_prof_hst_faint.csv", "R", ("sT", "e_sT"), "sig_T", "masyr", "HST faint sigma_T", "hst_faint")
+    add(f"{g}_prof_los.csv", "R", ("s", "e_s"), "sig_los", "kms", "LOS sigma", "los")
+    add(f"{g}_rot_los.csv", "R", ("A", "e_A"), "A_los", "kms", "LOS rotation A", "los")
     return out
 
 
 # ------------------------------------------------------------------ binned fit of the scales
 def chi2(curves, scales, data, floor=0.02, sign_vT=None, use=None):
-    """Chi^2 of binned data for given scales. `floor`: fractional systematic error added in
+    """Chi^2 of binned data for given scales. `curves`: one ShapeCurves, or a dict
+    {tracer: ShapeCurves} (multi-mass: one per observed sample's mass component). `floor`: fractional systematic error added in
     quadrature. Mean-velocity data (vT) are compared in absolute value unless `sign_vT`
     (+1/-1) is given (the sense of rotation is a free sign in spherical models)."""
     tot = 0.0
@@ -188,7 +201,8 @@ def chi2(curves, scales, data, floor=0.02, sign_vT=None, use=None):
     for s in data["sets"]:
         if use is not None and s["label"] not in use:
             continue
-        m = predict(curves, scales, s["R"], s["key"], s["unit"])
+        cur = curves[s.get("tracer", "gaia")] if isinstance(curves, dict) else curves
+        m = predict(cur, scales, s["R"], s["key"], s["unit"])
         val = s["value"]
         if s["key"] == "vT":
             val = np.abs(val) if sign_vT is None else sign_vT * val
@@ -206,8 +220,9 @@ def fit_scales(curves, data, d_prior=None, floor=0.02, use=None, x0=None):
     par = data["params"]
     D, eD = (par["D"], max(par["eD"], 0.02 * par["D"])) if d_prior is None else d_prior
     # starting guess: r0 from r_h, v0 from the outermost-to-inner dispersion level
-    r0_guess = par["rhl_arcmin"] / curves.r_half if x0 is None else x0[0]
-    v_guess = par["sig0"] / max(curves.sig_los_tot[0], 1e-3) if x0 is None else x0[1]
+    c0 = curves[next(iter(curves))] if isinstance(curves, dict) else curves
+    r0_guess = par["rhl_arcmin"] / c0.r_half if x0 is None else x0[0]
+    v_guess = par["sig0"] / max(c0.sig_los_tot[0], 1e-3) if x0 is None else x0[1]
 
     def f(t):
         sc = Scales(np.exp(t[0]), np.exp(t[1]), t[2])

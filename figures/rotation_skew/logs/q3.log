@@ -1,0 +1,8 @@
+== two_odd_f0.4: 5 two-component / cold all-prograde, f=0.4, T_c/T_h=0.5
+  two_odd_f0.4: kappa needed = 3.50 > 1, capped at 1
+  two_odd_f0.4: amp=1  <vT>/sigR(35deg) at [1.8 2.3 2.9 3.5 4.3 5.5] = [0.2  0.2  0.19 0.19 0.18 0.18]  (59s)
+   i=35, 1.5-8 R_h: vT/sR=0.18 sT/sR=0.98 h3T=-0.127 kggT=-0.39 kggR=-0.52 h3R=-0.010 A/s=0.13 eps=0.000 acc=1.00 (175s)
+== tanh_L3: 1 King+tanh / L0=3 R_h sigma
+  tanh_L3: kappa needed = 1.85 > 1, capped at 1
+  tanh_L3: amp=1  <vT>/sigR(35deg) at [1.8 2.3 2.9 3.5 4.3 5.5] = [0.27 0.31 0.34 0.37 0.39 0.42]  (3s)
+   i=35, 1.5-8 R_h: vT/sR=0.35 sT/sR=0.94 h3T=-0.117 kggT=-0.38 kggR=-0.48 h3R=+0.006 A/s=0.25 eps=-0.000 acc=1.00 (99s)

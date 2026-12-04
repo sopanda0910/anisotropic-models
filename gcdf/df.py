@@ -76,6 +76,28 @@ def f1_lowered_isothermal(g=1.0, E_max=0.0, A=1.0):
     return f1
 
 
+def f1_spes(B, eta):
+    """SPES energy part (Claydon, Gieles, Varri, Heggie & Zocchi 2019, MNRAS, arXiv:1903.05954,
+    eqs 3-4), sigma = 1, written with E = -eps (eps = Phi_t - Phi - v^2/2 = their E-hat):
+        bound, E <= 0:              exp(eps) - B - C eps
+        potential escapers, E > 0:  (1 - B) exp(eps / eta^2)
+    with C = 1 - (1 - B)/eta^2, so that f and df/dE are continuous at E = 0.
+    B = 1 gives C = 1, i.e. Wilson (g = 2: e^eps - 1 - eps), with no escapers (King, C = 0,
+    is not in the family). 0 <= B <= 1, 0 < eta <= 1.
+    The escaper branch never reaches zero: the model needs a cut-off energy E_cut > 0
+    (DF with E_max = E_cut), set by solve_spes from a stop radius D r_crit."""
+    C = 1.0 - (1.0 - B) / eta**2
+
+    def f1(E):
+        E = np.asarray(E, float)
+        eps = -E
+        bound = np.exp(np.minimum(eps, 700)) - B - C * eps
+        esc = (1.0 - B) * np.exp(np.minimum(eps, 0.0) / eta**2)
+        return np.where(E <= 0, np.maximum(bound, 0.0), esc)
+    f1.B, f1.eta, f1.C = B, eta, C
+    return f1
+
+
 def f1_bh_cusp(f1, eps_b, p=0.25, E_max=0.0):
     """Energy part with a central black-hole cusp (THEORY §11.3, T.23):
          f(eps) = f1(eps)                      eps <= eps_b

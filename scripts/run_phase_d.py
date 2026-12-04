@@ -2,6 +2,7 @@
 
 Usage:  .venv/Scripts/python scripts/run_phase_d.py [NGC6752] [NGC104] [NGC6121 ...]
         .venv/Scripts/python scripts/run_phase_d.py --survey      (all of gcdata.SURVEY)
+        .venv/Scripts/python scripts/run_phase_d.py --survey2     (gcdata.SURVEY2; --survey3, --ext)
 Order: prepare_gaia -> prepare_los -> prepare_hst (if a HACKS catalogue exists)
        -> (prepare_crowded, 47 Tuc only) -> explore_kinematics.
 47 Tuc takes ~10 min, NGC 6752 ~2 min. The survey figures are made afterwards by
@@ -15,9 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gcdata as g  # noqa: E402
 
-names = sys.argv[1:] or ["NGC6752", "NGC104"]
-if names == ["--survey"]:
-    names = g.SURVEY
+names = g.survey_names(sys.argv[1:]) or ["NGC6752", "NGC104"]   # --survey, --survey2, --survey3, --ext
 for name in names:
     p = g.cluster_params(name)
     steps = ["prepare_gaia.py", "prepare_los.py"]

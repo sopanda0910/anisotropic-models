@@ -1,6 +1,7 @@
 """Qualitative comparative kinematic survey of the clusters processed by run_phase_d.py.
 
 Usage:  .venv/Scripts/python scripts/survey_compare.py [NGC104 NGC6752 ...]   (default: gcdata.SURVEY)
+        .venv/Scripts/python scripts/survey_compare.py --all --out figures/survey_ext   (extended sample)
 
 Reads data/interim/<name>_prof_*.csv, *_rot_los.csv and *_summary.json, and writes
   figures/survey/a_anisotropy.png         sigma_T/sigma_R vs R/r_h (HST + Gaia), small multiples
@@ -91,8 +92,13 @@ def load(name):
         gp["reliable"] = gp.R >= rmin
         # bins beyond 0.6 r_t (Jacobi radius) are dropped: counts collapse and the field dominates
         inside = gp.R < 0.6 * p["rt_arcmin"]
-        gp["good"] = gp.reliable & (gp.n_mem >= 150) & inside
-        gp["ok"] = gp.reliable & (gp.n_mem >= 25) & inside
+        # failed-fit guard (added for the extended sample): in a field-dominated outer bin the
+        # "cluster" Gaussian can capture field stars (NGC 2808 at 31', member fraction 1%,
+        # sigma = 34 km/s). Drop bins whose 1D sigma exceeds 1.5 sigma_0; no bin of the
+        # original 15 clusters is affected.
+        sane = np.sqrt(0.5 * (gp.sR_kms ** 2 + gp.sT_kms ** 2)) <= 1.5 * p["sig0"]
+        gp["good"] = gp.reliable & (gp.n_mem >= 150) & inside & sane
+        gp["ok"] = gp.reliable & (gp.n_mem >= 25) & inside & sane
         # total tangential second moment ratio sqrt(sigma_T^2 + <v_T>^2)/sigma_R (rotation included)
         tt = np.sqrt(gp.sT ** 2 + gp.mT ** 2)
         gp["tot"] = tt / gp.sR
@@ -616,7 +622,8 @@ def fig_central(D, S):
         ax.set_xscale("log")
         ax.set_xlim(0.5, p["rhl_arcmin"] * 60 * 1.6)
         ax.set_ylim(0, None)
-        rin = s.get("central_fine", s["central"])["R_in_arcsec"]
+        cen = s.get("central_fine") or s.get("central")   # NGC 6144 has a single HST bin: neither
+        rin = cen["R_in_arcsec"] if cen else h.R.values[0] * 60 if len(h) else np.nan
         ax.set_title(f"{p['display']}: innermost bin {rin:.1f}\"", fontsize=8.5)
     list(axs)[0].legend(fontsize=7, loc="lower left")
     for ax in list(axs)[::5]:
@@ -684,4 +691,12 @@ def main(names):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or g.SURVEY)
+    # --out DIR writes the figures and table elsewhere (the extended sample goes to
+    # figures/survey_ext/, so the 15-cluster figures/survey/ stays as it is):
+    #   survey_compare.py --all --out figures/survey_ext
+    args = sys.argv[1:]
+    if "--out" in args:
+        i = args.index("--out")
+        OUT = os.path.join(g.ROOT, args[i + 1]) if not os.path.isabs(args[i + 1]) else args[i + 1]
+        del args[i:i + 2]
+    main(g.survey_names(args) or g.SURVEY)

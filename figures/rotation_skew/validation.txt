@@ -1,0 +1,45 @@
+V1 rotframe orientation average vs T.26 (omega=0.08): max rel diff 4.48e-03, median 4.65e-06
+V2 rigid omega=0.08: acceptance 0.307, w_max 3.28; max |<v_phi> MC - exact|/err = 1.9
+     r=0.5R_h s=0.35: <v_phi> 0.153 vs 0.121, sig_phi 0.900 vs 0.898
+     r=0.5R_h s=0.95: <v_phi> 0.321 vs 0.320, sig_phi 0.897 vs 0.893
+     r=1.0R_h s=0.35: <v_phi> 0.273 vs 0.232, sig_phi 0.770 vs 0.772
+     r=1.0R_h s=0.95: <v_phi> 0.575 vs 0.569, sig_phi 0.740 vs 0.739
+     r=2.0R_h s=0.35: <v_phi> 0.408 vs 0.395, sig_phi 0.566 vs 0.562
+     r=2.0R_h s=0.95: <v_phi> 0.753 vs 0.741, sig_phi 0.470 vs 0.472
+     r=4.0R_h s=0.36: <v_phi> 0.413 vs 0.401, sig_phi 0.257 vs 0.249
+     r=4.0R_h s=0.95: <v_phi> 0.514 vs 0.511, sig_phi 0.211 vs 0.211
+     N(equator)/N(pole) band ratio at 2 R_h: MC 1.844 vs exact 1.838
+     projected 35 deg, 0.6-6 R_h: max |vT/sR MC - exact| = 0.030, max |sT/sR MC - exact| = 0.019  (rings narrowed by rescaling)
+V2 differential u_max=1.5 L1=0.3R_h: acceptance 0.092, w_max 22.88; max |<v_phi> MC - exact|/err = 1.1
+     r=0.5R_h s=0.35: <v_phi> 0.676 vs 0.697, sig_phi 0.861 vs 0.878
+     r=0.5R_h s=0.95: <v_phi> 0.803 vs 0.791, sig_phi 0.707 vs 0.694
+     r=1.0R_h s=0.35: <v_phi> 0.812 vs 0.812, sig_phi 0.650 vs 0.655
+     r=1.0R_h s=0.95: <v_phi> 0.663 vs 0.659, sig_phi 0.564 vs 0.557
+     r=2.0R_h s=0.35: <v_phi> 0.700 vs 0.705, sig_phi 0.424 vs 0.419
+     r=2.0R_h s=0.95: <v_phi> 0.504 vs 0.504, sig_phi 0.410 vs 0.406
+     r=4.0R_h s=0.35: <v_phi> 0.473 vs 0.481, sig_phi 0.267 vs 0.264
+     r=4.0R_h s=0.95: <v_phi> 0.341 vs 0.338, sig_phi 0.250 vs 0.251
+     N(equator)/N(pole) band ratio at 2 R_h: MC 0.901 vs exact 0.888
+     projected 35 deg, 0.6-6 R_h: max |vT/sR MC - exact| = 0.014, max |sT/sR MC - exact| = 0.008  (rings narrowed by rescaling)
+V2 tanh kappa=1 L0=0.01R_h: acceptance 1.000, w_max 1.00; max |<v_phi> MC - exact|/err = 2.2
+     r=0.5R_h s=0.35: <v_phi> 0.788 vs 0.739, sig_phi 0.577 vs 0.538
+     r=0.5R_h s=0.95: <v_phi> 0.751 vs 0.740, sig_phi 0.538 vs 0.537
+     r=1.0R_h s=0.35: <v_phi> 0.667 vs 0.658, sig_phi 0.469 vs 0.467
+     r=1.0R_h s=0.95: <v_phi> 0.650 vs 0.659, sig_phi 0.464 vs 0.466
+     r=2.0R_h s=0.35: <v_phi> 0.553 vs 0.535, sig_phi 0.373 vs 0.371
+     r=2.0R_h s=0.95: <v_phi> 0.524 vs 0.535, sig_phi 0.367 vs 0.371
+     r=4.0R_h s=0.35: <v_phi> 0.380 vs 0.383, sig_phi 0.259 vs 0.262
+     r=4.0R_h s=0.95: <v_phi> 0.385 vs 0.383, sig_phi 0.268 vs 0.262
+     N(equator)/N(pole) band ratio at 2 R_h: MC 1.008 vs exact 1.000
+     projected 35 deg, 0.6-6 R_h: max |vT/sR MC - exact| = 0.008, max |sT/sR MC - exact| = 0.006  (rings narrowed by rescaling)
+V2 rot-frame Omega(eps) p=2: acceptance 0.987, w_max 1.01; max |<v_phi> MC - exact|/err = 2.1
+     r=0.5R_h s=0.35: <v_phi> 0.071 vs 0.025, sig_phi 0.957 vs 0.914
+     r=0.5R_h s=0.95: <v_phi> 0.105 vs 0.068, sig_phi 0.913 vs 0.913
+     r=1.0R_h s=0.35: <v_phi> 0.030 vs 0.016, sig_phi 0.818 vs 0.806
+     r=1.0R_h s=0.95: <v_phi> 0.038 vs 0.043, sig_phi 0.807 vs 0.806
+     r=2.0R_h s=0.35: <v_phi> 0.042 vs 0.008, sig_phi 0.689 vs 0.651
+     r=2.0R_h s=0.95: <v_phi> 0.034 vs 0.022, sig_phi 0.651 vs 0.651
+     r=4.0R_h s=0.35: <v_phi> 0.012 vs 0.003, sig_phi 0.467 vs 0.463
+     r=4.0R_h s=0.95: <v_phi> -0.001 vs 0.008, sig_phi 0.459 vs 0.463
+     N(equator)/N(pole) band ratio at 2 R_h: MC 1.012 vs exact 1.000
+     projected 35 deg, 0.6-6 R_h: max |vT/sR MC - exact| = 0.013, max |sT/sR MC - exact| = 0.004  (rings narrowed by rescaling)

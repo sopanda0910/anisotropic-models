@@ -139,7 +139,21 @@ def run(name):
     base = os.path.join(g.INTERIM, p["gaia_name"])
     G = pd.read_csv(base + "_gaia.csv.gz")
     G = G[G.R < P.R.max() * 1.05].copy()
-    dt = epoch - 2017.5
+    # The HACKS (ra, dec) turn out NOT to be at the stated reference epoch: they coincide with the
+    # Gaia positions without any epoch propagation (median separation 0.00-0.04" for NGC 6752,
+    # NGC 6397, M4, vs 0.05-0.17" when propagated). Propagating broke the match for high-PM
+    # clusters (M4: 26 matches). We therefore match without propagation (dt = 0); the old
+    # behaviour (dt = epoch - 2017.5) is recorded as a check.
+    bright = G.phot_g_mean_mag < 18
+    nm = {}
+    for dt_try in (epoch - 2017.5, 0.0):
+        ra_ = G.ra + G.pmra * dt_try / 3.6e6 / np.cos(np.deg2rad(G.dec))
+        de_ = G.dec + G.pmdec * dt_try / 3.6e6
+        i_, _ = g.crossmatch(ra_[bright].values, de_[bright].values, P.ra.values, P.dec.values, 0.1,
+                             p["ra0"], p["dec0"])
+        nm[round(dt_try, 2)] = int((i_ >= 0).sum())
+    print(f"[{name}] Gaia(G<18) x HST matches within 0.1\" for dt = {nm}")
+    dt = 0.0
     G["ra_h"] = G.ra + G.pmra * dt / 3.6e6 / np.cos(np.deg2rad(G.dec))
     G["dec_h"] = G.dec + G.pmdec * dt / 3.6e6
     idx, sep = g.crossmatch(G.ra_h.values, G.dec_h.values, P.ra.values, P.dec.values, 0.1, p["ra0"], p["dec0"])
@@ -165,7 +179,7 @@ def run(name):
     print(f"[{name}] Gaia x HST: {m.sum()} matched, {good.sum()} good; "
           f"median offset (Gaia - systemic - HST) = ({Xg.dpmra.median():.4f}, {Xg.dpmdec.median():.4f}) mas/yr")
     print(zb.to_string(index=False))
-    summ = dict(n_pm=len(P), epoch=epoch, bright_limit_f606w=mlim, error_cut_masyr=ecut, abs_zero_point=zp, phot=phot, n_quality=int(mask.sum()),
+    summ = dict(n_pm=len(P), epoch=epoch, xmatch_counts_by_dt=nm, bright_limit_f606w=mlim, error_cut_masyr=ecut, abs_zero_point=zp, phot=phot, n_quality=int(mask.sum()),
                 n_bright=int(P.bright.sum()), n_faint=int(P.faint.sum()), R_max_arcmin=float(P.R.max()),
                 field_mean=mf.tolist(), field_cov=cf.tolist(),
                 n_gaia_match=int(m.sum()), n_gaia_match_good=int(good.sum()),

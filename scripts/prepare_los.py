@@ -22,20 +22,45 @@ sys.path.insert(0, os.path.dirname(__file__))
 import gcdata as g  # noqa: E402
 
 
+# Alternative column order of some per-star files (found for NGC 5272 = M3, 2026-12-04):
+#   RA DEC DCEN RV E_RV P_Mem NRV MJD P_Single  G +- e  B-R +- e  P_Mem_PM
+# Its P_Mem is NOT the usual RV membership: it falls steeply with |v - v_sys| even for
+# clear members (median 0.68 at |dv| < 5 km/s, 0.27 at 5-10 km/s, 0.02 at 15-20 km/s for M3,
+# sigma_0 = 8 km/s), so a 0.5 threshold would cut the velocity wings and bias sigma low.
+# P_Mem_PM behaves the same way (for |dv| < 10 km/s stars: quartiles 0.39 / 0.71 / 0.90; for
+# |dv| > 60 km/s: all 0). For this format only, members are P_Mem > ALT_PMEM_MIN and
+# P_Mem_PM > ALT_PMEM_MIN (or no PM): this removes the |dv| > ~20 km/s and PM non-members;
+# the LOS profile fits keep their outlier component for the rest.
+ALT_PMEM_MIN = 0.002
+
+
 def read_baumgardt_rv(p):
     path = os.path.join(g.RAW, "baumgardt", f"{p['bm_name']}.txt")
     rows = []
     with open(path) as fh:
+        alt = "P_Mem NRV" in fh.readline()
+        fh.seek(0)
         for i, line in enumerate(fh):
             if i < 2 or not line.strip():
                 continue
             t = line.split()
+            if alt:
+                ra, dec, dcen, v, ev, pm_, nrv, mjd, ps = [float(x) for x in t[2:11]]
+                G = float(t[11]) if len(t) >= 14 else np.nan
+                BR = float(t[14]) if len(t) >= 17 else np.nan
+                ppm = float(t[17]) if len(t) >= 18 else 9.999
+                pm_ = 1.0 if pm_ > ALT_PMEM_MIN else 0.0
+                ppm = ppm if ppm > 9 else (1.0 if ppm > ALT_PMEM_MIN else 0.0)
+                rows.append([ra, dec, dcen, v, ev, nrv, mjd, ps, pm_, ppm, G, BR])
+                continue
             nums = [float(v) for v in t[2:12]]
             G = float(t[12]) if len(t) >= 15 else np.nan
             BR = float(t[15]) if len(t) >= 18 else np.nan
             rows.append(nums + [G, BR])
     cols = ["ra", "dec", "dcen", "v", "ev", "nrv", "mjd", "p_single", "pmem_rv", "pmem_pm", "G", "bp_rp"]
     df = pd.DataFrame(rows, columns=cols)
+    if alt:
+        print(f"[{p['name']}] alternative per-star RV format: members = P_Mem, P_Mem_PM > {ALT_PMEM_MIN}")
     df.loc[df["pmem_pm"] > 9, "pmem_pm"] = np.nan   # 9.999 = no Gaia PM available
     df.loc[df["mjd"] > 99999, "mjd"] = np.nan
     return df

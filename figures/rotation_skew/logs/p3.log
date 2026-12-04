@@ -1,0 +1,14 @@
+== two_odd_f0.2: 5 two-component / cold all-prograde, f=0.2, T_c/T_h=0.5
+Traceback (most recent call last):
+  File "C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\scripts\rotation_skew_check.py", line 548, in <module>
+    run(a[1:] or None)
+    ~~~^^^^^^^^^^^^^^^
+  File "C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\scripts\rotation_skew_check.py", line 340, in run
+    amp, m, rot, f_full, rh, vcal = calibrate(key, S[key])
+                                    ~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\scripts\rotation_skew_check.py", line 213, in calibrate
+    rh = proj_rh(m)
+  File "C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\scripts\rotation_skew_check.py", line 68, in proj_rh
+    S = model.project(R)["Sigma"]
+        ^^^^^^^^^^^^^
+AttributeError: 'MultiMassModel' object has no attribute 'project'
