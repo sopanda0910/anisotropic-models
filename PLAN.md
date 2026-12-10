@@ -363,3 +363,164 @@ Per-star likelihood (THEORY §12.2; gcdf/vdf.py, gcdf/likelihood.py, scripts/fit
     counts); true W0 preferred over W0 +- 1 by Delta lnL 3.7-29 (2 mocks).
   - Fit cost ~5 min per model shape (L-BFGS-B over 7 scales); parallel over the shape grid.
   First real fit running: NGC 288 King W0 = 3-8.
+
+### 2026-12-04 — NGC 288 per-star fits; SPES (potential escapers)
+* King family (rfrac = 1.0): ridge at g ~ 2.5-2.75, W0 ~ 1.25-2.25 (de Boer+2019 LIMEPY
+  g = 2.69). s_gaia ~ 1.16, d ~ 9.16 kpc, s_los ~ 1.8 (LOS wings: probably unflagged binaries).
+  Cutting the data at 0.5 r_t pinned the model edge at the cut, so fits now use all stars.
+* Anisotropy: Michie ~0, CL radial up to +10.6 ln L, tangential disfavoured, pureL ~0. The
+  diagnostic (scripts/fit_star_diag.py, figures/fitstar/NGC288_diag.png) puts the whole CL gain
+  in the outermost ring (10-36'): an edge effect, not anisotropy.
+* SPES (Claydon+2019; gcdf/df.f1_spes, gcdf/selfconsistent.solve_spes): B = 1 = Wilson to
+  6e-14; f_pe 0.8-2.7%; VDF vs project 4e-4. Best W0 = 2, B = 0.999, eta = 0.3 (grid edge):
+  +19.3 ln L over the best isotropic King, more than radial CL. Ring gains: +12.7 in the
+  outer ring, |gain| <= 0.3 elsewhere; SPES keeps sigma ~ 0.02-0.03 mas/yr to ~40' where King
+  is truncated at ~22' (figures/fitstar/NGC288_diag_spes.png). NGC 288 needs no anisotropy
+  once escapers are modelled.
+* W0 mock test (2 seeds, truth W0 = 5): W0 = 5 preferred by 3.7-7 over W0 = 6, 14-29 over 4.
+
+### 2026-12-08 — Re-anchoring on the original brief (BH and DM upper limits)
+The brief's questions: (1) upper limit on a BH concealed in a given GC; (2) upper limit on the
+DM contribution to its gravity. Method asked for: hold rho(r) fixed, vary anisotropy with
+Cuddeford-Louis models (Binney p.136), likelihood of DR4 counts + PMs + LOS; DR4-quality
+pseudo-data; find the acceptable range of f and what discrepancies appear when f is too
+wrong; BH with a Bahcall-Wolf cusp (Binney §8.2, §3.1.7); worry about where the centre is.
+Status against it:
+  - Have: CL h(E,L) and Volterra inversion for any h in any potential (Mode I, gcdf/inversion);
+    BH point mass + BW cusp and DM rho_extra in Mode II; per-star likelihood with counts;
+    mocks; SPES escapers (the main DM confusion in the outskirts).
+  - Gap A: our fits are Mode II (rho changes with f). Need the brief's Mode I pipeline:
+    fixed rho_* (fitted to counts), Phi = Phi_* + Phi_BH + Phi_DM, CL (r_a, alpha) -> f1 by
+    inversion -> positivity -> VDF table -> same likelihood.
+  - Gap B: systematic "f too wrong" mock study (which observables show the discrepancy).
+  - Gap C: cluster centre as free parameters (x0, y0) in the likelihood; compare to literature
+    centres; propagate into the BH limit.
+  - Gap D: DM halo grids (mass, scale) with escapers modelled; upper limit vs halo scale.
+  - Gaia-only reach for a BH: innermost usable Gaia radius is 0.18 r_h (M4, 50") to 2.6 r_h
+    (M15) vs r_infl of a 0.5% BH of 1-10" (survey table), so Gaia alone constrains only
+    BHs of several per cent of the mass; HST is needed for tighter limits.
+  - Book sections §3.1.7, §8.2 and SDfP Chapter 9 are not in the repo (theory/binney-text.pdf
+    is the scanned §3.2-3.3 excerpt).
+* Book now in the repo: docs/StellarDynII.pdf (Binney, "Stellar Dynamics for Physicists", 455 pp).
+  Text extracted to theory/book/ (sdfp.txt; s3_1_7_nesting, s3_2_cuddeford, s8_2_cusp,
+  ch9_fitting). Book page = PDF page - 10. "Sec 3.1.7" = Nesting ergodic components (p.125);
+  p.136 = Cuddeford-Louis (3.53-3.62); §8.2 = Bahcall-Wolf cusp (p.329-336); Ch.9 = fitting.
+  Ch.9 points we follow or should: per-star likelihood with error convolution and survey
+  selection (9.11-9.12); a GC's data are biased (bright LOS stars, crowded cores, membership
+  cuts against fast stars); do not concentrate on the most likely model: sample the
+  acceptable ones (MCMC, §9.3.1).
+
+### 2026-12-08 — Fixed-density (Mode I) models for BH/DM limits; M4 started
+* gcdf/mode1.py (THEORY §17, T.38-T.39): hold rho_* fixed, Phi = Phi[rho_* + rho_x + rho_DM]
+  - M_bh/r, Cuddeford-Louis anisotropy, g(E) by inversion; g < 0 = unphysical.
+  - New Eddington inversion in psi (eddington_psi): the old ln r version gave outer densities
+    wrong by factors of several near r_t.
+  - BH: Binney's nesting recipe (bh_mode="nested") gives the right cusp but pulls the outer
+    cluster inwards (rho at 0.9 r_t -20% / -52% for M_bh = 1% / 3%). A plain r^-7/4 cusp on
+    the fixed core gives f < 0 (a flat core where the BH dominates Phi is impossible for an
+    isotropic f). Adopted (bh_mode="fixed_rho"): target = rho_* + the nested model's excess,
+    tapered beyond 5 r_infl; rho = rho_* to < 1e-6 beyond 10 r_infl.
+  - tests/validate_mode1.py: 46/46 (Mode II King and CL reproduced to <= 0.3%; BH slope 7/4,
+    <v^2> r/M = 1.091 vs Binney 1.09; DM keeps rho_* and f >= 0; VDF table vs projection 4e-5).
+* gcdf/likelihood.py: cluster centre as free parameters (recentre(data, dx, dy) [arcsec];
+  "dx", "dy" in fit_scales' free list), per-star log-likelihood output (per_star=dict),
+  profiled Gaia counts returned with return_q.
+* M4 (NGC 6121) chosen as first BH/DM target (nearest; Gaia to 0.18 r_h; 3213 HST bright,
+  2981 LOS; slow rotator). 39,687 Gaia stars inside the catalogue r_t (field included):
+  ~1.7 s per likelihood call, ~30-45 min per fitted shape. de Boer+2019: King W 7.29
+  (rt 37.5 pc), LIMEPY W 7.64 g 0.18 (rt 22.8 pc), SPES W 9.1 eta 0.34 logfPE -1.58.
+  Running: King-family grid W0 = 6-9 x g = 0.25-1.5 (logs/M4_king_grid.log).
+* scripts/mock_wrong_f.py: the brief's mock study (pseudo-data with the real stars'
+  positions, errors and field; fixed-rho truth; grid of wrong CL / BH / DM models; Delta lnL
+  per data set and radial ring).
+
+### 2026-12-08 (evening) — First M4 mock study; BH cusp rebuilt
+* Mock study (logs/M4_mockf_null.log; truth = isotropic King W0 = 7.3 on M4's real stars,
+  errors and field; 11,500 cluster + 28,097 field Gaia stars). Delta lnL vs truth, scales refitted:
+
+  | alpha | ra = 1 r_h | ra = 3 r_h | ra = 10 r_h |
+  |---|---|---|---|
+  | -1 | -208 | -42 | +0.9 |
+  | -0.5 | -59 | -7.6 | +1.4 |
+  | -0.25 | -14 | -0.2 | +0.9 |
+  | +0.25 | -26 | -7.3 | -1.2 |
+  | +0.5 | -100 | -21 | -2.8 |
+  | +1 | -382 | -68 | -6.5 |
+
+  Anisotropy setting in inside ~3 r_h is detected even when mild; beyond ~10 r_h it is not.
+  The signal is almost all Gaia proper motions; LOS velocities add little.
+* BH results from that run are void: bh_mode="fixed_rho" double-counted stars (extra stellar
+  mass 2.8-155% of M_* for mu = 0.2-5%). Replaced by bh_mode="bw" (THEORY §17, T.40): ρ_* with
+  a Bahcall-Wolf cusp inside r_infl, Binney 8.40 normalisation, excess mass a few M_bh.
+  validate_mode1.py 47/47.
+* All 4 DM fits and 6 of the 16 King-grid shapes died with MemoryError at ~17:20 (other jobs
+  on the machine filled RAM). Rerunning BH (cusp x0.5, 1, 2) + DM on 3 workers:
+  logs/M4_mockf_bw.log. King grid so far: W0 = 6, 7 (g = 0.5) done; the failed shapes need a rerun.
+* Mock rerun with bh_mode="bw" done (logs/M4_mockf_bw.log, data/interim/NGC6121_mockf_bw*.csv).
+  Delta lnL vs truth (no BH, no DM):
+
+  | model | Delta lnL | BH + cusp excess (% M_*) |
+  |---|---|---|
+  | BH 0.2% | -6.2 | 0.9 |
+  | BH 0.5% cusp x0.5 | -7.0 | 1.1 |
+  | BH 0.5% | -19.2 | 2.2 |
+  | BH 1% cusp x0.5 | -26.8 | 2.2 |
+  | BH 1% | -66.2 | 4.6 |
+  | BH 0.5% cusp x2 | -73.0 | 5.7 |
+  | BH 2% | -194 | 9.9 |
+  | BH 1% cusp x2 | -191 | 11.5 |
+  | BH 5% | -589 | 29 |
+
+  Delta lnL depends on the total central mass excess (BH + cusp stars), not on M_bh alone:
+  the kinematics outside ~r_infl cannot tell a BH from extra stars in a cusp. The
+  BH limit therefore depends on the cusp normalisation (factor ~3 between c = 0.5 and 2).
+  Breaking it needs the cusp's stars to be counted: HST star counts inside r_infl (1-10").
+  Mock sensitivity: central excess ~1% M_* (~1000 Msun) at ~3.5 sigma; HST carries ~70%.
+  DM (Plummer, a = 3 r_h): M_DM(<r_t) = 0.09 M_* -> -2.7 (undetected), 0.26 -> -23,
+  0.86 -> -177, 2.6 -> -818. Mock DM sensitivity ~0.1-0.25 M_* inside r_t; mostly Gaia.
+* 21:20 King grid stopped by request (RAM nearly full). Finished: W0 = 6 and 7 at g = 0.5 (lnL -190788, -190714),
+  saved to data/interim/NGC6121_fitstar_king_partial.csv. Still to run: W0 = 8, 9 all g; W0 = 6, 7 at g = 0.25, 1, 1.5.
+* 2026-12-09: overnight King runs killed by a Windows Update restart (02:57). Finished: W0 = 6, g = 1.5,
+  lnL -190217 (+571 vs g = 0.5; grid edge -> g = 2 added). Relaunch at 08:00 stopped at 08:45 by request
+  (memory needed for other work). To resume, run with --rfrac 1.0: "W0=8,9;g=0.25,0.5,1.0,1.5",
+  "W0=6,7;g=0.25,1.0,2.0", "W0=7;g=1.5".
+
+### 2026-12-10 — M4 King-family grid complete (data/interim/NGC6121_fitstar_king_all.csv)
+* 16 of 18 shapes fitted (W0 = 6-9 x g = 0.25-1.5, plus g = 2 at W0 = 6, 7); W0 = 8 g = 0.5 and
+  W0 = 9 g = 0.25 diverged (r0 -> 1e84-1e148). Interrupted twice (Windows Update restart, battery sleep).
+* Best: W0 = 6, g = 1.5, lnL -190217 (r0 2.47', v0 4.56, d 1.72 kpc, r_t 69'). Next: W0 = 7 g = 1.5
+  (-101), W0 = 6 g = 2 (-160), W0 = 7 g = 1 (-166). Low g strongly disfavoured (g = 0.25: -700 to -850).
+  W0 = 6 is the grid edge: try W0 = 4, 5 and g = 1.25, 1.75.
+* Warning signs before any BH/DM fit on real data:
+  - s_los = 6.3-6.5 in every fit: LOS errors inflated x6. The model misses the LOS velocity
+    distribution (binaries / non-member wings?) whatever the shape.
+  - s_gaia = 1.5-2.2 everywhere.
+  - Two families of optima: (v0 ~4.1-4.6, s_hst ~1.6-2.8) and (v0 ~4.9-6, s_hst ~0.4-0.5).
+    Non-smooth lnL across neighbours (W0 = 7 g = 2 at -698 vs -101 / -160) suggests some fits
+    stuck in the wrong mode: need multi-start fits.
+  - Fitted d = 1.68-1.75 kpc vs catalogue 1.85 kpc.
+
+### 2026-12-10 — Residual diagnosis of the best King fit (W0 = 6, g = 1.5)
+Scripts: scratchpad resid_diag.py (per-subset z = u/sqrt(sigma_model^2 + err^2), per-subset preferred
+error scale), rot_check.py, xm_scale.py (HST-Gaia PM differences of crossmatched stars).
+* s_los = 6.4 is caused by ~7 Gaia DR4 RVS ("G4") stars flagged members with |v_rel| = 190-930 km/s.
+  The LOS field term (a 40 km/s Gaussian) cannot absorb them, so the fit inflates every error to
+  reach them. G4 stars alone prefer s = 11; Baumgardt (BM) stars prefer s ~ 2 and have
+  sd(z) = 1.07-1.12 at s = 1. Only 1 BM member is beyond 4 sigma.
+  Fix: a broad outlier term in the LOS likelihood, plus separate error scales for BM and G4.
+* s_hst = 2.2 does not reflect HST errors. In the HST-Gaia matches, s_HST = 1.0 +- 0.1 at every
+  radius and error ratio. Gaia errors in the crowded core are too small by about 2x
+  (s_G = 1.6 at 1.5-3', 2.6 inside 0.5'). With s_hst free, the fit uses it to absorb a real excess
+  in the central dispersion: HST sd = 0.55-0.61 mas/yr against 0.49-0.52 from the model plus errors
+  0.12, so the centre runs ~10% hotter than a King model tied to Gaia's outskirts.
+  The same tension explains the two families of optima: the high-v0 / s_hst ~ 0.4 family fits the
+  hot centre and gives up the outskirts. A free s_hst would hide a BH signal, so fix
+  s_hst ~ 1 (prior from the crossmatch).
+* Gaia (R >= 2'): members have sd(z_R) ~ 1.0 but sd(z_T) ~ 1.05-1.15 at every R and magnitude.
+  Raw sd_T/sd_R = 1.03-1.12 for 2-25'. This is not rotation (<mu_T> <= 0.03 mas/yr ~ 0.2 km/s),
+  so it looks like real tangential anisotropy in the outskirts; HST in the core is isotropic.
+  s_gaia = 1.5 is partly crowding (R ~ 2-7') and partly field-model mismatch beyond 30'
+  (few members there; those bins prefer s = 3-4).
+* Proposed likelihood changes before refits: LOS outlier component + s_los per source; s_hst
+  fixed or given a prior of 1.0 +- 0.1; s_gaia allowed to vary with local crowding (R).
+  Then recheck d (the LOS outliers bias v0, and through it d).

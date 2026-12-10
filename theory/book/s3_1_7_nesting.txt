@@ -1,0 +1,170 @@
+--- book p125 ---
+3.1 Ergodic DFs 125
+phase-space density f is overwhelmed by the increase in the density of states
+g. In the Plummer sphere gf peaks at E = −0.4GM0/b on account of the
+steeper asymptotic decline of density with radius (ρ ∼ r−5) in a Plummer
+sphere.
+nestedCptsSec
+3.1.7 Nesting ergodic components Nesting ergodic components
+It’s often helpful to think of a stellar system as comprising a series of com-
+ponents – for example a nuclear star cluster that sits at the centre of a much
+larger and more massive bulge – in §8.3 we will work with just such a model
+of the centre of our Galaxy. The issue then is, how to construct a DF f(H)
+from the ergodic DFs f1(H) and f2(H) of the two components? The answer
+is not simple addition, f(H) = f1(H) + f2(H), as can be understood by
+considering the case of a nuclear star cluster.
+In §8.2 we’ll see that interactions between stars orbiting a black hole
+(BH) tend to establish a polytropic DF, f1 ∝|H|1/4. This simple DF should
+hold in the region within which the BH at the galactic centre dominates the
+gravitational ﬁeld. On much lager scales, the gravitational ﬁeld is dominated
+by the galaxy’s widely distributed stars and dark matter. In the absence of
+the BH and its enveloping star cluster, the galaxy could be modelled by a
+Hernquist or isochrone DF f2(H). The dynamics of the star cluster should be
+unaﬀected by the larger-scale, spherical, distribution of stars because those
+stars contribute negligibly to the gravitational ﬁeld within the star cluster
+– but they signiﬁcantly deepen the gravitational potential well within which
+the star cluster sits. So adding the host galaxy lowers the H value of each
+and every cluster star, and this lowering would wrongly predict a change in
+the phase-space density if we continued to describe the cluster by f1(H).
+A similar problem arises in relation to the use of f2(H) to model the
+host because the BH drastically lowers the potential at the host’s centre,
+with the consequence that the H values of many stars drop below the lowest
+value of H for which f2 is deﬁned (cf. lower panel of Figure 3.2). Fortunately,
+there’s a neat resolution of these problems.
+We assume for simplicity that the system’s potential Φ(r) is known
+with the consequence that for any energy E we can compute the angular
+momentum Lc(E) of the corresponding circular orbits. Given the phase-
+space location w of a cluster star, we compute E and Lc(E). Then we
+compute the energy E1 of the circular orbit with that angular momentum
+in the star cluster’s potential – that is with no embedding host. Now we
+evaluate f1 on E1 rather than on E. This procedure is mirrored in the case
+of stars belonging to the host: given w, we compute Lc(E) in the actual
+potential and then determine the energy E2 of the corresponding circular
+orbit in the host minus the star cluster: the phase-space density of host stars
+is f2(E2). The phase-space density of stars at w, regardless of component,
+is simply f(w) = f1(E1) + f2(E2).
+It’s instructive to apply this algorithm to a host star that’s located
+very close to the system’s centre. At the star’s energy, Lc is negligible, so
+E2 = Φ2(0), the value of the host’s potential at its centre, and f2(Φ2) is
+--- book p126 ---
+126 Chapter 3: Mean-ﬁeld theory II: Models
+Figure 3.4 A model of the centre of our Galaxy. The green dash-dot lines show the density
+and contained mass of the embedding Galaxy, modelled as an isochrone sphere. The full
+black curves model the star cluster around the the black hole Sgr A* – the horizontal
+dotted line marks the black hole’s mass. The blue dashed curve in the lower plot shows
+the density obtained when the DF f ∝ |H|1/4 is used in the presence of an embedding
+potential. The blue dashed line in the upper plot shows the combined mass of star cluster
+and host. The BH dominates the stellar mass at r <rinﬂ = 4.9 pc.
+SgrAfig
+the well-deﬁned peak phase-space density in the host. Similarly, the angular
+momentum of a cluster star that’s on a tight orbit around the BH is unaf-
+fected by host even though the host diminishes its energy. So E1 and f1(E1)
+are unaﬀected by adding the host. There is a potential problem regarding
+cluster stars that are situated far from the BH. With the host present, larger
+values of Lc are obtainable at a given radius than in the bare cluster. So
+in the composite system, the algorithm assigns to stars at moderate radii
+probability density that in the bare system is assigned to very distant stars:
+the algorithm pulls the outer reaches of the cluster towards the centre in a
+way that can be problematic.
+Figure 3.4 shows density ρ(r) (lower panel) and contained mass M(r) in
+a model of the centre of our Galaxy in which a nuclear star cluster with DF
+f ∝|H|1/4 is embedded in an isochrone sphere. The green dot-dash curves
+relate to the isochrone host, which has M0 = 6 × 1010 M⊙ and b = 900 pc.
+The upturn in its density inside r = 1 pc is caused by host stars being drawn
+in by the gravitational ﬁeld of the BH, which has M = 4 × 106 M⊙. The
+red dash-dot line in the lower panel shows the density ρ ∝ r−7/4 that is
+generated by a DF f ∝|H|1/4 in a BH’s gravitational ﬁeld (Problem 3.4),
+while the blue dashed curve shows the density produced by this power-law
+Show that M(r)
+diverges
+DF in the presence of the host’s potential: at r< 1 pc the curve asymptotes
+to the analytic result ρ∝r−7/4 but at r> 1 pc it lies far above the ρ∝r−7/4
+line as a result of stars being pulled in by the host’s potential. The black
+curves show the density and contained mass of a model of the star cluster
+--- book p127 ---
+3.1 Ergodic DFs 127
+Figure 3.5 The black, red and green curves show M(r) in the three-component model
+of the Galactic centre that [21] ﬁtted to data. The cyan curve shows M(r) in the model
+deﬁned by two ergodic DFs.
+SormaniGCfig
+Figure 3.6 Circular speed versus radius in the model of the centre of our Galaxy plotted
+in Figure 3.4.GCmodeltwoVc
+that’s consistent with observations. This results from adopting
+BWDFmodified f1(H) ∝|H|1/4 exp [ −L2 c/(GMrcut) ] , (3.31)
+where M = 4 × 106 M⊙ is the BH’s mass and rcut = 100 pc. The exponential
+drives down the density of cluster stars with angular momentum larger than√GMrcut.
+The cyan curve in Figure 3.5 superposes this mass proﬁle on mass pro-
+ﬁles from a three-component model of the Galactic centre that Sormani et
+al. ﬁtted to observational data [21]. The solid black curve in Figure 3.5 shows
+the sum of the masses from a nuclear cluster and a nuclear disc (shown by
+black dotted and orange dashed lines, respectively). The green dot-dashed
+line again shows the contribution of the Galaxy’s bulge. The cyan curve
+from our model agrees with the complex data-driven model almost perfectly
+at r > 2 pc. At smaller radii it lies above the data-driven model because it
+is based on the theoretical prediction that ρ∝r−7/4 where gravity is domi-
+nated by the BH. Obscuration by dust makes it extremely hard to determine
+the density observationally close to the BH – for discussion diﬃculties en-
+countered modelling the Galactic centre, see [22]
+Figure 3.6 shows the circular speed vc(r) in our model. This is rather
+ﬂat at r>rinﬂ ≃ 2.7 pc but rises steeply inside rinﬂ where the BH dominates
+--- book p128 ---
+128 Chapter 3: Mean-ﬁeld theory II: Models
+the gravitational ﬁeld. In §8.3 we’ll use this model to estimate the rate at
+which the BH eats stars.
+anisosec
+3.2 Anisotropic spherical models Anisotropic spherical models
+It is unlikely that any real stellar system has an ergodic DF: among orbits
+of a given energy, those with small total angular momenta L = |x × v| are
+likely to be more heavily populated for one of two reasons. In a globular
+cluster, a fraction of stars outside the cluster’s core have been scattered
+onto their fairly energetic orbits by encounters with other stars. Most such
+encounters take place in the dense cluster core, with the consequence that
+stars are ejected onto orbits with low angular momentum. The structure of
+a dark halo, by contrast, reﬂects the way it formed from the re-collapse of an
+overdense portion of the expanding universe: dark-matter particles moved
+onto their present orbits by falling towards the centre of the overdensity. If
+the overdensity were perfectly spherical, and the particles fell from rest, they
+would all have zero angular momentum. Since the overdensity was not quite
+spherical and most particles never came completely to rest, particles do have
+a little angular momentum but are on very eccentric orbits.
+We can create models that reﬂect this bias towards orbits with low-
+angular momentum and thus high eccentricity by taking the DF to be a
+function f(H,L) that decreases as L increases. The simplest way to do this
+is to multiply an ergodic DF f(E) by a function h(L).
+betasec
+3.2.1 Models with constant anisotropy
+Models with constan 
+anisotropy
+Instructive (but not realistic) examples are furnished by the choice h(L) =
+L−2β, so
+constbetaf
+f(E,L) = L−2βf1(E). (3.32)
+We gain insight into the implications of this choice by computing the ratio
+σ2 t /σ2 r of the variances of tangential and radial components of velocity. We
+use spherical polar coordinates (v,η,ψ) in velocity space oriented such that
+vpolar vr = v cos η, vθ = v sin η cos ψ, vφ = v sin η sin ψ. (3.33)
+Then with vt denoting the tangential speed vt ≡
+√
+v2 ϑ + v2 φ, we have
+σ2 t
+σ2r ≡
+⟨
+v2 t ⟩
+⟨v2r⟩ =
+∫
+d3v (v sin η)2h(rv sin η)f1( 1 2v2 + Φ)∫
+d3v (v cos η)2h(rv sin η)f1( 1 2v2 + Φ)
+=
+∫ ∞
+0 dvv4−2β∫π 0 dη sin3−2βηf1( 1 2v2 + Φ)∫ ∞
+0 dvv4−2β∫π 0 dη sin1−2βη cos2 ηf1( 1 2v2 + Φ)
+=
+∫π
+0 dη sin3−2βη∫π
+0 dη sin1−2βη cos2 η =
+(∫π
+0 dη sin1−2βη∫π
+0 dη sin3−2βη − 1
+)−1
+.
+(3.34)

@@ -1091,3 +1091,90 @@ Implementation sketch (not built):
 * Inside ≈ 0.3 r_J the tidal terms are ≲ 10% and the spherical families above are adequate.
   The Hill-frame model matters for the potential-escaper envelope and for κ_R near 0.3 r_t.
 * It is distinct from (and complementary to) the internal rotating-frame f(E_J, L) of §15.
+
+---
+
+## 17. Fixed-density models: the brief's scheme for BH and DM limits (`gcdf/mode1.py`)
+
+**The idea.** The star counts measure the stellar density ρ_*(r). The brief asks us to hold
+ρ_* fixed and vary only the things the counts cannot see: the anisotropy, a central black
+hole and a dark halo. For each choice we recover the distribution function by inversion, and
+then ask whether the kinematics fit. Every model in a scan has the same ρ_* (outside the
+black hole's sphere of influence), so any change in the likelihood comes from the velocities
+alone. This differs from the self-consistent (Mode II) fits of §12.2, where changing the
+anisotropy also changes the density.
+
+**Potential and DF.**
+
+  Φ = Φ[ρ_* + ρ_x + ρ_DM] − GM_•/r,    E_max = Φ(r_t),                                  (T.38)
+  f(E, L) = g(E) [1 + k]^(−α),    k = L² / (2 r_a² (E_max − E))                           (T.39)
+
+* (T.39) is the Cuddeford–Louis DF of Binney §3.2.5 (eq. 3.53–3.54), with |H| measured from
+  the tidal energy. It is isotropic where k ≪ 1 (the centre) and tends to constant β = α where
+  k ≫ 1. α > 0 is radial, α < 0 tangential.
+* g(E) is found from ρ_* + ρ_x by solving the Volterra equation (Binney 3.61; our solver of
+  §7.4). A model is physical only if g ≥ 0 everywhere. Positivity alone already excludes some
+  (r_a, α, M_•, halo) combinations.
+* The reference DF for the solver is an isotropic Eddington inversion done in ψ = E_max − Φ.
+  Near r_t a King-type density behaves as ρ ∝ ψ^(5/2), which is smooth in ln ψ but not in ln r,
+  so this matters. Done in ln r, the outer density came back wrong by factors of several.
+* Validation (`tests/validate_mode1.py`, 46/46):
+  - feeding in the density of a Mode II King or Cuddeford–Louis model (radial and
+    tangential) returns its ρ, σ_r² and β to ≤ 0.3%, ≤ 0.1% and ≤ 4×10⁻⁴, out to 0.95 r_t;
+  - VDF tables (§12.2) built from these models match their projected moments to 4×10⁻⁵.
+
+**The black hole (Binney §8.2 and §3.1.7).** A star cluster around a black hole relaxes to the
+Bahcall–Wolf cusp f ∝ |E|^(1/4), ρ ∝ r^(−7/4), with ⟨v²⟩ = 1.09 GM_•/r (Binney 8.38).
+
+* *Book recipe ("nesting", §3.1.7).* Evaluate the cluster DF at E₂ instead of E. E₂ is the
+  energy of the circular orbit in the cluster-only potential that has the same angular
+  momentum as the circular orbit of energy E in the full potential. Add f_BW evaluated
+  likewise at E₁ in the Kepler potential, tapered by exp(−L_c²/(GM_• r_cut)) (Binney 3.31).
+  - Implemented as `bh_mode="nested"`.
+  - It gives the right cusp (slope 1.749, ⟨v²⟩r/GM_• = 1.091).
+  - But, as the book warns, it pulls the outer cluster inwards: for M_• = 1% (3%) of M_*,
+    ρ at 0.9 r_t falls by 20% (52%). In a fit, this would mix the black hole up with the
+    tidal edge.
+* *Why some cusp is compulsory.* For an isotropic f ≥ 0 around a point mass, ρ must rise
+  inwards at least as r^(−1/2) (Tremaine et al. 1994). A black hole in a flat core with ρ held
+  fixed is therefore not an equilibrium, which is why our first "flat core + BH" models had
+  f < 0. In a relaxed cluster the cusp is Bahcall–Wolf. M4's central relaxation time
+  (~10⁸ yr) is far below its age, so a cusp should have formed.
+* *Superseded (`bh_mode="fixed_rho"`).* ρ_* plus the nested model's excess, tapered by
+  exp[−(r/5r_infl)²]. **This double-counts stars.** The nested model's inner excess consists
+  of stars moved inwards: its outer density drops by the same mass. Keeping the outer ρ_*
+  as well adds stellar mass of 14 M_• (μ = 0.2%) to 30 M_• (μ = 5%). In the first M4 mock
+  study this made the "BH" models 3–155% heavier than the truth, so their Δ ln L measured the
+  extra mass, not the black hole. Kept only for comparison.
+* *Adopted (`bh_mode="bw"`, default).* The fixed density with a Bahcall–Wolf cusp, applied as
+  a factor on ρ_*:
+
+  ρ(r) = ρ_*(r) [1 + (c (r/r_infl)^(−7/4))⁴]^(1/4),   M_*(<r_infl) = 2M_•.          (T.40)
+
+  - Inside r_infl, where ρ_* ≈ ρ_c, this is c ρ_c (r/r_infl)^(−7/4): Binney 8.38b with the
+    8.40 normalisation ρ₀ = ρ_c at r₀ = r_infl when c = 1.
+  - Outside, the excess falls as ρ_* (r/r_infl)^(−7): ρ = ρ_* to 0.2% at 2 r_infl and exactly
+    at 5 r_infl. The star counts, which reach in only to ≳ 50″ in M4 (r_infl ≈ 1–10″), see ρ_*.
+  - The added stellar mass is a few M_•: 3.4–4.8 M_• for c = 1, 1–12 M_• for c = 0.5–2.
+    Stars are not conserved exactly, but the excess is set by theory, not fitted.
+  - Inverting in the full potential (T.38) gives f ≥ 0, slope 7/4, ⟨v²⟩r/GM_• = 1.091 and
+    β → 0 inside r_infl, also with Cuddeford–Louis anisotropy (r_a = 3r_h, α = ±0.5)
+    outside (tests/validate_mode1.py, 47/47).
+  - c is not fitted. The BH limits are repeated with c = 0.5 and 2: if they hardly move, the
+    cusp details do not matter; if they do, the limit depends on cusp physics the data
+    cannot see, and must be quoted that way.
+
+**Dark matter.** ρ_DM enters only Φ (T.38).
+* A cored (Plummer) halo with M_DM(<r_t) = 0.2–0.35 M_* leaves ρ_* unchanged by construction,
+  keeps g ≥ 0, and raises σ_r at 0.9 r_t by 10–20%.
+* What competes with the halo in the outskirts:
+  - potential escapers, which also keep σ flat there (NGC 288, §12.2);
+  - radial anisotropy, which lowers σ_los but changes σ_T/σ_R.
+* So DM limits are quoted after escapers are modelled, with the anisotropy marginalised.
+
+**Still to do.**
+* The cluster centre as free parameters in the likelihood (the brief's main worry for the
+  black hole).
+* Mock catalogues at DR4 quality made from a fixed-density model, fitted with deliberately
+  wrong (r_a, α, M_•, M_DM), to map which signatures reveal a wrong f.
+* Escapers in fixed-density form: an E > E_max tail like SPES.

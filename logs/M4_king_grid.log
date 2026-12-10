@@ -1,0 +1,8 @@
+{'family': 'king', 'W0': 6.0, 'g': 0.5, 'rfrac': 1.0, 'lnL': np.float64(-190787.929), 'lnL_hst': -5580.679, 'lnL_gaia': np.float64(-176029.793), 'lnL_los': -9173.29, 'r0': 2.977, 'v0': 4.158, 'd': 1.743, 's_gaia': 1.658, 's_hst': 2.691, 's_los': 6.402, 'dv_los': -0.174, 'r_t_model': 13.621, 'rt_arcmin': 40.544, 'seconds': 11002.38, 'ok': True}
+{'family': 'king', 'W0': 7.0, 'g': 0.5, 'rfrac': 1.0, 'lnL': np.float64(-190714.178), 'lnL_hst': -5574.111, 'lnL_gaia': np.float64(-175965.702), 'lnL_los': -9168.468, 'r0': 1.745, 'v0': 4.257, 'd': 1.723, 's_gaia': 1.695, 's_hst': 2.311, 's_los': 6.347, 'dv_los': -0.166, 'r_t_model': 23.906, 'rt_arcmin': 41.714, 'seconds': 14571.721, 'ok': True}
+{'family': 'king', 'W0': 8.0, 'g': 0.5, 'lnL': nan, 'ok': False, 'error': "MemoryError((1397, 912), dtype('float64'))", 'seconds': 1365.082}
+{'family': 'king', 'W0': 6.0, 'g': 1.0, 'lnL': nan, 'ok': False, 'error': "MemoryError((560, 912), dtype('float64'))", 'seconds': 15937.792}
+{'family': 'king', 'W0': 7.0, 'g': 1.0, 'lnL': nan, 'ok': False, 'error': "MemoryError((567, 912), dtype('float64'))", 'seconds': 15937.823}
+{'family': 'king', 'W0': 6.0, 'g': 1.5, 'lnL': nan, 'ok': False, 'error': "MemoryError((3809, 912), dtype('float64'))", 'seconds': 15937.891}
+{'family': 'king', 'W0': 7.0, 'g': 0.25, 'lnL': nan, 'ok': False, 'error': "MemoryError((3911, 912), dtype('float64'))", 'seconds': 15937.93}
+{'family': 'king', 'W0': 7.0, 'g': 1.5, 'lnL': nan, 'ok': False, 'error': "MemoryError((4000, 912), dtype('float64'))", 'seconds': 15937.301}

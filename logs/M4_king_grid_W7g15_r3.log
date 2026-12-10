@@ -1,0 +1,2 @@
+{'family': 'king', 'W0': 7.0, 'g': 1.5, 'rfrac': 1.0, 'lnL': np.float64(-190318.415), 'lnL_hst': -5551.739, 'lnL_gaia': np.float64(-175613.346), 'lnL_los': -9143.915, 'r0': 1.218, 'v0': 4.893, 'd': 1.689, 's_gaia': 1.712, 's_hst': 0.406, 's_los': 6.359, 'dv_los': -0.154, 'r_t_model': 60.34, 'rt_arcmin': 73.475, 'seconds': 46279.73, 'ok': True}
+wrote C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data\interim\NGC6121_fitstar_king.csv

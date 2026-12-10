@@ -1,0 +1,270 @@
+--- book p134 ---
+134 Chapter 3: Mean-ﬁeld theory II: Models
+3.2.3 Michie models Michie models
+A choice of h that satisﬁes the criterion (3.48) is
+h(L) = exp
+[
+− L2
+2r2aσ2
+]
+, (3.49)
+where ra is a scale length and σ is a scale velocity. The DFs of Michie
+models are the product of this form of h and the DF (3.4) of a King model. Michie models!
+Figure 3.9 shows the density and anisotropy proﬁles of four Michie models.
+In all four models, the anisotropy factor B deﬁned by equation (3.37) is
+near zero from the centre to r ≃ra and then rises until the the density falls
+precipitously to zero: at the sharp outer boundary of the cluster all stars are
+at apocentre, so
+⟨
+v2 r ⟩ inevitably vanishes.
+Figure 3.10 illustrates the fact that when ra is smaller than a critical
+value that increases with ψ(0)/σ2, a Michie model no longer has a sharp edge;
+at large radii the density proﬁle asymptotes to a power law ρ∼r−5/2 and the
+anisotropy factor B tends to unity. The density fails to go to zero because
+ψ asymptotes to a positive constant so the ‘tidal’ cutoﬀ associated with the
+parameter Et in f1(E) can’t take eﬀect. The circles in Figure 3.10 mark
+the points at which GM(r)/r = ψ(r). Once this point has been reached,
+ψ will reach zero even if no mass is added further out, and when it is not
+reached, the density never becomes zero. Careful examination of the proﬁles
+in the bottom panel of Figure 3.10 reveals that out to r ≃ 20b, where most
+of the mass accumulates, the density increases with ra. This is why models
+with larger ra reach the point at which GM(r)/r = ψ(r) while models with
+smaller ra do not.
+It is remarkable that the inﬁnite halo of stars on radial orbits described
+by the cyan curves in Figure 3.10 has divergent mass but nonetheless is
+unable to push GM(r)/r up to the tiny and declining value of ψ(r). Models
+with ra smaller than the critical value must be deemed unphysical.
+3.2.4 Osipkov–Merritt models Osipkov–Merritt models
+A closely related alternative to Michie’s proposal for satisfying the criterion
+(3.47) is to take the DF to be a function of
+defQ
+Q≡E + L2
+2r2a . (3.50)
+It is straightforward to check that f(Q) satisﬁes (3.48). Moreover,
+⟨
+v2 t ⟩
+⟨v2r⟩ =
+∫
+dvr
+∫
+dvtvtv2 t f ( 1 2 { v2 r + v2 t [ 1 + r2/r2 a ]} + Φ )
+∫
+dvr
+∫
+dvtvtv2rf
+(
+1
+2
+{
+v2r + v2 t [ 1 + r2/r2a ]} + Φ ) . (3.51)
+By changing from vt to Vt ≡ vt
+√
+1 + r2/r2a and then to polar coordinates
+(v,η) such that vr = v cos η and Vt = v sin η it is straightforward to show
+that ⟨
+v2 t ⟩
+⟨v2r⟩ = 2 1 + r2/r2a . (3.52)
+--- book p135 ---
+3.2 Anisotropic spherical models 135
+Hence the velocity distribution is nearly isotropic at r < ra and becomes
+strongly radially biased at r ≫ ra. This is essentially the same dependence
+found in Michie models because the Michie DF tends to the Osipkov–Merritt
+form f(Q) for |E|>σ2.
+A nice feature of the Osipkov-Merritt form f(Q) is that one can extend
+to it Eddington’s procedure for determining f from ρ(Φ). In fact equation
+(3.14) holds with E replaced by Q and ρ multiplied by 1 + r2/r2 a (Prob-
+lem 3.9).
+3.2.5 Cuddeford–Louis models
+Cuddeford–Louis
+models
+While the Michie and Osipkov-Merritt models satisfy the need for isotropy
+at the centre, they aren’t satisfactory far from the centre because they elim-
+inate orbits with high angular momentum regardless of energy, with the
+consequence that they tend to become excessively radially biased far from
+the centre. A better scheme [23] is to make the DF a product of a function
+of H and a function of the dimensionless function3
+k(H,L) ≡ L2
+2r2a|H|, (3.53)
+where ra is a free parameter. The idea is that k is a surrogate for radius in
+that at small r, L is typically small and |H| large, and at large radii L is
+large and |H| is small.
+A concrete proposal will clarify this idea. The Cuddeford-Louis DF Cuddeford-Louis!
+is
+CuddefordLdf
+f(H,L) = g(H)(1 + k)−α. (3.54)
+At small r, k ≪ 1 and the DF becomes ergodic, so it satisﬁes equation (3.47)
+and generates models with isotropic cores, while at large r, k ≫ 1 so
+f(H,L) ≃g
+( L2
+2r2a|H|
+)−α
+= hL−2α where h(H) = ( 2r2 a|H|)αg(H),
+(3.55)
+which is the constant-anisotropy DF (3.32) with β = α.
+We explore the observational implications of the Cuddeford-Louis DF
+by computing the function g(H) that generates a speciﬁed density ρ(r) when
+trapped in a given potential well Φ(r) – this is a generalisation of Eddington
+inversion (§3.1.3). One can, of course, create a model by positing a form for
+g and solving for ρ(r) and Φ(r).
+We have d3v = 2πdvrvtdvt and
+∂(H,k)
+∂(vr,vt) =
+⏐⏐⏐⏐ vr −kvr/H vt 2k/vt−kvt/H ⏐⏐⏐⏐ = 2kvr vt (3.56)
+so
+ρ(r) = 2π
+∫ dHdk
+2kvr/vt
+vtg (1 + k)−α
+= 2π
+∫ dHdk
+2kvr
+2r2 a
+r2 |H|kg (1 + k)−α.
+(3.57)
+3 k is the ratio of the two terms that make up the Merritt-Osipkov Q.
+--- book p136 ---
+136 Chapter 3: Mean-ﬁeld theory II: Models
+Box 3.1: Asymptotic form of g
+From equation (3.59)b we see that χ diverges as H → 0 with the conse-
+quence that the integral on the right side of equation (3.60) scales as χ−α.
+Hence deﬁning ǫ = −H and ψ = −Φ, and assuming g ∼ ǫν, equation
+(3.61b) gives for r large (ψ small)
+ρ∼
+∫
+dǫǫν(ψ−ǫ)1/2
+(ψ
+ǫ − 1
+)−α(ra
+r
+)2α
+=
+(ra
+r
+)2α
+ψν+3/2
+∫ 1
+0
+dssν (1 −s)1/2
+(1/s− 1)α,
+where s ≡ ǫ/ψ. If the density declines as a power ρ ∼ r−n with an
+asymptotically Keplerian potential ψ ∼ 1/r, then we need ν +3/2+2α =
+n. If ρ vanishes at ﬁnite r, it must be because ρ∼|Φ|n and Φ vanishes
+there. Then we choose ν such that ν + 3/2 = n.
+Now
+CuddVr
+vr =
+√
+2(H− Φ) − 2r2a|H|k/r2 = √ 2|H|ra r
+√( Φ
+H − 1
+)r2
+r2a −k
+=
+√
+2|H|ra
+r
+√
+χ−k,
+(3.58a)
+where
+χ(H, Φ) ≡
+( Φ
+H − 1
+)r2
+r2a , (3.58b)
+on the understanding that r is a function of Φ. Using this result in equation
+(3.57) we ﬁnd
+CuddPlummer
+ρ(r) = √2πra
+r
+∫ 0
+Φ(r)
+dH|H|1/2g
+∫ χ
+0
+dk (1 + k)−α √χ−k , (3.59)
+We reformulate the the integral over k as4
+CuddInt
+∫ χ
+0
+dk (1 + k)−α √χ−k = 2√χ ∫ π/2 0 dη sin η (1 + χ sin2 η)−α. (3.60)
+With this inserted, equation (3.59) becomes an integral equation for g:
+CuddPhiK
+ρ(Φ) =
+∫ 0
+Φ
+dHg(H)K(H, Φ), (3.61a)
+where the kernel K is
+K(H, Φ) ≡ 23/2π(H − Φ)1/2
+∫ π/2
+0
+dη sin η (1 + χ sin2 η)−α. (3.61b)
+4 By eq. 3.196.1 in [24] the integral over η is 2F1(1,α, 3 2, −χ), where 2F1 is the hyper-
+geometric function, but this identiﬁcation isn’t helpful in practice.
+--- book p137 ---
+3.2 Anisotropic spherical models 137
+Equations of this type can be solved numerically by expressing the in-
+tegral as a sum. To improve accuracy, we identify the behaviour of g(H)
+as H → 0 and solve for what remains of g after removing this dependence.
+Speciﬁcally, we replace g by
+~g(H) ≡|H|−νg(H),
+where ν is chosen such that ~g tends to a constant as H → 0. Box 3.1 explains
+how ν is chosen. Then we introduce a uniform grid in H by Hj = −jδH and
+write
+ρ(Hj) ≃
+1∑
+i=j
+~gi−1
+∫ Hi−1
+Hi
+dH|H|νK(H,Hj). (3.62)
+When j = 1 the only unknown in the sum is ~g0, so we can solve for it. When
+j = 2, the sum has terms proportional to ~g0, which we now know, and ~g1, so
+we can solve for ~g1. By steadily increasing j. we can solve for all the ~gj.
+The upper panel of Figure 3.11 shows the functions ~g(H) that generate
+Cuddeford–Louis models of Plummer spheres with α = 0 and α = ±1. The
+lower panel shows the anisotropy parameter β(r) in these models. In every
+case β = 0 at the centre but when α > 0, β rises gradually through values
+that are roughly proportional to α, while β falls below zero when α< 0.
+3.2.6 Other possibilities Other possibilities
+A better scheme is to modify an ergodic DF by shifting orbits towards or
+away from higher eccentricity at constant energy. The relevant parameter is
+an orbit’s circularity circularity!
+c(E,L) ≡L/Lc(E), (3.63)
+where Lc(E) is the angular momentum of a circular orbit of enegy E. Since
+Lc(E) is the largest angular momentum achievable at energy E, c always lies
+in the range (0, 1). Consider the DF
+f(E,L) = [1 + h(c)]f1(E), (3.64)
+where f1(E) is an ergodic DF. The distribution of particles over energy is
+(Problem 3.13)
+dP
+dE = 2(2π)2f1(E)
+∫ Lc
+0
+dLL(1 + h(c))Tr(E,L), (3.65)
+where Tr is the radial period of an orbit, so if h(c) is chosen such that
+zeroh
+0 =
+∫ 1
+0
+dcch(c)Tr(E,cLc), (3.66)
+then dP/dE will be independent of h. Figure 3.8 suggests in these circum-
+stances the radial density proﬁle will be insensitive to h, so by changing h we
+will be able to construct models with similar spatial structure but radically
+--- book p138 ---
+138 Chapter 3: Mean-ﬁeld theory II: Models
+Figure 3.11 Upper panel: the functions ~g(|H|) that generate Cuddeford–Louis models of
+a Plummer sphere with ra = b when α = 0 (full curve), α = 1 (dotted line) and α = −1
+(dashed line). Lower panel: the anisotropy parameter β = 1 −
+⟨
+v2 t ⟩ / ⟨ v2 t /2 + v2 2 ⟩ of these
+three models.
+CuddFig
+diﬀerent kinematics. A form of h that is consistent with the condition (3.66)
+is
+h(c) = Asin(2πc) c Tr(E,Lc) Tr(E,cLc), (3.67)
+where A is a constant. If A > 0, h(0) = 2πA[Tr(E,Lc)/Tr(E, 0)] > 0 so h
+will be enhancing the density of particles on radial orbits. This enhancement
+will continue until c = 1 2 when the sine changes sign and h starts to diminish
+the number of particles on orbits of low eccentricity. Hence when A> 0 the
+model will be radially biased, while A < 0 will make a tangentially biased

@@ -1,0 +1,30 @@
+{'ra': 0, 'alpha': 0, 'mu_bh': 0, 'dm': 0, 'label': 'truth', 'g_neg': 0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'M_cusp': 0.0, 'ok': True, 'lnL': np.float64(-190598.948), 'lnL_hst': -5222.05, 'lnL_gaia': np.float64(-176983.709), 'lnL_los': -8393.188, 'r0': np.float64(1.356), 'v0': np.float64(4.869), 'seconds': 1086.426}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0.002, 'dm': 0, 'label': 'BH 0.2%', 'g_neg': 0.0, 'r_infl': 0.309, 'M_dm_rt': 0.0, 'M_cusp': 0.007, 'ok': True, 'lnL': np.float64(-190605.183), 'lnL_hst': -5226.431, 'lnL_gaia': np.float64(-176984.656), 'lnL_los': -8394.097, 'r0': np.float64(1.365), 'v0': np.float64(4.811), 'seconds': 1583.366}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0.005, 'dm': 0, 'label': 'BH 0.5%', 'g_neg': 0.0, 'r_infl': 0.43, 'M_dm_rt': 0.0, 'M_cusp': 0.017, 'ok': True, 'lnL': np.float64(-190618.178), 'lnL_hst': -5235.026, 'lnL_gaia': np.float64(-176987.916), 'lnL_los': -8395.236, 'r0': np.float64(1.373), 'v0': np.float64(4.729), 'seconds': 3456.796}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0.01, 'dm': 0, 'label': 'BH 1%', 'g_neg': 0.0, 'r_infl': 0.559, 'M_dm_rt': 0.0, 'M_cusp': 0.036, 'ok': True, 'lnL': np.float64(-190665.143), 'lnL_hst': -5268.326, 'lnL_gaia': np.float64(-176998.423), 'lnL_los': -8398.394, 'r0': np.float64(1.389), 'v0': np.float64(4.595), 'seconds': 2446.48}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0.02, 'dm': 0, 'label': 'BH 2%', 'g_neg': 0.0, 'r_infl': 0.744, 'M_dm_rt': 0.0, 'M_cusp': 0.079, 'ok': True, 'lnL': np.float64(-190793.233), 'lnL_hst': -5358.434, 'lnL_gaia': np.float64(-177028.413), 'lnL_los': -8406.385, 'r0': np.float64(1.421), 'v0': np.float64(4.349), 'seconds': 2704.956}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0.05, 'dm': 0, 'label': 'BH 5%', 'g_neg': 0.0, 'r_infl': 1.157, 'M_dm_rt': 0.0, 'M_cusp': 0.242, 'ok': True, 'lnL': np.float64(-191188.136), 'lnL_hst': -5626.199, 'lnL_gaia': np.float64(-177132.491), 'lnL_los': -8429.445, 'r0': np.float64(1.48), 'v0': np.float64(3.749), 'seconds': 1041.814}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0.005, 'dm': 0, 'cusp': 0.5, 'label': 'BH 0.5% cusp x0.5', 'g_neg': 0.0, 'r_infl': 0.43, 'M_dm_rt': 0.0, 'M_cusp': 0.006, 'ok': True, 'lnL': np.float64(-190605.901), 'lnL_hst': -5226.178, 'lnL_gaia': np.float64(-176985.236), 'lnL_los': -8394.487, 'r0': np.float64(1.367), 'v0': np.float64(4.795), 'seconds': 2620.328}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0.005, 'dm': 0, 'cusp': 2.0, 'label': 'BH 0.5% cusp x2', 'g_neg': 0.0, 'r_infl': 0.43, 'M_dm_rt': 0.0, 'M_cusp': 0.052, 'ok': True, 'lnL': np.float64(-190671.928), 'lnL_hst': -5270.549, 'lnL_gaia': np.float64(-177002.397), 'lnL_los': -8398.982, 'r0': np.float64(1.395), 'v0': np.float64(4.547), 'seconds': 2332.076}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0.01, 'dm': 0, 'cusp': 0.5, 'label': 'BH 1% cusp x0.5', 'g_neg': 0.0, 'r_infl': 0.559, 'M_dm_rt': 0.0, 'M_cusp': 0.012, 'ok': True, 'lnL': np.float64(-190625.76), 'lnL_hst': -5241.475, 'lnL_gaia': np.float64(-176988.517), 'lnL_los': -8395.769, 'r0': np.float64(1.374), 'v0': np.float64(4.725), 'seconds': 1281.178}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0.01, 'dm': 0, 'cusp': 2.0, 'label': 'BH 1% cusp x2', 'g_neg': 0.0, 'r_infl': 0.559, 'M_dm_rt': 0.0, 'M_cusp': 0.105, 'ok': True, 'lnL': np.float64(-190790.196), 'lnL_hst': -5343.543, 'lnL_gaia': np.float64(-177039.935), 'lnL_los': -8406.719, 'r0': np.float64(1.451), 'v0': np.float64(4.263), 'seconds': 1781.277}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0, 'dm': 0.1, 'a_dm': 3.0, 'label': 'DM 0.1 M*', 'g_neg': 0.0, 'r_infl': 0.0, 'M_dm_rt': 0.086, 'M_cusp': 0.0, 'ok': True, 'lnL': np.float64(-190601.661), 'lnL_hst': -5223.403, 'lnL_gaia': np.float64(-176984.922), 'lnL_los': -8393.336, 'r0': np.float64(1.344), 'v0': np.float64(4.828), 'seconds': 2841.733}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0, 'dm': 0.3, 'a_dm': 3.0, 'label': 'DM 0.3 M*', 'g_neg': 0.0, 'r_infl': 0.0, 'M_dm_rt': 0.257, 'M_cusp': 0.0, 'ok': True, 'lnL': np.float64(-190621.992), 'lnL_hst': -5228.236, 'lnL_gaia': np.float64(-177000.227), 'lnL_los': -8393.529, 'r0': np.float64(1.321), 'v0': np.float64(4.749), 'seconds': 3026.723}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0, 'dm': 1.0, 'a_dm': 3.0, 'label': 'DM 1 M*', 'g_neg': 0.0, 'r_infl': 0.0, 'M_dm_rt': 0.856, 'M_cusp': 0.0, 'ok': True, 'lnL': np.float64(-190776.248), 'lnL_hst': -5261.083, 'lnL_gaia': np.float64(-177117.908), 'lnL_los': -8397.257, 'r0': np.float64(1.28), 'v0': np.float64(4.51), 'seconds': 1785.839}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0, 'dm': 3.0, 'a_dm': 3.0, 'label': 'DM 3 M*', 'g_neg': 0.0, 'r_infl': 0.0, 'M_dm_rt': 2.567, 'M_cusp': 0.0, 'ok': True, 'lnL': np.float64(-191417.175), 'lnL_hst': -5410.931, 'lnL_gaia': np.float64(-177585.992), 'lnL_los': -8420.253, 'r0': np.float64(1.229), 'v0': np.float64(4.03), 'seconds': 775.712}
+                label    ok     dlnL  g_neg     r0     v0
+0               truth  True    0.000    0.0  1.356  4.869
+1             BH 0.2%  True   -6.236    0.0  1.365  4.811
+2             BH 0.5%  True  -19.231    0.0  1.373  4.729
+3               BH 1%  True  -66.195    0.0  1.389  4.595
+4               BH 2%  True -194.285    0.0  1.421  4.349
+5               BH 5%  True -589.188    0.0  1.480  3.749
+6   BH 0.5% cusp x0.5  True   -6.954    0.0  1.367  4.795
+7     BH 0.5% cusp x2  True  -72.980    0.0  1.395  4.547
+8     BH 1% cusp x0.5  True  -26.812    0.0  1.374  4.725
+9       BH 1% cusp x2  True -191.249    0.0  1.451  4.263
+10          DM 0.1 M*  True   -2.714    0.0  1.344  4.828
+11          DM 0.3 M*  True  -23.044    0.0  1.321  4.749
+12            DM 1 M*  True -177.300    0.0  1.280  4.510
+13            DM 3 M*  True -818.227    0.0  1.229  4.030
+mock: 11500 cluster + 28097 field Gaia stars; r0=1.351' v0=4.865 km/s; total 9880 s

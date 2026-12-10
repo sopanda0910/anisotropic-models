@@ -1,0 +1,58 @@
+{'ra': 0, 'alpha': 0, 'mu_bh': 0, 'dm': 0, 'label': 'truth', 'g_neg': 0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190598.948), 'lnL_hst': -5222.05, 'lnL_gaia': np.float64(-176983.709), 'lnL_los': -8393.188, 'r0': np.float64(1.356), 'v0': np.float64(4.869), 'seconds': 1214.217}
+{'ra': 1.0, 'alpha': -1.0, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=1rh a=-1', 'g_neg': 0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190807.403), 'lnL_hst': -5227.067, 'lnL_gaia': np.float64(-177185.662), 'lnL_los': -8394.673, 'r0': np.float64(1.348), 'v0': np.float64(4.869), 'seconds': 2821.896}
+{'ra': 1.0, 'alpha': -0.5, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=1rh a=-0.5', 'g_neg': 0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190657.765), 'lnL_hst': -5224.131, 'lnL_gaia': np.float64(-177040.145), 'lnL_los': -8393.489, 'r0': np.float64(1.344), 'v0': np.float64(4.87), 'seconds': 2827.258}
+{'ra': 1.0, 'alpha': -0.25, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=1rh a=-0.25', 'g_neg': -0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190612.722), 'lnL_hst': -5222.969, 'lnL_gaia': np.float64(-176996.585), 'lnL_los': -8393.168, 'r0': np.float64(1.348), 'v0': np.float64(4.869), 'seconds': 2082.313}
+{'ra': 1.0, 'alpha': 0.25, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=1rh a=+0.25', 'g_neg': -0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190625.362), 'lnL_hst': -5221.544, 'lnL_gaia': np.float64(-177010.276), 'lnL_los': -8393.542, 'r0': np.float64(1.371), 'v0': np.float64(4.868), 'seconds': 1583.12}
+{'ra': 1.0, 'alpha': 0.5, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=1rh a=+0.5', 'g_neg': -0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190698.558), 'lnL_hst': -5221.516, 'lnL_gaia': np.float64(-177082.845), 'lnL_los': -8394.197, 'r0': np.float64(1.392), 'v0': np.float64(4.867), 'seconds': 1278.178}
+{'ra': 1.0, 'alpha': 1.0, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=1rh a=+1', 'g_neg': 0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190981.251), 'lnL_hst': -5222.898, 'lnL_gaia': np.float64(-177361.498), 'lnL_los': -8396.855, 'r0': np.float64(1.468), 'v0': np.float64(4.846), 'seconds': 2534.109}
+{'ra': 3.0, 'alpha': -1.0, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=3rh a=-1', 'g_neg': 0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190640.911), 'lnL_hst': -5222.719, 'lnL_gaia': np.float64(-177024.805), 'lnL_los': -8393.387, 'r0': np.float64(1.348), 'v0': np.float64(4.868), 'seconds': 894.917}
+{'ra': 3.0, 'alpha': -0.5, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=3rh a=-0.5', 'g_neg': -0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190606.583), 'lnL_hst': -5222.34, 'lnL_gaia': np.float64(-176990.975), 'lnL_los': -8393.269, 'r0': np.float64(1.348), 'v0': np.float64(4.869), 'seconds': 793.424}
+{'ra': 3.0, 'alpha': -0.25, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=3rh a=-0.25', 'g_neg': -0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190599.116), 'lnL_hst': -5222.157, 'lnL_gaia': np.float64(-176983.706), 'lnL_los': -8393.253, 'r0': np.float64(1.35), 'v0': np.float64(4.87), 'seconds': 1849.052}
+{'ra': 3.0, 'alpha': 0.25, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=3rh a=+0.25', 'g_neg': -0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190606.22), 'lnL_hst': -5222.0, 'lnL_gaia': np.float64(-176991.112), 'lnL_los': -8393.108, 'r0': np.float64(1.365), 'v0': np.float64(4.865), 'seconds': 1619.005}
+{'ra': 3.0, 'alpha': 0.5, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=3rh a=+0.5', 'g_neg': -0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190620.348), 'lnL_hst': -5221.885, 'lnL_gaia': np.float64(-177005.294), 'lnL_los': -8393.168, 'r0': np.float64(1.371), 'v0': np.float64(4.865), 'seconds': 2097.214}
+{'ra': 3.0, 'alpha': 1.0, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=3rh a=+1', 'g_neg': -0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190667.199), 'lnL_hst': -5221.782, 'lnL_gaia': np.float64(-177052.178), 'lnL_los': -8393.24, 'r0': np.float64(1.39), 'v0': np.float64(4.861), 'seconds': 1064.554}
+{'ra': 10.0, 'alpha': -1.0, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=10rh a=-1', 'g_neg': -0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190598.01), 'lnL_hst': -5222.071, 'lnL_gaia': np.float64(-176982.652), 'lnL_los': -8393.288, 'r0': np.float64(1.35), 'v0': np.float64(4.871), 'seconds': 2585.806}
+{'ra': 10.0, 'alpha': -0.5, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=10rh a=-0.5', 'g_neg': -0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190597.583), 'lnL_hst': -5222.048, 'lnL_gaia': np.float64(-176982.29), 'lnL_los': -8393.245, 'r0': np.float64(1.353), 'v0': np.float64(4.87), 'seconds': 619.508}
+{'ra': 10.0, 'alpha': -0.25, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=10rh a=-0.25', 'g_neg': -0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190598.071), 'lnL_hst': -5222.078, 'lnL_gaia': np.float64(-176982.82), 'lnL_los': -8393.174, 'r0': np.float64(1.355), 'v0': np.float64(4.868), 'seconds': 1058.714}
+{'ra': 10.0, 'alpha': 0.25, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=10rh a=+0.25', 'g_neg': -0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190600.177), 'lnL_hst': -5222.011, 'lnL_gaia': np.float64(-176984.941), 'lnL_los': -8393.225, 'r0': np.float64(1.356), 'v0': np.float64(4.87), 'seconds': 1264.2}
+{'ra': 10.0, 'alpha': 0.5, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=10rh a=+0.5', 'g_neg': -0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190601.718), 'lnL_hst': -5221.991, 'lnL_gaia': np.float64(-176986.491), 'lnL_los': -8393.237, 'r0': np.float64(1.357), 'v0': np.float64(4.87), 'seconds': 935.159}
+{'ra': 10.0, 'alpha': 1.0, 'mu_bh': 0, 'dm': 0, 'label': 'CL ra=10rh a=+1', 'g_neg': -0.0, 'r_infl': 0.0, 'M_dm_rt': 0.0, 'ok': True, 'lnL': np.float64(-190605.488), 'lnL_hst': -5222.106, 'lnL_gaia': np.float64(-176990.346), 'lnL_los': -8393.037, 'r0': np.float64(1.365), 'v0': np.float64(4.864), 'seconds': 1934.311}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0.002, 'dm': 0, 'label': 'BH 0.2%', 'g_neg': 0.0, 'r_infl': 0.309, 'M_dm_rt': 0.028, 'ok': True, 'lnL': np.float64(-190622.257), 'lnL_hst': -5238.22, 'lnL_gaia': np.float64(-176988.765), 'lnL_los': -8395.272, 'r0': np.float64(1.374), 'v0': np.float64(4.702), 'seconds': 1025.794}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0.005, 'dm': 0, 'label': 'BH 0.5%', 'g_neg': 0.0, 'r_infl': 0.43, 'M_dm_rt': 0.075, 'ok': True, 'lnL': np.float64(-190685.725), 'lnL_hst': -5275.626, 'lnL_gaia': np.float64(-177010.477), 'lnL_los': -8399.622, 'r0': np.float64(1.404), 'v0': np.float64(4.457), 'seconds': 2360.172}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0.01, 'dm': 0, 'label': 'BH 1%', 'g_neg': 0.0, 'r_infl': 0.559, 'M_dm_rt': 0.168, 'ok': True, 'lnL': np.float64(-190821.31), 'lnL_hst': -5349.313, 'lnL_gaia': np.float64(-177063.1), 'lnL_los': -8408.898, 'r0': np.float64(1.461), 'v0': np.float64(4.074), 'seconds': 2358.135}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0.02, 'dm': 0, 'label': 'BH 2%', 'g_neg': 0.0, 'r_infl': 0.744, 'M_dm_rt': 0.401, 'ok': True, 'lnL': np.float64(-191090.57), 'lnL_hst': -5514.986, 'lnL_gaia': np.float64(-177153.647), 'lnL_los': -8421.937, 'r0': np.float64(1.503), 'v0': np.float64(3.512), 'seconds': 1172.823}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0.05, 'dm': 0, 'label': 'BH 5%', 'g_neg': 0.0, 'r_infl': 1.157, 'M_dm_rt': 1.555, 'ok': True, 'lnL': np.float64(-192058.076), 'lnL_hst': -5696.773, 'lnL_gaia': np.float64(-177926.742), 'lnL_los': -8434.562, 'r0': np.float64(1.565), 'v0': np.float64(2.419), 'seconds': 1888.404}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0, 'dm': 0.1, 'a_dm': 3.0, 'label': 'DM 0.1 M*', 'g_neg': 0.0, 'r_infl': 0.0, 'M_dm_rt': 0.086, 'ok': False, 'error': "MemoryError((2770, 912), dtype('float64'))", 'seconds': 2215.066}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0, 'dm': 0.3, 'a_dm': 3.0, 'label': 'DM 0.3 M*', 'g_neg': 0.0, 'r_infl': 0.0, 'M_dm_rt': 0.257, 'ok': False, 'error': "MemoryError((1173, 912), dtype('float64'))", 'seconds': 2086.195}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0, 'dm': 1.0, 'a_dm': 3.0, 'label': 'DM 1 M*', 'g_neg': 0.0, 'r_infl': 0.0, 'M_dm_rt': 0.856, 'ok': False, 'error': "MemoryError((936, 912), dtype('float64'))", 'seconds': 1440.064}
+{'ra': 0, 'alpha': 0, 'mu_bh': 0, 'dm': 3.0, 'a_dm': 3.0, 'label': 'DM 3 M*', 'g_neg': 0.0, 'r_infl': 0.0, 'M_dm_rt': 2.567, 'ok': False, 'error': "MemoryError((959, 912), dtype('float64'))", 'seconds': 929.319}
+                 label     ok      dlnL  g_neg     r0     v0
+0                truth   True     0.000    0.0  1.356  4.869
+1       CL ra=1rh a=-1   True  -208.455    0.0  1.348  4.869
+2     CL ra=1rh a=-0.5   True   -58.817    0.0  1.344  4.870
+3    CL ra=1rh a=-0.25   True   -13.774   -0.0  1.348  4.869
+4    CL ra=1rh a=+0.25   True   -26.414   -0.0  1.371  4.868
+5     CL ra=1rh a=+0.5   True   -99.611   -0.0  1.392  4.867
+6       CL ra=1rh a=+1   True  -382.304    0.0  1.468  4.846
+7       CL ra=3rh a=-1   True   -41.963    0.0  1.348  4.868
+8     CL ra=3rh a=-0.5   True    -7.635   -0.0  1.348  4.869
+9    CL ra=3rh a=-0.25   True    -0.168   -0.0  1.350  4.870
+10   CL ra=3rh a=+0.25   True    -7.272   -0.0  1.365  4.865
+11    CL ra=3rh a=+0.5   True   -21.400   -0.0  1.371  4.865
+12      CL ra=3rh a=+1   True   -68.251   -0.0  1.390  4.861
+13     CL ra=10rh a=-1   True     0.938   -0.0  1.350  4.871
+14   CL ra=10rh a=-0.5   True     1.365   -0.0  1.353  4.870
+15  CL ra=10rh a=-0.25   True     0.877   -0.0  1.355  4.868
+16  CL ra=10rh a=+0.25   True    -1.229   -0.0  1.356  4.870
+17   CL ra=10rh a=+0.5   True    -2.771   -0.0  1.357  4.870
+18     CL ra=10rh a=+1   True    -6.541   -0.0  1.365  4.864
+19             BH 0.2%   True   -23.309    0.0  1.374  4.702
+20             BH 0.5%   True   -86.777    0.0  1.404  4.457
+21               BH 1%   True  -222.363    0.0  1.461  4.074
+22               BH 2%   True  -491.622    0.0  1.503  3.512
+23               BH 5%   True -1459.129    0.0  1.565  2.419
+24           DM 0.1 M*  False       NaN    0.0    NaN    NaN
+25           DM 0.3 M*  False       NaN    0.0    NaN    NaN
+26             DM 1 M*  False       NaN    0.0    NaN    NaN
+27             DM 3 M*  False       NaN    0.0    NaN    NaN
+mock: 11500 cluster + 28097 field Gaia stars; r0=1.351' v0=4.865 km/s; total 11828 s

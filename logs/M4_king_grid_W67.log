@@ -1,0 +1,1 @@
+{'family': 'king', 'W0': 6.0, 'g': 1.5, 'rfrac': 1.0, 'lnL': np.float64(-190217.195), 'lnL_hst': -5568.276, 'lnL_gaia': np.float64(-175494.855), 'lnL_los': -9147.72, 'r0': 2.474, 'v0': 4.563, 'd': 1.718, 's_gaia': 1.532, 's_hst': 2.165, 's_los': 6.386, 'dv_los': -0.168, 'r_t_model': 27.786, 'rt_arcmin': 68.742, 'seconds': 14750.007, 'ok': True}

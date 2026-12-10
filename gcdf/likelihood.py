@@ -87,7 +87,9 @@ def load_stars(name, R_max_frac_rt=0.5, use=("gaia", "hst", "los"), hst_sample="
         cell = np.clip(np.searchsorted(edges, h["R"].values) - 1, 0, 5)
         sets["hst"] = dict(R=h["R"].values, u=h[["muR", "muT"]].values,
                            C=h[["cRR", "cRT", "cTT"]].values, logLf=h["logLf"].values,
-                           cell=cell, n_cell=6, kind="pm", mag=h["m606"].values)
+                           cell=cell, n_cell=6, kind="pm", mag=h["m606"].values,
+                           xy=60.0 * h[["x", "y"]].values, uxy=h[["mux", "muy"]].values,
+                           Cxy=h[["cxx", "cxy", "cyy"]].values)
         xm = os.path.join(I, f"{g}_hst_gaia_xmatch.csv.gz")
         if dedup and os.path.exists(xm):
             hst_ids = set(pd.read_csv(xm, usecols=["source_id"])["source_id"])
@@ -115,6 +117,7 @@ def load_stars(name, R_max_frac_rt=0.5, use=("gaia", "hst", "los"), hst_sample="
                             C=d[["cRR", "cRT", "cTT"]].values, logLf=d["logLf"].values,
                             cell=inv, n_cell=len(cells), kind="pm", mag=d["phot_g_mean_mag"].values,
                             theta=th, Cxy=d[["cxx", "cxy", "cyy"]].values,
+                            xy=60.0 * d[["x", "y"]].values, uxy=d[["mux", "muy"]].values,
                             field=_gaia_field_model(os.path.join(I, f"{g}_gaia_xd.npz"),
                                                     d["cell"].values), pos=pos)
     if "los" in use and os.path.exists(os.path.join(I, f"{g}_los.csv.gz")):
@@ -123,7 +126,7 @@ def load_stars(name, R_max_frac_rt=0.5, use=("gaia", "hst", "los"), hst_sample="
         l = l[sel & np.isfinite(l[["v_rel", "ev"]]).all(1)]
         sets["los"] = dict(R=l["R"].values, u=l["v_rel"].values, C=l["ev"].values ** 2,
                            logLf=None, vfield=los_vfield, cell=np.zeros(len(l), int), n_cell=1,
-                           kind="los", mag=l["G"].values)
+                           kind="los", mag=l["G"].values, xy=60.0 * l[["x", "y"]].values)
     return StarData(sets, p)
 
 
@@ -348,9 +351,42 @@ def _profile_eta(lc, lf, cell, n_cell, n_iter=40):
 DEFAULT_ERR = dict(s_gaia=1.0, f_gaia=0.01, s_hst=1.0, f_hst=0.0, s_los=1.0, f_los=0.0, dv_los=0.0)
 
 
-def loglike(T, data, r0, v0, d, err=None, d_prior=True, per_set=False, return_q=False):
+def recentre(data, dx, dy):
+    """Star data seen from a shifted cluster centre (dx, dy) [arcsec, x = east, y = north]
+    relative to the catalogue centre: R, the (mu_R, mu_T) components and their covariances
+    are recomputed from the stored sky positions and Cartesian PMs. The selection of stars
+    (and of the radial cells used for the field fractions) is kept as defined about the
+    catalogue centre; for offsets of a few arcsec that is a negligible approximation for the
+    count integrals of the positional term, whose inner edge is ~1 arcmin or more."""
+    if dx == 0 and dy == 0:
+        return data
+    sets = {}
+    for key, s in data.sets.items():
+        s2 = dict(s)
+        x = s["xy"][:, 0] - dx / 60.0
+        y = s["xy"][:, 1] - dy / 60.0
+        s2["R"] = np.hypot(x, y)
+        if s["kind"] == "pm" and "uxy" in s:
+            th = np.arctan2(y, x)
+            c, sn = np.cos(th), np.sin(th)
+            ux, uy = s["uxy"][:, 0], s["uxy"][:, 1]
+            s2["u"] = np.stack([ux * c + uy * sn, -ux * sn + uy * c], 1)
+            cxx, cxy, cyy = s["Cxy"][:, 0], s["Cxy"][:, 1], s["Cxy"][:, 2]
+            s2["C"] = np.stack([cxx * c * c + 2 * cxy * sn * c + cyy * sn * sn,
+                                (cyy - cxx) * sn * c + cxy * (c * c - sn * sn),
+                                cxx * sn * sn - 2 * cxy * sn * c + cyy * c * c], 1)
+            if "theta" in s:
+                s2["theta"] = th
+        sets[key] = s2
+    return StarData(sets, data.params)
+
+
+def loglike(T, data, r0, v0, d, err=None, d_prior=True, per_set=False, return_q=False, per_star=None):
     """Total log-likelihood of the star data for a model table T and scales.
-    err: dict overriding DEFAULT_ERR. d_prior: Gaussian prior on d from the catalogue."""
+    err: dict overriding DEFAULT_ERR. d_prior: Gaussian prior on d from the catalogue.
+    per_star: optional dict, filled with each set's per-star log-likelihood terms (for the
+    positional set: ln[N s(R_i) p_cl,i + n p_f,i]; the global -N G - n H term is stored
+    under '<set>_global'). Used to locate where in R a model gains or loses."""
     e = dict(DEFAULT_ERR, **(err or {}))
     out, qs = {}, {}
     for key, s in data.sets.items():
@@ -377,11 +413,19 @@ def loglike(T, data, r0, v0, d, err=None, d_prior=True, per_set=False, return_q=
             tot += len(a) * m_
             out[key] = tot
             qs[key] = q
+            qs[key + "_counts"] = (float(Ncl), float(nf))   # expected numbers (the e^-m_ scaling cancels)
+            if per_star is not None:
+                per_star[key] = np.log(Ncl * a + nf * b + 1e-300) + m_
+                per_star[key + "_global"] = float(-Ncl * G - nf * H)
             continue
         lc = np.log(np.maximum(pc, 1e-300))
         tot, eta, q = _profile_eta(lc, lf, s["cell"], s["n_cell"])
         out[key] = tot
         qs[key] = q
+        if per_star is not None:
+            ee = eta[s["cell"]]
+            mx = np.maximum(lc, lf)
+            per_star[key] = mx + np.log(ee * np.exp(lc - mx) + (1 - ee) * np.exp(lf - mx) + 1e-300)
     lp = 0.0
     if d_prior:
         P = data.params
@@ -395,13 +439,15 @@ def loglike(T, data, r0, v0, d, err=None, d_prior=True, per_set=False, return_q=
 def fit_scales(T, data, x0=None, free=("r0", "v0", "d", "s_gaia", "s_hst", "s_los", "dv_los"),
                fixed=None, d_prior=True, maxiter=600, polish=False):
     """Maximise loglike over the scale/nuisance parameters for a fixed model table.
-    Returns (best dict, max loglike, per-set loglike)."""
+    Add "dx", "dy" to `free` to fit the cluster centre (arcsec offsets from the catalogue
+    centre, see recentre). Returns (best dict, max loglike, per-set loglike)."""
     from scipy.optimize import minimize
     P = data.params
     keys = [k for k in free if not (k.endswith("hst") and "hst" not in data.sets)
             and not ((k.endswith("los")) and "los" not in data.sets)]
     fixed = dict(fixed or {})
-    start = dict(r0=P["rc_arcmin"], v0=P["sig0"], d=P["D"], s_gaia=1.0, s_hst=1.0, s_los=1.0, dv_los=0.0)
+    start = dict(r0=P["rc_arcmin"], v0=P["sig0"], d=P["D"], s_gaia=1.0, s_hst=1.0, s_los=1.0, dv_los=0.0,
+                 dx=0.0, dy=0.0)
     if x0:
         start.update(x0)
     logk = {"r0", "v0", "d", "s_gaia", "s_hst", "s_los"}
@@ -412,10 +458,13 @@ def fit_scales(T, data, x0=None, free=("r0", "v0", "d", "s_gaia", "s_hst", "s_lo
             par[k] = np.exp(v) if k in logk else v
         return par
 
+    centre_free = ("dx" in keys) or ("dy" in keys) or fixed.get("dx", 0) or fixed.get("dy", 0)
+
     def nll(x):
         par = unpack(x)
         err = {k: par[k] for k in ("s_gaia", "s_hst", "s_los", "dv_los")}
-        return -loglike(T, data, par["r0"], par["v0"], par["d"], err, d_prior=d_prior)
+        dat = recentre(data, par["dx"], par["dy"]) if centre_free else data
+        return -loglike(T, dat, par["r0"], par["v0"], par["d"], err, d_prior=d_prior)
 
     x = np.array([np.log(start[k]) if k in logk else start[k] for k in keys])
     # L-BFGS-B with central finite differences (the profiled likelihood is smooth: eta is
@@ -437,7 +486,10 @@ def fit_scales(T, data, x0=None, free=("r0", "v0", "d", "s_gaia", "s_hst", "s_lo
             x = res2.x
     best = unpack(x)
     err = {k: best[k] for k in ("s_gaia", "s_hst", "s_los", "dv_los")}
-    tot, parts = loglike(T, data, best["r0"], best["v0"], best["d"], err, d_prior=d_prior, per_set=True)
+    dat = recentre(data, best["dx"], best["dy"]) if centre_free else data
+    tot, parts = loglike(T, dat, best["r0"], best["v0"], best["d"], err, d_prior=d_prior, per_set=True)
+    if not centre_free:
+        best.pop("dx"); best.pop("dy")
     return best, tot, parts
 
 

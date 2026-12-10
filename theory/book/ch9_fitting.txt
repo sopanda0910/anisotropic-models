@@ -1,0 +1,948 @@
+--- book p392 ---
+ :  : 
+fittingchap
+9
+Fitting models to data
+The equilibrium models we developed in Chapter 3 have two roles:
+(i) as laboratories in which we can investigate the dynamics of stellar sys-
+tems, either analytically or with N-body simulations initialised by an
+equilibrium model;
+(ii) as objects with which we can interpret observational data.
+Chapters 6 and 7 illustrated role (i); here we discuss role (ii).
+9.1 Astronomical data Astronomical data
+Astronomical data relevant to stellar dynamics are of three types:
+(i) Photometry, that is measures of the brightness of either an individual Photometry!
+star (stellar photometry) or of a patch of the sky (surface photom- stellar photometry!
+etry). Brightnesses are quantiﬁed by magnitudes (Box 9.1) and are surface photometry! magnitudes!
+typically measured in several wavebands. Colours are deﬁned to be Colours!
+the diﬀerences between magnitudes in two bands – for example, a star’s
+B −V colour is the diﬀerence between its magnitudes in the blue ‘B’
+band and the visual ‘V’ band.
+(ii) Spectroscopy comprises quantities extracted from a spectrum of a star Spectroscopy!
+or a patch of sky. The object’s line-of-sight velocity v‖ is deduced from
+the measured wavelengths of the most prominent spectral lines; when
+many stars contribute to a spectrum, the dispersion in their line-of-sight
+velocities is inferred from the breadth of spectral lines. The chemical
+compositions, ages and even masses of stars can be inferred from the
+--- book p393 ---
+9.1 Astronomical data 393
+Box 9.1: Magnitude scales
+Measuring the ﬂux of light from a star is exceedingly hard, but deter-
+mining the ratio of ﬂuxes from two stars is quite easy. So astronomers
+work with ﬂux ratios, which they quantify with ‘magnitudes’. Let the
+ﬂuxes from stars 1 and 2 be I1 and I2, then the diﬀerence in the stars’
+magnitudes is deﬁned to be
+defmag
+m1 −m2 = 2.5 log10(I2/I1) ⇔ I1 I2 = 10−0.4(m1−m2) ≃ 2.512−(m1−m2)
+(1)
+Thus magnitudes are minus logarithms to base 2.512 and thus not far
+from minus natural logarithms (e = 2.718 ...). The fainter a star is, the
+larger its magnitude.
+Many magnitude systems are in use. Each is deﬁned by a spectral
+response (sensitivity as a function of wavelength) and a standard star.
+The magnitude of the standard star is set by ﬁat and then the magnitudes
+of other stars follow from equation (1). The traditional UBV magnitude
+system assigns magnitude zero to Vega, a moderately luminous, rather
+blue star.
+Since the intensity of light falls oﬀ with distance s as s−2, if a star
+is moved away from the Sun its magnitude increases according to
+magdiff m(s) = m(s0) + 5 log10(s/s0). (2)
+A star’s absolute magnitude is the magnitude it would have if moved absolute magnitude!
+to 10 pc from the Sun – the measured magnitude is called its apparent
+magnitude for clarity. Setting s0 = 10 pc in equation (2), we ﬁnd the apparent magnitude!
+relation between apparent and absolute magnitudes is
+mtoM m = M + 5 log10(s/10 pc). (3)
+amplitudes of spectral lines arising from diﬀerent atoms and molecules
+in various sates of excitation.
+(iii) Astrometry is the fruit of monitoring the motion of a star across the Astrometry!
+sky. Its components are the star’s sky coordinates (ℓ,b) (Box 9.2), its
+parallax ̟ (‘curly π’) and its proper motions µℓ and µb.
+Astronomical data, like any experimental data, are marred by errors. The
+data are more problematic than data in many other branches of physics in
+three respects: they are usually incomplete and biased, and they may be
+contaminated.
+The incompleteness arises because they are gathered by observing sys-
+tems that we can’t poke, and doing so from a great distance: we see astro-
+nomical systems projected onto the plane of the sky, so we start in ignorance
+of their three-dimensional structures.
+Observational sciences such as astronomy, economics and sociology1 rely
+1 Surveys also play a huge role in medicine, but medicine isn’t just an observational
+--- book p394 ---
+394 Chapter 9: Fitting models to data
+Box 9.2: Sky coordinates
+The fundamental system of sky coordinates are right-ascension α and
+declination δ that are deﬁned relative to the Earth’s spin axis and the
+Earth’s location at the spring equinox – (α,δ) are called equatorial
+coordinates. Galactic coordinates (ℓ,b) are angles relative to the
+equatorial
+coordinates!
+Galactic coordinates!
+projection P onto the Galaxy’s equatorial plane of the direction to the
+star: ℓ is the angle between P and the direction to the Galactic centre,
+while b is the angle between P and the direction to the star. Neither
+system is satisfactory: the Earth’s spin axis and the Earth’s position at
+the spring equinox are constantly moving, while Sgr A*, the black hole
+that marks the Galaxy’s centre, lies at (ℓ,b) = (−0.04242,−0.03802) deg
+rather that zero because the (ℓ,b) system was deﬁned before Sgr A* was
+known to be the centre of of the Galaxy. The (ℓ,b) system is heliocentric
+rather than Galactocentric and it makes sense only to the extent that
+the Sun lines near the Galactic plane. Actually the Sun lies 15 − 20 pc
+north of the plane, so the options are (i) the plane b = 0 lies everywhere
+∼ 20 pc above the Galactic plane, so Sgr A* has b< 0, or (ii) Sgr A* lies
+at b = 0 and the plane b = 0 is inclined to the Galactic plane. A further
+problem is that the direction (ℓ = 0,b = 0) rotates as the Sun moves on
+its orbit (period ∼ 200 Myr).
+heavily on surveys: attempts to sample distributions of individuals or events
+in a systematic way with the aim of understanding the nature of the individ-
+uals. Any survey has criteria by which individuals are selected to enter the
+survey and as a consequence the make-up of the survey sample inevitably
+diﬀers from the makeup of the underlying population. It’s essential to un-
+derstand the nature of the bias introduced by the selection criteria before
+inferences about the underlying population can be made from the survey
+results.
+Selection criteria that are too strict will exclude objects that should not
+have been included, while criteria that are too lax will lead to contamina-
+tion by objects that don’t belong to the class that’s being investigated: the contamination!
+fraction of objects in the survey that belong to the target class is called the
+survey purity. A survey that’s 95% pure is contaminated by 5% of irrelevant purity!
+objects.
+Correctly done, ﬁtting equilibrium models to data deals with measure-
+ment error, incompleteness, bias and contamination.
+9.1.1 Modelling an elliptical galaxy
+Modelling an
+elliptical galaxy
+Elliptical galaxies are systems in which most stars are old and move on quite
+eccentric orbits and there is not much cool gas, dust and star formation, at
+least in the central regions. Most elliptical galaxies are too distant for in-
+dividual stars to be studied. Traditionally observations were split between
+science: doctors do poke you.
+--- book p395 ---
+9.1 Astronomical data 395
+photometry and spectroscopy. Photometry was based on images of the sys-
+tem in a variety of broad wavebands. Many stars contributed light to each
+pixel of an image. The data to be explained were the intensity and colour(s)
+of each pixel. The large-scale variations in these betrayed the radial den-
+sity proﬁle and shape of the system, while pixel-to-pixel variations betrayed
+the luminosities of the most luminous stars, from which the distance to the
+galaxy could be inferred [90].
+Traditional spectroscopy involved laying a slit over the galaxy on the
+sky and using a diﬀraction grating to disperse the light that came through
+the slit perpendicular to the slit and thus obtain a spectrum for every point
+on the slit. From this spectrum it is possible to infer the distribution in line-
+of-sight velocity v‖ of the stars that contributed light, and also constrain
+their ages and chemical compositions.
+Elliptical galaxies are now usually observed with an integral ﬁeld unit integral field unit!
+(IFU) which records a spectrum for each pixel of an image: the data cube IFU! data cube!
+read out of an IFU comprises an image in each of a large number of narrow
+frequency bands.
+Even an IFU produces highly incomplete data: the data provide no
+information as to where along a line of sight through the galaxy any parcel
+of light arises; the IFU’s ﬁeld of view probably does not cover the galaxy’s
+footprint on the sky; velocity, age and chemical distributions are probed at
+very low resolution; and dark matter, which is an important constituent of
+an elliptical galaxy, does not contribute directly to the data. The data are
+heavily contaminated by sunlight that’s scattered into the ﬁeld of view by
+dust in the solar system and the Earth’s atmosphere.
+From a chemodynamical galaxy model one can, in principle, produce a
+mock data cube that can be compared with the observed cube and in this
+way models can be identiﬁed that are consistent with the data.
+9.1.2 Modelling a globular cluster
+Modelling a
+globular cluster
+Data for a globular cluster come in two forms: astrometry from a Gaia
+catalogue, complemented by line-of-sight velocities v‖ from Gaia and (if we
+are lucky) from a large ground-based telescope. The data are incomplete in
+several ways:
+• the distances implied by the astrometry are too imprecise to distinguish
+between a star on the near or far side of the cluster;
+• a measured value of v‖ will be available for only a minority of the stars;
+• a signiﬁcant fraction of the cluster’s mass is tied up in remnants – white
+dwarfs, neutron stars and black holes – and none of these objects will
+enter the survey though they play a signiﬁcant role in any model.
+The data are contaminated by stars (interlopers) that are not cluster mem-
+bers but happen to be projected onto the same part of the sky. A large data
+set will usually be contaminated by points that arise from extraordinary fail-
+ures of the observing equipment, perhaps prompted by a cosmic-ray hit or a
+misidentiﬁed spectral line.
+The data are biased because
+--- book p396 ---
+396 Chapter 9: Fitting models to data
+Figure 9.1 The probability distributions in distance s = 1/̟ yielded by Gaussian errors
+in parallax ̟. In each case the dispersion in ̟ is unity and the curves diﬀer in the central
+value ̟0 of the parallax distribution. The full curve is for ̟0 = 5, the dotted curve is for
+̟0 = 4 and the dashed curve is for ̟0 = 3.
+piError
+• stars with measured v‖ will be the most luminous stars – the masses
+of these stars lie in a narrow range because they are the stars that are
+currently burning helium, or are on the point of doing so;
+• in the cluster’s dense core, fainter stars will be missing from the survey
+that would have been included in lower-density regions;
+• in the cluster’s low-density outskirts, measures are required to exclude
+interlopers. Most will have proper motions (velocities in the plane of the
+sky) that diﬀer markedly from the mean of the cluster, but there will
+be a grey area in which a large proper-motion diﬀerence might reﬂect
+fast motion within the cluster rather than motion independent of the
+cluster. Consequently, after exclusion of interlopers, the sample may be
+biased against high-velocity stars.
+9.1.3 Modelling our Galaxy Modelling our Galaxy
+We observe our Galaxy from within and this makes selection eﬀects much
+more signiﬁcant than when ﬁtting models to systems such as globular clus-
+ters or external galaxies that are observed from outside: samples are strongly
+weighted towards stars that lie near the Sun, and stars that are obscured
+by dust, for example because they lie in the Galactic plane, are under-
+represented in samples. However, the data for our Galaxy are much more
+extensive than those available for external systems, and on account of this
+fact more sophisticated models are required to do justice to the data.
+High-quality astrometry and photometry is available for well over a bil-
+lion stars – a spectrum is required to measure v‖, so it is known for less than
+a hundred million stars. A star’s heliocentric distance s is a fundamental
+--- book p397 ---
+9.2 General principles of data interpretation 397
+datum that has to be extracted from directly measured quantities. Distance
+errors are especially damaging because they propagate to the star’s presumed
+tangential velocity and luminosity in addition to altering its presumed loca-
+tion. If the parallax is accurately known, one can set s = 1/̟, where s
+will emerge in kpc if ̟ is input in milliarcsec. On account of the highly
+non-linear relationship between s and ̟, a Gaussian distribution of errors
+in the measured quantity ̟ maps into a very non-Gaussian distribution of
+possible values for s unless the uncertainty σ in ̟ is signiﬁcantly smaller
+than ̟ (Figure 9.1). Since the number of stars per unit distance increases
+strongly with distance, the great majority of stars have σ ∼̟ and for these
+stars 1/̟ is useless as a measure of distance. The key to estimating s for a
+distant star is to interpret the measured apparent magnitudes in light of our
+knowledge of stellar physics: we seek a distance within the wide range that’s
+consistent with (̟,σ) at which there is a star of some initial mass, age and
+chemical content that would yield the measured magnitudes. This search is
+generally conducted in a Bayesian framework [91].
+9.2 General principles of data interpretation
+General principles 
+data interpretation
+Analysis of data is nearly always based on a conception of some underlying
+physical reality: the spectrum of a star is analysed in terms of radiation
+moving through layers of plasma in which the density is rapidly falling; a
+galaxy image is analysed in terms of a body of luminous stars and gas that
+emits radiation at many frequencies that is diﬀracted as it passes through
+the Earth’s atmosphere and the telescope optics.
+The nature of the general problem is nicely illustrated by the extraction
+of images of radio sources from data taken by an aperture-synthesis radio
+telescope. Raw data from the telescope comprises measurements ~Ik of the aperture-synthesis radio telescope!
+Fourier transform of the surface brightness I(x) at location x on the sky. In
+principle I(x) can be recovered from ~Ik by inverse transforming, and that’s
+how images were extracted in the early days of aperture-synthesis astronomy.
+This procedure is very sub-optimal, however, because the data are both noisy
+and incomplete – Ik cannot be measured for the whole of k-space, and an
+inverse transform requires values of Ik that were not measured.
+Before we even look at aperture-synthesis data, we know something
+important: I(x) ≥ 0. The image obtained by inverse transformation will
+usually violate this condition in some regions. Gull and Daniell [92] proposed
+a scheme that exploits this prior knowledge: employ a team of monkeys
+to generate all possible images by randomly assigning values of I to each
+location x; Fourier-transform each mock image I(x) and compute the sum
+defchisq
+χ2 = ∑
+k
+|Ik −Ik|2
+σ2 k , (9.1)
+where the sum runs over the values of k for which Ik was measured, and σk
+is the estimated noise level of the measurement. Mock images I for which χ2
+--- book p398 ---
+398 Chapter 9: Fitting models to data
+exceeds the number of degrees of freedom (essentially the number of measure-
+ments) are discarded as incompatible with the data. The remaining images
+are sorted into piles by their morphology – does I(x) have one bump, two,
+three,... ? does it show a jet? at what orientation?... When the monkeys
+refuse to create any more images, it’s time to publish a few images pulled at
+random from the tallest pile. These images are consistent with the data and
+are most likely to be quite similar to the truth.
+9.2.1 Direct likelihood evaluation
+Direct likelihood
+evaluation
+Consider how this scheme can be adapted to galaxy modelling. The role of
+I(x) is played by f(J) and the Fourier transform is replaced by projection
+from action space to a manifestation of phase space within which it can be
+confronted with the observations. In the cleanest implementation, we work
+in the space spanned by directly observed quantities – in the case of our
+Galaxy these are the components of
+defvu
+u ≡ (ℓ,b,̟,µℓ,µb,v‖,m). (9.2)
+The advantage of working with u is that the observational uncertainties
+of its components will be nearly normally distributed and at most weakly
+correlated with one another.
+Next we consider the analogue of the criterion χ2 (eq. 9.1) in the galaxy-
+modelling case. The number e−χ2/2 is a measure of the probability that the
+diﬀerence between Ik and Ik is consistent with the known noise. One way to
+compute an analogous probability in the galaxy-modelling case is to compute
+the expected density of stars in u space.
+Let our model comprise a DF f(J) normalised such that (2π)3 ∫ dJ f(J) =
+1 and a cumulative luminosity function F (M) that gives the fraction of
+cumulative
+luminosity
+function!
+the stellar population that is more luminous than absolute magnitude M.
+Thus F vanishes for M less than some negative number (e.g., M <−5) and
+is unity for M greater than a positive number (e.g., M > 20).2
+Given angle-action coordinates (θ, J) we can compute ordinary phase-
+space coordinates (x, v) and therefore values of (ℓ,b,s) and the sky-plane and
+line-of sight velocities (v⊥,v‖). Hence (θ, J) determine the parallax ̟ = 1/s
+and the proper motions µ = v⊥/s. The apparent magnitude m is ﬁxed once
+an absolute magnitude M has been drawn from F .
+Thus the probability distributions of the components of u for a ran-
+domly selected star can be computed from the model’s basic probability
+distributions
+P (J)d3J = (2π)3f(J)d3J ; P (θ) d3θ = d3θ (2π)3 ; P (M) dM = dF dM dM.
+(9.3)
+2 This form of he cumulative luminosity function F (M) requires that we exclude stellar
+remnants such as black holes and neutron stars from a population. Remnants could be
+considered to comprise a population analogous to dark matter. Fortunately, remnants
+rarely make an important contribution to stellar mass.
+--- book p399 ---
+9.2 General principles of data interpretation 399
+In fact, since dm = dM (eq. 3 of Box 9.1)
+givesPu
+P (u)d7u = f(J) dF dM ∂(θ, J,M) ∂(ℓ,b,̟,µℓ,µb,v‖,m) d7u, (9.4a)
+where the Jacobian is (Problem 9.1)
+∂(θ, J,M)
+∂(ℓ,b,̟,µℓ,µb,v‖,m) = cos b ̟6 . (9.4b)
+Unfortunately, this is not the probability distribution we require because it
+gives the distribution of u for a randomly selected star and the objects in the
+catalogue have been selected by criteria. Speciﬁcally, their apparent mag-
+nitudes will all be less than some limiting magnitude mlim and in many limiting magnitude!
+surveys stars are also selected on the basis of colour. They are probably re-
+stricted to part of the sky – if ground-based data are involved, they probably
+fall on one hemisphere, but even if all data come from space their distribution
+on the sky will be non-uniform for two reasons: (i) it’s impossible to make
+a satellite scan the sky perfectly uniformly, and (ii) stars at low Galactic
+latitude b may be excluded on account of dust (which is densest near the
+Galactic plane and makes stars fainter).
+We need to compare the data with the models’ predictions for the dis-
+tribution of u given that the star was not excluded because it was too faint
+or lay too near the plane. Obviously
+addSurvey P (u|in survey)P (in survey) = P (u) (9.5)
+so we need the probability P (in survey) that a randomly selected star enters
+the survey. There will always be a lower limit on the brightness of stars,
+and if the cutoﬀ is sharp we impose m < mlim. If the only other selection
+criterion is that the star lies in a particular part of the sky, the fraction φ(J)
+of the stars on the torus J that enter the survey is
+φ(J) =
+∫
+S(J)
+d3θF [Mlim(s)], (9.6)
+where the subscript S on the integral restricts θ to angles for which w =
+(θ, J) projects to the surveyed part of the sky, and s(θ, J) is the distance to
+w. In the absence of dust, we have from equation (3) of Box 9.1 that
+Mminusm Mlim(s) ≡mlim − 5 log10(s/10 pc). (9.7)
+and then the torus fraction φ(J) is relatively straightforward to compute. torus fraction!
+Selection of stars by colour as well as apparent magnitude is easily accom-
+modated by interpreting F (M) as the fraction of the population at absolute
+magnitude M that has accepted colours.
+When obscuration by dust is signiﬁcant, the torus fraction is hard to
+compute because dust (a) invalidates equation (9.7) and (b) makes stars
+redder, so altering their capacity to have accepted colours.
+--- book p400 ---
+400 Chapter 9: Fitting models to data
+Once the torus fractions φ(J) have been determined, we have
+P (in survey) =
+∫
+d3J f(J)φ(J), (9.8)
+so from equations (9.4) and (9.5) the data should be compared with
+P (u|in survey) = f(J)∫ d3J f(J)φ(J) dF dM cos b ̟6 (9.9)
+except that we still have to consider the eﬀects of measurement errors.
+On account of errors, the measured quantities u′ will not coincide with
+the true ones u. Let
+G(u′, u) d7u′ (9.10)
+be the probability that a star with true variables u has catalogued variables
+that lie within d7u′ of u′. Then the predicted distribution of measured
+quantities is
+Poofu Po(u′) =
+∫
+d7u G(u′, u)P (u|in survey)
+=
+∫ d3J f(J) ∫ d3θ dM (dF/dM)(cos b/̟6)G(u′, u)∫
+d3J f(J)φ(J) ,
+(9.11)
+where u(J, θ,M) comprises the true observables. If the errors were negligible,
+G would be non-zero only when u = u′ and only discrete values of θ and M
+would contribute at a given J. The errors on ℓ and b are in fact negligible,
+and those on m are typically small compared to the width of F (M), so they
+can also be neglected. Hence only four of the seven integrals need to be
+evaluated in practice. These integrals add the probabilities assigned by the
+model to all the parallaxes, proper motions and line-of-sight velocities that
+the star catalogued at u′ could really have. A model’s likelihood L is the
+product of the probabilities of all stars in the catalogue:
+delLhood P (data|model) = L(M) =
+∏
+stars
+Po(u′). (9.12)
+Our goal is to explore how L(M) varies with the model’s parameters.
+The denominator in equation (9.11) is a six-dimensional integral but
+has to be evaluated only once per model. Evaluation of the numerator in-
+volves a diﬀerent four-dimensional integral for each star in the catalogue.
+Consequently, evaluation of these numerators dominates the cost of model
+ﬁtting.
+If all four variables integrated over have been measured, the integrand is
+similar to a four-dimensional Gaussian and the integral will be dominated by
+a four-dimensional ellipsoid centred on u′ with axes set by the measurement
+uncertainties, so we implement an eﬃcient sampling of a four-dimensional
+Gaussian.3 If any of the variables has not been measured, its uncertainty is
+eﬀectively inﬁnite and the region that dominates the integral is set by the
+other terms in the integrand rather than G. This makes the choice of an
+eﬃcient set of sampling points harder.
+3 High-dimensional integrals should rarely be treated as nested one-dimensional inte-
+grals because treating them as such leads to ineﬃciently placed sampling points.
+--- book p401 ---
+9.3 What to do with likelihoods 401
+9.2.2 Sampling and binning
+Sampling and
+binning
+The computational cost of the model-ﬁtting technique described in the last
+section obviously rises with both sample size and incompleteness. Even with
+full six-dimensional data, evaluating χ2 requires several evaluations of f(J)
+for each star in the survey, and when the data do not contain v‖ a large
+number of evaluations of f are needed. Consequently, it may be impractical
+to apply the technique to large sets of highly incomplete data.
+There’s an alternative strategy. Produce a mock catalogue by sampling
+the model with the same observational biases as those aﬀecting the data.
+Then compare the density of mock stars with that of real stars. It’s instruc-
+tive to consider this idea in detail for the case that the real stars lie in a
+spectroscopic survey.
+The stars in such a survey lie along a relatively small number of lines of
+sight – for practical purposes all the stars in a given ‘ﬁeld’ lie along one line of
+sight. A line of sight through a model can be sampled by randomly choosing
+points in the ﬁve-dimensional space spanned by distance s, three compo-
+nents of velocity v and absolute magnitude M. The apparent magnitude m
+is computed from M and the distance (Box 9.1), and the point is rejected if
+m proves too faint. If m proves bright enough, the actions J are computed
+from (x, v), and the point is accepted with a probability that’s proportional
+to f(J). Observational uncertainties can be taken into account by adding
+to the star’s original coordinates randomly chosen errors. Millions of mock
+stars can be created per minute when the initial sampling is performed with
+appropriate biases to smaller distances, velocities and magnitudes. Conse-
+quently, the impact of Poisson noise can be reduced by creating N > 1 mock
+stars for every real star and then treating each mock star as equivalent to
+1/N of a real star.
+We compare the mock and real catalogues by setting up a grid in the
+space of observables and computing the diﬀerence in each cell between the
+number of real stars and the number of (suitably weighted) mock stars. Then
+χ2 = ∑
+cells
+(nreal −nmock/N)2
+nreal
+, (9.13)
+where the denominator assumes that N is suﬃciently large for the real stars
+to dominate the Poisson noise.
+monkeySec
+9.3 What to do with likelihoods What to do with likelihoods
+Once machinery for computing each model’s χ2 has been established, it’s
+time to search model space for acceptable models. The paper by Gull and
+Daniell[92] proposed to get a team of monkeys to create every possible model
+and to retain only models that are consistent with the data. This proposal is
+clearly impractical, but there are two practical ways to reach the same goal.
+--- book p402 ---
+402 Chapter 9: Fitting models to data
+9.3.1 Monte-Carlo sampling
+Monte-Carlo
+sampling
+Monte-Carlo sampling [93] allows the monkeys (in digital incarnation) to Monte-Carlo sampling!
+focus on potentially acceptable models and avoid creating zillions of models
+that will be rejected. By some means or other, we ﬁnd an acceptable model
+and make it the ﬁrst member in a stack of acceptable models. Then we
+make a new model by randomly changing the ﬁrst model’s parameters, and
+we calculate the new model’s χ2. If the new χ2 is less than the old one, we
+accept the new model and put it on top of the stack of acceptable models. If
+the new χ2 proves larger than that of the original model, we accept the new
+model with probability exp([χ2 old −χ2 new]/2). If the new model is accepted, it
+goes onto the stack, and if it’s rejected, we discard it and add to the stack a
+copy of the last accepted model. Then we create a third model by randomly
+varying the parameters of the model we’ve just put on the stack and decide
+whether to accept or reject it by the procedures just described. In this way
+we build a stack of acceptable models. Models with unusually low χ2 tend
+to have multiple copies in the stack because it typically takes several trials
+to create and acceptable model from such a model. Conversely, models with
+rather large χ2 rarely appear in duplicate because most variations of their
+parameters yield models with acceptable χ2. In fact, it can be shown that
+the stack of acceptable models tends towards a fair sampling of model space
+with probability density ∝ e−χ2/2 [94].
+An important and perhaps surprising fact is that most of the models on
+the stack diﬀer signiﬁcantly from the most likely model and are individually
+much less probable. This state of aﬀairs arises because models inhabit a high-
+dimensional space: the space’s dimension is the number of parameters, which
+varies from perhaps two dozen for an f(J) model to several thousand for a
+Schwarzschild model, or even millions for a made-to-measure model. In a
+space of dimension d, the volume of space that is distance r from a given point
+increases as rd−1. So when d is large, this volume of model space increases
+very rapidly with distance r from the most likely model. We expect the
+probability P of models to decrease roughly like a Gaussian, P ∝ e−r2/2σ2 ,
+so the amount of probability associated with models distance r from the
+most likely model varies as rd−1e−r2/2σ2 and this peaks at r = √ d− 1σ.
+Hence the stack is likely to be dominated by models that are less probable
+than the most likely one by a factor e(d−1)/2 ≫ 1. It follows that the true
+system is rather likely to diﬀer signiﬁcantly from the most likely model and
+it is a mistake to concentrate on that model as people often do. Instead, we
+need to recognise that despite our best eﬀorts, we are quite unsure how the
+system is structured and serious consideration should be given to any model
+in the stack.
+9.3.2 Monkey business Monkey business
+Gull and Daniell [92] exploit the idea that some models are representative
+of large numbers of other models, so they are especially signiﬁcant. They
+assume that their monkeys assign intensities to pixels by throwing N ≫ 1
+tiny peanuts at them, the value of Ii being the ﬁnal number ni (suitably
+--- book p403 ---
+9.3 What to do with likelihoods 403
+normalised) of peanuts in pixel i. There are
+w
+(
+{ni}
+)
+≡ N!∏
+ini! (9.14)
+ways in which the ﬁnal tallies {ni} could be arrived at, so the image corre-
+sponding to the set {ni} should carry the weight w. This is largest when
+the ni are all equal, and when N is large, w peaks sharply around equal ni.
+Consequently, the monkeys produce very many more ﬂat images than images
+that show interesting structure.
+With the help of Stirling’s approximation ln N! ≃ n ln(n − 1) when
+n≫ 1, we can argue that
+ln w = ln N! −
+∑
+i
+ln ni≃N(ln N − 1) −
+∑
+i
+ni(ln ni− 1)
+= N ln N −
+∑
+i
+ni ln ni = ln N
+∑
+i
+ni−
+∑
+ni ln ni = −
+∑
+ni ln(ni/N),
+(9.15)
+where we have twice used N = ∑ ini. If we interpret pi = ni/N as the prob-
+ability that any given peanut lands in the ith pixel, then N−1 ln w becomes
+equal to the entropy S({pi}) ≡−∑ ipi ln pi. This argument establishes a
+relation between an image’s entropy S[I] and the number of times eNS the
+monkeys make that image.
+The overwhelming majority of the images produced by the monkeys
+will be ﬂat and incompatible with the data, but of the images that are
+compatible with the data, by far the commonest will be those that have the
+highest entropy. This suggests that we stand down the monkeys and instead
+maximise S subject to the constraint that χ2 takes the expected value. We
+do this with the aid of a Lagrange multiplier λ: we maximise
+definesH
+H[I] ≡S[I] −λχ2 (9.16)
+with respect to the intensities of pixels. When λ is too small, H is dominated
+by S[I] and is maximised by nearly ﬂat images which yield unacceptably
+large χ2. When λ is too large, the favoured images are very lumpy and χ2 is
+smaller than expected – we reject these images on the grounds that they ﬁt
+the data so well because they ﬁt the noise as well as the signal. When λ is
+just right, χ2 is about equal to the number of pixels and the image captures
+the signal as faithfully as possible.
+9.3.3 Using Bayes theorem Using Bayes theorem
+Insight into entropy maximisation can be obtained by connecting it to Bayes
+theorem, which states that
+P (model|data) = P (data|model)P (model) P (data) . (9.17)
+--- book p404 ---
+404 Chapter 9: Fitting models to data
+The data are a fact, so we can set P (data) = 1. Hence the probability of a
+model is proportional to the product of exp(−χ2/2) and P (model), which is
+called the model’s prior because it quantiﬁes information we have before we prior!
+look at the data. Taking logarithms
+ln
+[
+P (model|data)
+]
+= − 1 2χ2 + ln [ P (model) ] (9.18)
+The Gull-Daniell idea is that P (model) ∝ eNS, so
+ln
+[
+P (model|data)
+]
+= − 1 2χ2 + NS, (9.19)
+which is just 2N/λ times the function H that the maximum-entropy method
+extremises. That is, the maximum-entropy method is Bayesian inference
+with a speciﬁc prescription for model priors.
+Unfortunately, the proposed prior
+ProblemS
+S = −
+∑
+i
+pi ln pi = −
+∑
+i
+(fiδxi) ln(fiδxi)
+= −
+∑
+i
+fiδxi ln fi−
+∑
+i
+fiδxi ln δxi
+(9.20)
+is problematic: the ﬁrst sum in the second line of equation (9.20) converges
+as δxi → 0 to the integral ∫ dxf ln f, but the second sum diverges in this
+limit. We need to work with phase-space or action-space cells of ﬁnite size
+and we need a formulation of the prior on f that’s independent of the sizes
+of the cells provided they are reasonably small.
+(a) Inﬁnite divisibility A prior P [f] is a single number that characterises Infinite divisibilit 
+an entire DF. In practice we compute this number from the masses MX =∫
+X d6w f(w) that the DF assigns to the cells X of a phase-space grid. A
+given f precisely speciﬁes MX for every cell X, but MX is a random variable
+because f is a random function. Let pX(M) be the probability distribution
+of M in the cell X and consider the relationship of pX(M) to P [f].
+Many DFs will assign the same value M to a given cell even though they
+assign diﬀerent numbers to individual points within the cell. By sub-dividing
+X into a grid of N sub-cells xi we will be able to distinguish between DFs
+that place M in X: each DF will yield one combination {mi} of masses
+in the sub-grid cells {xi} and unless N is small it’s very unlikely (but not
+impossible) that two DFs will produce the same set {mi}.
+It’s a logical necessity that the distribution pX(M) associated with any
+given cell X can be obtained by imposing a ﬁner sub-grid {xi} and then
+marginalising over the masses mi that any given DF places in individual
+sub-cells. That is, it must be true that
+infDivisibility
+pX(M) =
+∫ ∞
+0
+dm1dm2 ×...dmN
+∏
+i
+pi(mi)δ
+(
+M −
+∑
+i
+mi
+)
+. (9.21)
+--- book p405 ---
+9.3 What to do with likelihoods 405
+Let’s take the Laplace transform of this equation
+~pX(s) =
+∫ ∞
+0
+dM e−sMpX(M)
+=
+∫
+dm1dm2 ×...dmN
+∏
+i
+pi(mi)
+∫ ∞
+0
+dM e−sMδ ( M − ∑
+i
+mi
+)
+=
+∫
+dm1 e−sm1dm2 e−sm2 ×...dmN e−smN
+∏
+i
+pi(mi)
+=
+∏
+i
+~pi(s).
+(9.22)
+If the sub-cells are equivalent, the ~pi(s) are equal, so ~pX(s) =
+(
+~p0(s)
+)N
+.
+Since ⟨M⟩ = N⟨mi⟩, as the sub-cells become smaller and more nu-
+merous, ⟨mi⟩ diminishes like N−1. Similarly under the assumption that
+distributions of sub-domains are statistically independent,
+⟨
+M 2⟩ = N ⟨ m2 i ⟩ ,
+so
+var(mi) =
+⟨
+m2 i ⟩ −⟨mi⟩2 = 1 N ⟨ M 2⟩ − 1 N 2 ⟨M⟩2
+≃ 1 N ⟨ M 2⟩ > 1 N ⟨M⟩2 = N⟨mi⟩2 . (9.23)
+This shows that the distribution of mi has an rms that’s much larger than
+its mean: the sub-cell distribution is becoming concentrated on zero with a
+tail to positive values. This discussion motivates the assumption that the
+probability distribution dp(m) characteristic of an inﬁnitesimal volume dx
+can be written
+LevyKhinchinOne dp(m) = (1 − Λdx)δ(m) + λ(m)dx + O(dx2), (9.24a)
+where
+Λ =
+∫ ∞
+0
+dmλ(m) (9.24b)
+to ensure
+∫
+dp = 1. Here λ is an arbitrary function and the Dirac δ-function
+causes the probability to be concentrated on m = 0 as dx → 0. The dis-
+tribution of probability over non-zero values is controlled by the function
+λ(m).
+Taking the Laplace transform of (9.24a), we ﬁnd
+~dp(s) =
+∫ ∞
+0
+dm e−sm(1 − Λdx)δ(m) +
+∫ ∞
+0
+dm e−smλ(m)dx
+= 1 − Λdx + ~λ(s)dx.
+(9.25)
+To get ~pX(s) for a ﬁnite interval we raise ~dp(s) to the power N = X/dx.
+Hence
+LevyKhinchinTwo ~pX(s) =
+(
+1 − [Λ −~λ(s)]X N )N = e−X[Λ−~λ(s)]
+= exp
+(
+−X
+∫ ∞
+0
+dmλ(m)(1 − e−sm)
+)
+.
+(9.26)
+--- book p406 ---
+406 Chapter 9: Fitting models to data
+Table 9.1 Four L´evy-Khinchin measures. X is the ex-
+pected mass per unit volume and I1(x) is a modiﬁed Bessel
+function.
+λ(m) pX(m)
+1 δ(m)/m δ(m−X)
+2 δ(m− 1)/m e−X∑∞ n=0 Xn n! δ(m−n)
+3 e−m e−X
+(
+δ(m) + e−m√ X/mI1(2 √ Xm) )
+4 e−m/m mX−1e−m/Γ(X)
+Figure 9.2 The priors on the mass m in a cell corresponding to choices 2–4 in Table 9.1.
+The value of the expected mass in a cell is indicated by colour: black, blue, green, orange
+and red correspond to X = 0.05, 0.15, 0.45, 1.35 and 4.05. The Poisson distribution
+comprises a series of delta functions and the squares indicate the amplitude of the delta
+function on an arbitrary scale. The middle panel shows only the continuous part of the
+ePoisson distribution – to this must be added e−Xδ(m). The latter contains most of the
+probability when X is small, as in the case of the black curve.
+priorFig
+For any choice of λ(m), the inverse-Laplace transform of equation (9.26)
+yields a probability distribution pX(M) of masses that derives from a con-
+sistent choice of priors on f. These distributions are called L´evy-Khinchin
+measures, and they are special because they satisfy the inﬁnite divisi-
+L´evy-Khinchin
+measures!
+bility condition (9.21). Table 9.1 lists the measures that follow from four infinite divisibilit condition!
+simple choices for λ(m). For simplicity, in each case the mean density has
+been set to unity, so ⟨m⟩X = X. LKtable
+Choice 1 implies that for given mass per unit volume X, only one value
+of m is possible and this is proportional to the domain’s volume. In other
+words, our prior invests all probability in a particular, constant DF. Choice 2
+generates the Poisson distribution in which blobs of unit mass generate mean
+density X. Choice 3 generates the ePoisson distribution that arises when ePoisson distribution!
+the mass of each blob is drawn from an exponential distribution – X is again
+the mean mass per unit volume. Choice 4 generates a gamma distribution.
+Figure 9.2 shows the Poisson, ePoisson and gamma distributions pX(m) for
+ﬁve values of the expected mass X. When X is small, most of the prob-
+ability is concentrated around m = 0, and both the Poisson and ePoisson
+--- book p407 ---
+9.3 What to do with likelihoods 407
+distributions pack this probability into a delta function. Aside from being
+continuous rather than discrete, the ePoisson distribution diﬀers from the
+Poisson distribution in being less concentrated to small m at a given value
+of X. The Gamma distribution diﬀers from the other two in not including a
+term δ(0) that packs ﬁnite probability at m = 0, and at higher X it positively
+shuns vanishing mass.
+Skilling [95] argues that the optimal prior P [f] is provided by choice 3
+in Table 9.1, which he dubs the massive inference prior. Magorrian [96] massive inference prior!
+oﬀers an interpretation of this prior in terms of a stellar ﬂuid being squeezed
+into phase space at a series of randomly chosen locations at a constant rate
+over time intervals that are distributed Poissonianly (Problem 9.2).
+(b) Relation to Shannon’s theorem Two notable absences from Ta-
+Relation to
+Shannon’s theorem
+ble 9.1 are (i) pX(m) = 1 (all masses equally likely) and (ii) pX(m) =
+PS ≡ exp[−m/(NX) ln(m/NX)] (entropic prior), where N is the number of
+phase-space cells, each with expected mass X. These distributions are ab-
+sent because they don’t satisfy the inﬁnite divisibility condition (9.21). The
+entropic prior peaks at m = NX/e, which for a sensible value of N is much
+greater than X. Hence it is essentially diﬀerent from the Poisson or ePoisson
+priors, which peak at m≃X.
+Shannon [97] showed that when probabilities pi have to be associated
+with N possible outcomes of an event, the only rational procedure is to set
+the pi to the values that maximise the entropy S = −∑ ipi ln pi subject to
+constraints imposed by data. The quantum theory of any ﬁnite mechanical
+system deﬁnes complete sets of states {|i⟩}, and the statistical theory of such
+a system involves choosing probabilities pi that the system is in the state |i⟩.
+It’s clear that Shannon’s theorem must be used to make these choices. In
+the absence of constraints from data, S is maximised by taking all the pi
+equal – that is, every quantum state is, a prior, equally probable. The
+experimentally testable predictions that emerge are independent of which
+set {|i⟩} we employ, but they do depend on the number ¯h used to derive the
+sets.
+The stellar-dynamical problem is harder because we don’t have a natural
+way to reduce the problem to a set of discrete probabilities – what’s needed
+is a natural grid on the space of DFs. Currently we don’t even have a
+coordinate system for this space, far less a grid structure.
+coords for DF
+space in next
+chapter
+After laying a grid over phase space, a probability distribution P [f]
+gives rise to a probability pX(m) that mass m is assigned to cell X. This
+distribution reﬂects both the probabilities of individual DFs and the num-
+ber of distinct DFs that assign a given mass m to X. On account of the
+latter factor, pX(m) depends on the volume of X, and we showed that a
+consistent set of probability distributions pX(m) exists only if pX(m) sat-
+isﬁes the inﬁnite-divisibility condition, which involves an arbitrary function
+λ(m). The logical next step is to choose the function λ(m) that maximises
+the entropy S = −
+∫
+dmpX ln pX. No-one has yet done this.
+(c) Back to basics The inﬁnite divisibility requirement creates a dilemma: Back to basics
+(i) Should we acknowledge that galaxies are as much quantum systems as
+gases and crystals? Then, even on the vast scales of their phase spaces,
+--- book p408 ---
+408 Chapter 9: Fitting models to data
+Planck’s constant imposes a real, physical granularity that allows us to
+use Shannon entropy as the prior on DFs.
+(ii) Alternatively, we deny the relevance of ¯h to galaxies, and accept the
+logical necessity of the inﬁnite divisibility constraint on priors. Then
+we can’t use entropy as a prior and we have to pick a prior from a
+smorgasbord of priors, none of which is particularly appealing.
+Rather than coming down on one side or the other of this dilemma, let’s ask
+‘what’s a DF for, ultimately?’
+In both stellar dynamics and in conventional statistical physics a DF
+is a device for predicting outcomes of experiments. Traditional statistical
+mechanics has enjoyed over a century of spectacular success by taking sys-
+tems to have either the Boltzmann DF f(H) = δ(H −E) or the Gibbs DF
+f(H) = e−βH. These two DFs are profoundly diﬀerent, yet they both suc-
+cessfully predict the outcomes of most experiments. A DF isn’t something
+that’s true, its something that works. The Boltzmann and Gibbs DFs both
+work in thermal physics because the quantities they are called on to predict
+– pressure, magnetisation, etc. – are spectacularly insensitive to microscopic
+detail. This is the reality that underlies the ‘number of microstates in a
+macrostate’ rhetoric of traditional statistical mechanics.
+A bullet is ﬁred into a sand pile. From the reversibility of physics we
+know that if we could time-reverse the room’s state after the bang, the bullet
+would be shot out of the sand and ﬂy back to the gun’s muzzle just in time to
+compress the gaseous explosion products back down the barrel and convert
+them back into cordite. It follows that the state of the room immediately
+after the bang is exceptional; time-reversing incredibly few states will lead
+to such a remarkable outcome. Yet within a second or two of the bang, the
+properties of the room can be successfully predicted using a Gibbs DF. From
+our knowledge of the room’s recent history we could construct DFs that are
+much more prescriptive than the Gibbs DF, but we don’t need to construct
+these lower-entropy DFs because the Gibbs DF works just ﬁne.
+Stellar systems do remember their birth pangs because they are only tens
+to thousands of dynamical times old. In that they diﬀer from condensed-
+matter systems, which typically have dynamical times shorter than a mi-
+crosecond and are probed over seconds or longer. Moreover, we are very in-
+terested in structures in the DF (like the Gaia snail shown in Figure 4.3) that
+are pointers to important events in a galaxy’s life. Consequently, hunting for
+a universal DF for stellar systems analogous to the Gibbs or Fermi-Dirac
+DFs is a Quixotic enterprise. Our task is to choose a DF that (i) is con-
+sistent with all currently available data, and (ii) doesn’t make implausible
+predictions.
+In §4.5.2 we encountered an example that’s instructive in this regard:
+the violent relaxation of a one dimensional system (Figure 4.4). The system
+was manifestly tending to a DF f(E) consistent with Jeans’ theorem, yet as
+the relaxation proceeded, f(E) became less and less smooth (Figure 4.7) on
+account of the structure manifested by Figure 4.8. When, as in §4.5.2, we
+have complete phase-space information, we can construct f(E) in all its spiky
+glory, but even with the best astronomical data we aren’t going to be able
+to predict the locations of the spikes in Figure 4.7 with suﬃcient accuracy,
+--- book p409 ---
+9.4 Summary 409
+so we should either (i) settle on the smooth f(E) obtained by smearing out
+the peaks in the function plotted in Figure 4.7, or (ii) publish a selection of
+spiky DFs, for example ones extracted from an N-body model at diﬀerent
+times. With option (ii) we convey more information than with option (i)
+even though we oﬀer many, radically diﬀerent DFs, because we are saying
+that spikes are expected, about so big and spaced thus, but we don’t know
+exactly where they will lie.
+9.4 Summary Summary
+Given the biased, incomplete and contaminated nature of astronomical data,
+an essential step towards quantitative understanding of what’s out there is
+ﬁtting (chemo-) dynamical models to the available data. Those data com-
+prise a mixture of photometry, spectroscopy and astrometry. We saw how
+bias, incompleteness and contamination in the data can be allowed for when
+computing the likelihood of data given a model. With smaller data sets, the
+likelihood can be assembled star by star, but current data sets are often so
+large that this approach isn’t feasible. Then we sample the model with ap-
+propriate observational biases and compare the predicted and observed star
+densities in the space of observables.
+Given that model space is high-dimensional, we should not focus on the
+most probable model but instead sample models of much lower probability
+that jointly account for most probability. A suitable sample of models can
+be compiled by the Monte-Carlo algorithm.
+Among the myriads of models that are consistent with the data, we’d
+like to identify ‘typical’ models that in all essential respects are barely dis-
+tinguishable from zillions of acceptable models. An early approach to this
+quest was to maximise a linear combination of model entropy S[f] and χ2.
+This idea is equivalent to applying Bayes’ theorem with S the prior on f.
+Unfortunately, S is an acceptable prior only if we consider that Planck’s
+constant imposes a fundamental scale on the phase spaces of stellar systems.
+If we deny the relevance of Planck’s constant, we have to choose a prior on
+DFs without adequate guidance.
+Faced with this dilemma, we re-examined what’s needed in a DF. It
+should embody our current knowledge in the sense that it’s consistent with
+all current data, and it should avoid making striking predictions that are
+likely to be falsiﬁed by future data. On account of the long dynamical times
+of stellar systems, we don’t expect the distribution of stars in phase space
+to be particularly smooth, but our ignorance is such that we can’t reliably
+predict where remarkable features will lie. So we can either publish the DF
+you’d get by smoothing away ﬁne structure, or publish a set of DFs that
+illustrate the nature of typical ﬁne structure.
+--- book p410 ---
+410 Problems
+Problems
+9.1 With U = (ℓ,b,̟,µℓ,µb,v‖) comprising sky coordinates, parallax,
+uJacob
+proper motions and line-of-sight velocity, show that
+∂(θ, J)
+∂(U) = cos b ̟6 . (9.27)
+Hence show that with m ad M a star’s apparent and absolute magnitudes
+∂(θ, J,M)
+∂(ℓ,b,̟,µℓ,µb,v‖,m) = cos b ̟6 . (9.28)
+9.2 (a) N balls are thrown at a lattice of boxes. The probability of falling
+MonkeySqueeze
+into a particular box of volume ∆ is α∆. Explain why the probability there
+are ﬁnally r balls in the box is
+p(r|N) =
+(N
+r
+)
+(α∆)r(1 −α∆)N−r. (9.29)
+(b) Show that in the limit N →∞ with α∆N = µ ﬁxed, p(r|N) becomes
+the Poisson distribution PP(r|µ) = (µr/r!)e−µ.
+(c) A monkey randomly jumps from cell to cell when he is jolted, so the
+probability that he makes r visits to a given cell is PP(r|µ). The jolts arrive
+at a mean rate λ. Show that he stays in a cell for time t with probability
+density p(t|λ) = λe−λt.
+(d) Show that after a long time the probability density that he’s spent
+a total time T in a cell that he’s visited r times is
+p(T|r) =
+{δ(t) r = 0
+λr T r−1 (r−1)! e−λT r> 0. (9.30)
+(e) Given that
+∞∑
+r=0
+xr
+r!(r + 1)! = I1(2√x)√x , (9.31)
+where I1 is a Bessel function, show that the total time he’s spent in a given
+cell over all visits has probability density
+p(t) = e−µ[ δ(t) + λe−λt√ µ/λtI1(2 √ λtµ) ] . (9.32)
+9.3 An interesting exercise is maximisation of the entropy we get from
+givenRealProb
+equation xx when we ﬁx the realisation {wi} by dropping theintegrals wrt
+wi. Show that after again enforcing correct normalisation with a Lagrange
+multiplier λ this yields
+PforRealisation
+P [f] =
+exp
+(
+−λ/L− 1
+)
+L where L≡
+∏
+i
+f(wi). (9.33)
+What must be the sign of λ?
