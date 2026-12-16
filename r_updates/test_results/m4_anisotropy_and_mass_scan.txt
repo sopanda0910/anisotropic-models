@@ -1,0 +1,79 @@
+mask: 523 of 39950 Gaia stars cut
+ANISOTROPY at the new density, no mass
+isotropic -156803.3
+ra 0.5 al 0.25: gain over isotropic -115.7 T/R [0.997 0.961 0.934 0.934]
+ra 0.5 al -0.25: gain over isotropic 45.4 T/R [1.002 1.036 1.063 1.063]
+ra 0.5 al -0.5: gain over isotropic 38.3 T/R [1.004 1.069 1.12  1.123]
+ra 0.5 al -1 does not keep rho
+ra 0.5 al -2 does not keep rho
+ra 0.5 al -3 does not keep rho
+ra 1 al 0.25: gain over isotropic -66.0 T/R [0.999 0.981 0.958 0.953]
+ra 1 al -0.25: gain over isotropic 39.3 T/R [1.001 1.018 1.041 1.048]
+ra 1 al -0.5: gain over isotropic 54.8 T/R [1.001 1.036 1.081 1.095]
+ra 1 al -1: gain over isotropic 29.4 T/R [1.002 1.067 1.156 1.186]
+ra 1 al -2 does not keep rho
+ra 1 al -3 does not keep rho
+ra 2 al 0.25: gain over isotropic -29.5 T/R [1.    0.993 0.98  0.974]
+ra 2 al -0.25: gain over isotropic 23.6 T/R [1.    1.007 1.02  1.027]
+ra 2 al -0.5: gain over isotropic 41.4 T/R [1.    1.014 1.04  1.054]
+ra 2 al -1: gain over isotropic 59.9 T/R [1.001 1.026 1.079 1.111]
+ra 2 al -2: gain over isotropic 36.9 T/R [1.001 1.049 1.152 1.225]
+ra 2 al -3 does not keep rho
+ra 3 al 0.25: gain over isotropic -16.3 T/R [1.    0.996 0.989 0.985]
+ra 3 al -0.25: gain over isotropic 14.5 T/R [1.    1.004 1.011 1.016]
+ra 3 al -0.5: gain over isotropic 27.2 T/R [1.    1.007 1.022 1.032]
+ra 3 al -1: gain over isotropic 46.8 T/R [1.    1.014 1.044 1.066]
+ra 3 al -2: gain over isotropic 63.2 T/R [1.001 1.026 1.088 1.139]
+ra 3 al -3: gain over isotropic 50.7 T/R [1.001 1.037 1.13  1.216]
+ra 5 al 0.25: gain over isotropic -6.9 T/R [1.    0.999 0.995 0.993]
+ra 5 al -0.25: gain over isotropic 6.6 T/R [1.    1.001 1.005 1.007]
+ra 5 al -0.5: gain over isotropic 12.8 T/R [1.    1.003 1.009 1.014]
+ra 5 al -1: gain over isotropic 24.4 T/R [1.    1.005 1.019 1.029]
+ra 5 al -2: gain over isotropic 43.3 T/R [1.    1.011 1.038 1.06 ]
+ra 5 al -3: gain over isotropic 56.4 T/R [1.    1.016 1.057 1.094]
+best (-156740.1171285725, 3, -2)
+OLD density ra inf al 0.0 lnL -156807.6
+    (0.0025, 0) gain 9.9 SE 2.0 {'hst': 8.4, 'gaia': 1.1, 'los': 0.4} v0 4.83 g_neg -2e-02
+    (0.005, 0) gain 17.4 SE 3.7 {'hst': 14.7, 'gaia': 1.9, 'los': 0.8} v0 4.81 g_neg -4e-03
+    (0.0075, 0) gain 23.5 SE 5.1 {'hst': 20.0, 'gaia': 2.5, 'los': 1.0} v0 4.79 g_neg 3e-06
+    (0.01, 0) gain 27.7 SE 6.6 {'hst': 23.9, 'gaia': 2.8, 'los': 1.1} v0 4.77 g_neg 3e-06
+    (0.015, 0) gain 28.4 SE 9.4 {'hst': 25.4, 'gaia': 2.2, 'los': 0.9} v0 4.71 g_neg 3e-06
+    (0.0025, 0.25) gain 8.4 SE 1.6 {'hst': 7.1, 'gaia': 1.0, 'los': 0.4} v0 4.83 g_neg -1e+00
+    (0.005, 0.25) gain 15.0 SE 3.0 {'hst': 12.6, 'gaia': 1.7, 'los': 0.7} v0 4.81 g_neg -1e+00
+    (0.01, 0.25) gain 23.4 SE 5.6 {'hst': 19.8, 'gaia': 2.6, 'los': 1.0} v0 4.78 g_neg -7e-01
+    (0.02, 0.25) gain 25.8 SE 10.0 {'hst': 22.4, 'gaia': 2.4, 'los': 1.1} v0 4.72 g_neg -6e-01
+    (0.005, 1.0) gain 8.1 SE 1.3 {'hst': 6.8, 'gaia': 0.9, 'los': 0.4} v0 4.82 g_neg 2e-04
+    (0.01, 1.0) gain 14.5 SE 2.6 {'hst': 12.3, 'gaia': 1.6, 'los': 0.7} v0 4.79 g_neg 2e-04
+    (0.02, 1.0) gain 22.8 SE 4.9 {'hst': 19.8, 'gaia': 2.0, 'los': 1.1} v0 4.74 g_neg 3e-04
+NEW density ra inf al 0.0 lnL -156803.3
+    (0.0025, 0) gain 2.5 SE 1.9 {'hst': 3.4, 'gaia': -1.0, 'los': 0.0} v0 4.69 g_neg -5e-03
+    (0.005, 0) gain 3.3 SE 3.4 {'hst': 5.6, 'gaia': -2.4, 'los': 0.1} v0 4.67 g_neg 3e-06
+    (0.0075, 0) gain 1.5 SE 4.9 {'hst': 6.2, 'gaia': -4.6, 'los': -0.1} v0 4.65 g_neg 3e-06
+    (0.01, 0) gain -4.4 SE 6.6 {'hst': 3.9, 'gaia': -7.8, 'los': -0.6} v0 4.62 g_neg 3e-06
+    (0.015, 0) gain -34.0 SE 10.3 {'hst': -13.8, 'gaia': -18.2, 'los': -2.2} v0 4.55 g_neg 2e-06
+    (0.0025, 0.25) gain 2.1 SE 1.3 {'hst': 3.0, 'gaia': -0.9, 'los': 0.0} v0 4.69 g_neg -1e-01
+    (0.005, 0.25) gain 2.8 SE 2.5 {'hst': 4.7, 'gaia': -2.0, 'los': -0.0} v0 4.68 g_neg -5e-01
+    (0.01, 0.25) gain 0.9 SE 4.6 {'hst': 5.4, 'gaia': -4.4, 'los': -0.2} v0 4.65 g_neg -5e-01
+    (0.02, 0.25) gain -13.3 SE 8.3 {'hst': -2.1, 'gaia': -10.4, 'los': -0.9} v0 4.60 g_neg -4e-01
+    (0.005, 1.0) gain -0.1 SE 0.8 {'hst': 1.6, 'gaia': -1.6, 'los': -0.0} v0 4.68 g_neg 1e-04
+    (0.01, 1.0) gain -0.8 SE 1.5 {'hst': 2.7, 'gaia': -3.4, 'los': -0.1} v0 4.66 g_neg 1e-04
+    (0.02, 1.0) gain -3.9 SE 3.0 {'hst': 3.7, 'gaia': -7.2, 'los': -0.3} v0 4.62 g_neg 2e-04
+NEW density ra 3 al -2 lnL -156740.1
+    (0.0025, 0) gain 3.8 SE 1.8 {'hst': 4.1, 'gaia': -0.4, 'los': 0.1} v0 4.68 g_neg -5e-03
+    (0.005, 0) gain 6.0 SE 3.4 {'hst': 7.0, 'gaia': -1.3, 'los': 0.3} v0 4.66 g_neg 2e-06
+    (0.0075, 0) gain 6.2 SE 5.0 {'hst': 8.6, 'gaia': -2.7, 'los': 0.2} v0 4.64 g_neg 2e-06
+    (0.01, 0) gain 2.4 SE 6.8 {'hst': 7.5, 'gaia': -5.1, 'los': -0.1} v0 4.61 g_neg 2e-06
+    (0.015, 0) gain -22.1 SE 10.7 {'hst': -7.7, 'gaia': -13.4, 'los': -1.1} v0 4.53 g_neg 2e-06
+    (0.0025, 0.25) gain 3.2 SE 1.3 {'hst': 3.5, 'gaia': -0.5, 'los': 0.1} v0 4.68 g_neg -6e-01
+    (0.005, 0.25) gain 4.9 SE 2.5 {'hst': 5.8, 'gaia': -1.1, 'los': 0.2} v0 4.67 g_neg -7e-01
+    (0.01, 0.25) gain 5.2 SE 4.7 {'hst': 7.6, 'gaia': -2.7, 'los': 0.2} v0 4.64 g_neg -6e-01
+    (0.02, 0.25) gain -5.1 SE 8.5 {'hst': 2.1, 'gaia': -7.1, 'los': -0.2} v0 4.59 g_neg -4e-01
+    (0.005, 1.0) gain 1.2 SE 0.8 {'hst': 2.1, 'gaia': -1.0, 'los': 0.1} v0 4.67 g_neg 9e-05
+    (0.01, 1.0) gain 1.7 SE 1.6 {'hst': 3.7, 'gaia': -2.2, 'los': 0.1} v0 4.65 g_neg 9e-05
+    (0.02, 1.0) gain 1.0 SE 3.0 {'hst': 5.7, 'gaia': -4.8, 'los': 0.2} v0 4.61 g_neg 1e-04
+HST error scale, best anisotropy
+  0.95 no mass -156740.9 [(0.0025, 4.3), (0.005, 7.1), (0.01, 4.8)]
+  1.15 no mass -156739.6 [(0.0025, 3.3), (0.005, 5.0), (0.01, 0.2)]
+mask: 523 of 39950 Gaia stars cut
+finer tables: lnL 1.5  gains [(0.005, 6.02, 6.67), (0.0075, 6.23, 7.26), (0.01, 2.42, 4.18)]
+s 1.3 -156739.4 [(0.0025, 2.5), (0.005, 3.4), (0.01, -3.5)]

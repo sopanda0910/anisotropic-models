@@ -29,12 +29,18 @@ RESULTS = []
 
 
 def check(name, err, tol):
+    """Record one test and print PASS or FAIL: it passes if err is finite and within tol."""
     ok = bool(np.isfinite(err) and err <= tol)
     RESULTS.append((name, err, tol, ok))
     print(f"{'PASS' if ok else 'FAIL'}  {name:70s} err = {err:.2e} (tol {tol:.0e})", flush=True)
 
 
 def compare(tag, mj, Mj, W0, ra=None, tol_rt=1e-3, tol_rho=2e-3, tol_v2=2e-3, tol_alpha=2e-3):
+    """Check our multi-mass model against LIMEPY for the same masses mj, mass fractions Mj and W0.
+
+    Compares the truncation radius, the component normalisations, density shapes, mean square
+    velocities and, for anisotropic models (ra given), the anisotropy profiles. Returns our model.
+    """
     kw = {} if ra is None else dict(ra=ra)
     lp = limepy_model(W0, 1, mj=mj, Mj=Mj, **kw)
     mm = solve_multimass(np.array(mj), np.array(Mj), W0, ra=ra, x_max=14.0)
@@ -66,7 +72,8 @@ compare("M2 2 comp (0.5, 1.0), W0=5", [0.5, 1.0], [1.0, 1.0], 5)
 m3 = compare("M3 5 comp, segregated, W0=6", [0.15, 0.35, 0.6, 0.8, 1.2], [2.5, 3.0, 2.5, 1.5, 0.3], 6,
              tol_rt=5e-3, tol_rho=2e-2, tol_v2=5e-3, tol_alpha=1e-2)
 compare("M4 2 comp, Michie ra=8 (eta=0), W0=5", [0.5, 1.0], [1.0, 1.0], 5, ra=8.0, tol_rt=2e-3)
-frac = m3.Mj / m3.Mj.sum(); tgt = m3.Mj_target / m3.Mj_target.sum()
+frac = m3.Mj / m3.Mj.sum()
+tgt = m3.Mj_target / m3.Mj_target.sum()
 check("M5 mass fractions match targets (max abs)", float(np.max(np.abs(frac - tgt))), 1e-4)
 v2c = np.array([m3.component(j).moments(np.array([0.1]))["sigma_r2"][0] for j in range(5)])
 rh = np.array([m3.component(j).r_half for j in range(5)])

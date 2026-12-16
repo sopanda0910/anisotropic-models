@@ -1,0 +1,9 @@
+bh 4000: gain 3.9 (SE 2.7) at mu 0.01 a 0.25' | extended 3.9 [0.01, 0.25] BH 3.4 0.01 | BH 95% limit 0.0105 | s_hst 1.20->1.04 v0 4.91->4.84 d 1.787->1.782 | count chi2 10->10 | 153 fits 69+381 s
+bh 4001: gain 6.6 (SE 3.5) at mu 0.01 a 0.0' | extended 5.7 [0.01, 0.25] BH 6.6 0.01 | BH 95% limit 0.0107 | s_hst 1.33->1.13 v0 4.88->4.80 d 1.783->1.779 | count chi2 7->7 | 181 fits 54+600 s
+bh 4002: gain 4.3 (SE 2.5) at mu 0.01 a 0.25' | extended 4.3 [0.01, 0.25] BH 3.9 0.005 | BH 95% limit 0.0100 | s_hst 1.19->1.04 v0 4.98->4.91 d 1.810->1.803 | count chi2 8->7 | 141 fits 59+456 s
+bh 4003: gain 5.9 (SE 3.7) at mu 0.01 a 0.0' | extended 5.2 [0.01, 0.25] BH 5.9 0.01 | BH 95% limit 0.0108 | s_hst 1.16->0.99 v0 5.05->4.97 d 1.827->1.824 | count chi2 10->9 | 171 fits 79+438 s
+bh 4004: gain 11.4 (SE 3.6) at mu 0.01 a 0.0' | extended 9.7 [0.02, 0.5] BH 11.4 0.01 | BH 95% limit 0.0114 | s_hst 1.35->1.13 v0 4.91->4.84 d 1.785->1.781 | count chi2 12->12 | 213 fits 55+531 s
+bh 4005: gain 5.9 (SE 3.4) at mu 0.01 a 0.0' | extended 5.6 [0.01, 0.25] BH 5.9 0.01 | BH 95% limit 0.0112 | s_hst 1.30->1.08 v0 4.92->4.85 d 1.787->1.784 | count chi2 9->9 | 192 fits 54+480 s
+bh 4006: gain 2.3 (SE 2.1) at mu 0.01 a 0.5' | extended 2.3 [0.01, 0.5] BH 2.2 0.005 | BH 95% limit 0.0076 | s_hst 1.29->1.16 v0 4.88->4.83 d 1.770->1.770 | count chi2 5->5 | 156 fits 48+375 s
+bh 4007: gain 5.1 (SE 4.0) at mu 0.01 a 0.0' | extended 3.6 [0.01, 0.25] BH 5.1 0.01 | BH 95% limit 0.0109 | s_hst 1.20->1.01 v0 4.92->4.84 d 1.785->1.780 | count chi2 3->3 | 141 fits 35+407 s
+bh 4008: gain 3.1 (SE 2.6) at mu 0.01 a 0.25' | extended 3.1 [0.01, 0.25] BH 3.0 0.005 | BH 95% limit 0.0104 | s_hst 1.22->1.06 v0 4.87->4.81 d 1.780->1.775 | count chi2 3->4 | 187 fits 91+498 s

@@ -1,0 +1,4 @@
+bh 5030: gain 6.4 (SE 4.5) at mu 0.01 a 0.0' | extended 4.1 [0.01, 0.25] BH 6.4 0.01 | BH 95% limit 0.0120 | s_hst 1.23->1.04 v0 4.92->4.85 d 1.790->1.787 | count chi2 15->15 | 194 fits 86+778 s
+bh 5031: gain 7.4 (SE 3.9) at mu 0.01 a 0.0' | extended 5.8 [0.01, 0.25] BH 7.4 0.01 | BH 95% limit 0.0132 | s_hst 1.25->1.03 v0 4.88->4.80 d 1.765->1.757 | count chi2 16->15 | 191 fits 94+899 s
+bh 5032: gain 1.1 (SE 1.0) at mu 0.005 a 0.5' | extended 1.1 [0.005, 0.5] BH -0.2 0.005 | BH 95% limit 0.0049 | s_hst 1.30->1.22 v0 5.05->5.01 d 1.801->1.796 | count chi2 5->5 | 159 fits 125+644 s
+bh 5033: gain 5.6 (SE 2.5) at mu 0.02 a 1.0' | extended 5.6 [0.02, 1.0] BH 4.7 0.01 | BH 95% limit 0.0108 | s_hst 1.20->1.03 v0 4.91->4.82 d 1.792->1.790 | count chi2 7->7 | 178 fits 98+676 s

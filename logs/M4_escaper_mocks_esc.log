@@ -1,0 +1,23 @@
+field window: seen [ 5  6 14 16 30 51 50] model [ 1.7  4.3  6.1  7.4 21.6 33.  50.4] corrected [ 3.9  9.7 12.2 13.9 34.  43.1 57.3]
+extra field component: 0.245% of the field, sigma 2.92 mas/yr, gain 13.0 in its window
+truth esc: r_crit 42.0' unbound 2.49%  N 16182 field 2.716
+   lnL of B above the truth: -8.0
+esc 0: gain of the tail: stage 1 55.2 (SE 10.5), stage 2 18.7 (SE 4.3)  204 s
+   A: W0 2.72 g 2.67 r0 5.95' v0 7.55 d 1.756 | r_crit 125.6' unbound 0.00% -> 0.00% | count chi2 21 -> 11 | T/R 1.002 1.006 1.001 1.006 | lam [3.0, 3.0] starts [-164642.8]
+   B: W0 5.17 g 1.24 r0 3.51' v0 5.33 d 1.761 q 0.053 eta 0.42 | r_crit 39.1' unbound 3.02% -> 2.98% | count chi2 9 -> 8 | T/R 1.001 1.005 1.007 1.009 | lam [3.0, 3.0] starts [-164587.6, -164606.4, -164615.9, -164623.7]
+   lnL of B above the truth: 2.7
+esc 1: gain of the tail: stage 1 79.8 (SE 12.8), stage 2 22.8 (SE 4.0)  193 s
+   A: W0 3.19 g 2.49 r0 5.49' v0 6.95 d 1.782 | r_crit 106.9' unbound 0.00% -> 0.00% | count chi2 25 -> 10 | T/R 1.002 1.003 0.985 0.983 | lam [3.0, 3.0] starts [-163348.4]
+   B: W0 5.09 g 1.09 r0 3.64' v0 5.30 d 1.775 q 0.051 eta 0.46 | r_crit 37.3' unbound 3.34% -> 3.40% | count chi2 7 -> 5 | T/R 1.001 1.003 0.988 0.983 | lam [3.0, 3.0] starts [-163268.5, -163312.1, -163316.6, -163338.9]
+   lnL of B above the truth: -1.6
+esc 2: gain of the tail: stage 1 81.2 (SE 12.2), stage 2 28.2 (SE 4.7)  192 s
+   A: W0 2.85 g 2.59 r0 5.91' v0 7.28 d 1.748 | r_crit 113.7' unbound 0.00% -> 0.00% | count chi2 42 -> 29 | T/R 1.001 0.997 0.985 0.990 | lam [3.0, 3.0] starts [-165834.7]
+   B: W0 5.26 g 0.99 r0 3.48' v0 5.18 d 1.744 q 0.061 eta 0.47 | r_crit 36.3' unbound 3.37% -> 3.38% | count chi2 23 -> 23 | T/R 1.000 0.995 0.993 0.995 | lam [3.0, 3.0] starts [-165753.5, -165779.4, -165809.4, -165819.5]
+   lnL of B above the truth: -0.2
+esc 3: gain of the tail: stage 1 37.9 (SE 7.5), stage 2 10.0 (SE 3.8)  209 s
+   A: W0 2.87 g 2.55 r0 6.00' v0 7.21 d 1.757 | r_crit 107.7' unbound 0.00% -> 0.00% | count chi2 22 -> 18 | T/R 0.999 0.996 0.983 0.982 | lam [3.0, 3.0] starts [-165288.8]
+   B: W0 4.28 g 1.85 r0 4.30' v0 5.76 d 1.779 q 0.043 eta 0.34 | r_crit 39.7' unbound 3.15% -> 3.16% | count chi2 15 -> 14 | T/R 0.999 0.995 0.989 0.989 | lam [3.0, 3.0] starts [-165250.9, -165259.0, -165276.2, -165291.5]
+   lnL of B above the truth: -10.0
+esc 4: gain of the tail: stage 1 55.3 (SE 10.4), stage 2 11.4 (SE 3.7)  240 s
+   A: W0 2.67 g 2.55 r0 6.24' v0 7.53 d 1.768 | r_crit 101.3' unbound 0.00% -> 0.00% | count chi2 25 -> 20 | T/R 1.001 1.005 0.983 0.974 | lam [3.0, 3.0] starts [-165835.0]
+   B: W0 4.87 g 1.40 r0 3.84' v0 5.40 d 1.783 q 0.092 eta 0.40 | r_crit 35.1' unbound 3.87% -> 4.03% | count chi2 22 -> 20 | T/R 1.000 1.004 0.990 0.990 | lam [3.0, 3.0] starts [-165779.7, -165790.4, -165791.5, -165803.2]

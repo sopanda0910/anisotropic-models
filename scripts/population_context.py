@@ -74,6 +74,7 @@ def key(name):
 
 # ---------------------------------------------------------------- readers
 def read_baumgardt():
+    """Baumgardt's table of structural and dynamical parameters, one row per cluster."""
     cols = ["name", "ra", "dec", "D", "eD", "RGC", "eRGC", "N_RV", "N_PM", "mass", "e_mass", "V",
             "eV", "ML", "eML", "rc", "rh_l", "rh_m", "rt", "lrho_c", "lrho_h", "lsig_c", "lsig_h",
             "lTrh", "lMini", "Tdiss", "M_low", "M_high", "MF", "eMF", "sig0", "vesc", "eta_c",
@@ -91,6 +92,7 @@ def read_baumgardt():
 
 
 def read_orbits():
+    """Galactic position and pericentre / apocentre [kpc] of each cluster (Baumgardt)."""
     rows = []
     for ln in open(os.path.join(RAW, "baumgardt", "orbits_table.txt")):
         if ln.startswith("#") or not ln.strip():
@@ -102,12 +104,14 @@ def read_orbits():
 
 
 def read_harris():
+    """Metallicity, reddening, ellipticity and core-collapse flag from Harris (2010), indexed by name key."""
     lines = open(os.path.join(RAW, "harris2010", "mwgc.dat")).read().split("\n")
     p2 = next(i for i, l in enumerate(lines) if "Part II:" in l)
     p3 = next(i for i, l in enumerate(lines) if "Part III:" in l)
     rec = {}
 
     def num(s):
+        """Number in a fixed-width field, or NaN if it is blank."""
         try:
             return float(s)
         except ValueError:
@@ -126,6 +130,7 @@ def read_harris():
 
 
 def read_vizier_tsv(path):
+    """Read a tab-separated VizieR table; columns that are mostly numbers become numeric."""
     lines = [l for l in open(path, encoding="utf-8") if not l.startswith("#") and l.strip()]
     hdr = lines[0].rstrip("\n").split("\t")
     data = [l.rstrip("\n").split("\t") for l in lines[3:]]
@@ -140,6 +145,9 @@ def read_vizier_tsv(path):
 
 # ---------------------------------------------------------------- build table
 def build():
+    """Merge all catalogues and our survey results into one table and add the derived quantities
+    (dynamical age, Roche filling, concentration, relative rotation; see the module description).
+    """
     b = read_baumgardt()
     b["k"] = b["name"].map(key)
     o = read_orbits()
@@ -208,6 +216,10 @@ def build():
 
 # ---------------------------------------------------------------- plotting helpers
 def scatter(ax, df, x, y, logx=False, logy=False, label=True, color_by_aniso=False, pop=True):
+    """Scatter plot of column y against x: whole population in grey, survey clusters named on top.
+
+    color_by_aniso colours the survey clusters by anisotropy class; pop=False leaves the others out.
+    """
     m = df[x].notna() & df[y].notna()
     p, s = df[m & ~df.in_survey], df[m & df.in_survey]
     if pop:
@@ -221,6 +233,10 @@ def scatter(ax, df, x, y, logx=False, logy=False, label=True, color_by_aniso=Fal
                         fontsize=6.5, color="#333333", zorder=4)
     if logx:
         ax.set_xscale("log")
+        lo, hi = ax.get_xlim()
+        if hi / lo < 40:   # short axis: label 1, 2, 5 instead of powers of ten only
+            ax.xaxis.set_major_locator(matplotlib.ticker.LogLocator(subs=(1, 2, 5)))
+        ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
         ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     if logy:
         ax.set_yscale("log")
@@ -228,6 +244,7 @@ def scatter(ax, df, x, y, logx=False, logy=False, label=True, color_by_aniso=Fal
 
 
 def rho(df, x, y):
+    """Spearman rank correlation of columns x and y: (coefficient, p-value, number of clusters)."""
     m = df[x].notna() & df[y].notna()
     if m.sum() < 5:
         return np.nan, np.nan, int(m.sum())
@@ -235,24 +252,25 @@ def rho(df, x, y):
     return r, p, int(m.sum())
 
 
-def annotate_rho(ax, df, x, y, where=(0.03, 0.95)):
+def annotate_rho(ax, df, x, y):
+    """Write the rank correlation of x and y above the panel."""
     r, p, n = rho(df, x, y)
-    ax.text(*where, f"Spearman ρ={r:+.2f} (p={p:.1g}, N={n})", transform=ax.transAxes, fontsize=7,
-            va="top", color="#333333")
+    ax.set_title(f"rank correlation ρ = {r:+.2f} (p = {p:.1g}, N = {n})", fontsize=8, color="#333333")
 
 
-AX = {"logM": "log M / M☉", "D": "distance [kpc]", "c": "c = log(r_t/r_c)",
-      "logNrelax": "log N_relax = log(12 Gyr / T_rh)", "rh_rt": "r_h,m / r_t (Baumgardt)",
-      "rh_rJ_peri": "r_h,m / r_J(peri)", "r_peri": "pericentre [kpc]", "ecc": "eccentricity",
-      "MF": "MF slope α (Salpeter −2.3)", "Arot_sig0": "A_rot / σ₀ (Sollima+19; err < 0.2 σ₀)",
-      "ellip": "ellipticity (Harris 2010)", "eta_h": "η_h (σ∝m^η at r_h; −0.5 = full eq.)",
-      "eta_c": "η_c (core)", "gLime": "LIMEPY g (de Boer+19)", "logfPE": "log f_PE (SPES)",
-      "RGC": "R_GC [kpc]", "feh": "[Fe/H]", "lTrh": "log T_rh [yr]", "rc_rh": "r_c / r_h",
-      "mass_lost_frac": "1 − M/M_ini", "ebv": "E(B−V)"}
+AX = {"logM": "log₁₀ mass [M☉]", "D": "distance [kpc]", "c": "concentration log₁₀(r_t / r_c)",
+      "logNrelax": "dynamical age log₁₀(12 Gyr / T_rh)", "rh_rt": "filling: half-mass / tidal radius r_h,m / r_t",
+      "rh_rJ_peri": "filling at pericentre r_h,m / r_J", "r_peri": "pericentre distance [kpc]", "ecc": "orbital eccentricity",
+      "MF": "stellar mass-function slope α (Salpeter: −2.3)", "Arot_sig0": "rotation amplitude / central dispersion",
+      "ellip": "ellipticity (Harris 2010)", "eta_h": "equipartition index η at r_h (full: −0.5)",
+      "eta_c": "equipartition index η in the core", "gLime": "truncation index g (de Boer+ 2019)", "logfPE": "log₁₀ fraction of potential escapers",
+      "RGC": "Galactocentric distance [kpc]", "feh": "metallicity [Fe/H]", "lTrh": "log₁₀ half-mass relaxation time [yr]", "rc_rh": "r_c / r_h",
+      "mass_lost_frac": "fraction of mass lost, 1 − M / M_initial", "ebv": "reddening E(B−V) [mag]"}
 
 
 # ---------------------------------------------------------------- figures
 def fig_context(df):
+    """a_context.png: where the survey clusters lie in the Galactic population."""
     pairs = [("D", "logM", True, False), ("logNrelax", "c", False, False),
              ("logNrelax", "rh_rt", False, False), ("r_peri", "ecc", True, False),
              ("logNrelax", "MF", False, False), ("lTrh", "Arot_sig0", False, False),
@@ -272,6 +290,9 @@ def fig_context(df):
 
 
 def fig_cdf(df):
+    """b_cdf_bias.png: cumulative distributions of the survey and the other clusters, to show which
+    parameters our selection favours. Also writes sample_vs_population.csv.
+    """
     qs = ["logM", "D", "c", "logNrelax", "rh_rt", "rh_rJ_peri", "r_peri", "ecc", "MF", "eta_h",
           "Arot_sig0", "ebv"]
     fig, axs = plt.subplots(3, 4, figsize=(13, 8.5))
@@ -292,12 +313,15 @@ def fig_cdf(df):
                              min_survey=a.min(), max_survey=a.max(), ks_D=ks.statistic,
                              ks_p=ks.pvalue))
         ax.set_xlabel(AX.get(q, q))
+        if ax in axs[:, 0]:
+            ax.set_ylabel("fraction of clusters below")
         if q in ("D", "r_peri", "rh_rJ_peri", "rh_rt"):
             ax.set_xscale("log")
             ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
         ax.set_ylim(0, 1.02)
     axs[0, 0].legend(loc="lower right")
-    fig.suptitle("Cumulative distributions: survey sample vs the rest of the population", fontsize=10)
+    fig.suptitle("Which clusters does the survey favour? Cumulative distributions, survey against all other clusters "
+                 "(KS p: probability of so large a difference by chance)", fontsize=10)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "b_cdf_bias.png"))
     plt.close(fig)
@@ -306,6 +330,7 @@ def fig_cdf(df):
 
 
 def fig_trends(df):
+    """c_trends.png: correlations in the whole population that matter for the choice of models."""
     panels = [("logM", "Arot_sig0", False), ("logNrelax", "Arot_sig0", False),
               ("ellip", "Arot_sig0", False), ("logNrelax", "eta_h", False),
               ("logNrelax", "MF", False), ("logNrelax", "rh_rt", False),
@@ -316,12 +341,12 @@ def fig_trends(df):
         if y == "Arot_sig0":
             m = df["P_rot"].notna() & ~df["rot_detected"]
             ax.scatter(df.loc[m, x], df.loc[m, y], s=26, facecolor="none", edgecolor="#555555",
-                       lw=0.6, zorder=2, label="P_rot < 95% or A < 2σ")
+                       lw=0.6, zorder=2, label="no significant rotation")
         ax.set_xlabel(AX[x])
         ax.set_ylabel(AX[y])
         annotate_rho(ax, df, x, y)
-    axs[0, 0].legend(loc="center right")
-    fig.suptitle("Population trends relevant to DF modelling (all GCs with data; survey in orange)",
+    axs[0, 0].legend(loc="upper left", frameon=True, fontsize=7)
+    fig.suptitle("Trends in the whole population that matter for the models (grey: all clusters with data; orange: survey)",
                  fontsize=10)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "c_trends.png"))
@@ -329,11 +354,12 @@ def fig_trends(df):
 
 
 def fig_survey_vs_params(df):
+    """d_survey_vs_params.png: anisotropy and outer slope of the survey clusters against their parameters."""
     s = df[df.in_survey]
     xs = [("logNrelax", False), ("rh_rt", False), ("r_peri", True), ("c", False), ("logM", False),
           ("Arot_sig0", False)]
-    ys = [("sv_tmin", "min t (1–3, 3–8 r_h)"), ("sv_tmax", "max t (1–3, 3–8 r_h)"),
-          ("sv_dslope", "outer slope − King slope")]
+    ys = [("sv_tmin", "smallest t at 1–8 r_h"), ("sv_tmax", "largest t at 1–8 r_h"),
+          ("sv_dslope", "outer dispersion slope − King slope")]
     fig, axs = plt.subplots(len(ys), len(xs), figsize=(16, 8.5), sharey="row")
     for i, (y, ylab) in enumerate(ys):
         for j, (x, lx) in enumerate(xs):
@@ -350,8 +376,8 @@ def fig_survey_vs_params(df):
     for a, ccol in ACOL.items():
         axs[0, 0].scatter([], [], c=ccol, edgecolor="k", lw=0.4, label=a)
     axs[0, 0].legend(loc="lower left", fontsize=7)
-    fig.suptitle("Survey findings vs cluster parameters (15 clusters: hints only). "
-                 "t = √(σ_T²+⟨v_T⟩²)/σ_R; colour = qualitative anisotropy class beyond r_h",
+    fig.suptitle("Survey findings against cluster parameters (15 clusters: hints only). "
+                 "t = √(σ_T²+⟨v_T⟩²)/σ_R: < 1 radial, > 1 tangential. Colour: anisotropy class beyond r_h",
                  fontsize=10)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "d_survey_vs_params.png"))
@@ -393,6 +419,7 @@ def fig_filling(df):
 
 
 def correlations(df):
+    """Rank correlations in the population and in the survey, written to correlations.csv."""
     rows = []
     pop_pairs = [("logM", "Arot_sig0"), ("lTrh", "Arot_sig0"), ("logNrelax", "Arot_sig0"),
                  ("ellip", "Arot_sig0"), ("logM", "ellip"), ("logNrelax", "ellip"),
@@ -424,6 +451,7 @@ def correlations(df):
 
 
 def percentiles(df):
+    """Percentile of each survey cluster within the population, written to sample_percentiles.csv."""
     qs = ["logM", "D", "c", "rc_rh", "logNrelax", "rh_rt", "rh_rJ_peri", "r_peri", "ecc", "MF",
           "eta_h", "Arot_sig0", "ellip", "gLime", "logfPE", "ebv", "N_gaia_edr3"]
     rows = []
@@ -440,6 +468,11 @@ def percentiles(df):
 
 
 def candidates(df):
+    """Clusters that Gaia can measure but that are not in the survey, flagged by the gaps they would fill.
+
+    Written to candidates.csv; a second table compares the survey with all Gaia-feasible clusters, to
+    see how much of the selection bias is unavoidable.
+    """
     s = df[df.in_survey]
     c = df[~df.in_survey & df["gaia_ok"]].copy()
     # gap flags relative to the survey range
@@ -476,6 +509,7 @@ RECOMMENDED = ["NGC_5272", "NGC_6205", "NGC_4372", "NGC_6171", "NGC_6362", "NGC_
 
 
 def fig_candidates(df):
+    """e_candidates.png: the recommended additions and the gaps they fill."""
     fig, axs = plt.subplots(1, 3, figsize=(15, 4.8))
     rec = df[df["name"].isin(RECOMMENDED)]
     ok = df[~df.in_survey & df["gaia_ok"] & ~df["name"].isin(RECOMMENDED)]
@@ -504,6 +538,7 @@ def fig_candidates(df):
 
 
 def main():
+    """Build the table, draw all figures, write all tables and print the main numbers."""
     df = build()
     df.to_csv(os.path.join(OUT, "population_table.csv"), index=False, float_format="%.5g")
     fig_context(df)

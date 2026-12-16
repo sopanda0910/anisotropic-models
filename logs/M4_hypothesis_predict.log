@@ -1,0 +1,32 @@
+  truth king []: T_out 5/50/95% [-0.4  0.   0.5]; gains over King (median) energy -0.0, reach 0.0, stretch 0.0; chi2 of the true cause, 95%: 35.2 (24 bins)
+  truth energy [27.76]: T_out 5/50/95% [-17.6 -10.   -3. ]; gains over King (median) energy 45.4, reach 35.4, stretch 38.4; chi2 of the true cause, 95%: 34.6 (24 bins)
+    6-12': speed bins [0.0, 0.3, 0.45, 0.6, 0.75, 0.9, 1.5]
+      radial      813.8/ 774.2   626.4/ 609.4   424.9/ 434.6   173.1/ 200.7    29.3/  46.7     1.3/   3.3
+      tangential  816.9/ 776.9   622.2/ 605.3   427.5/ 437.0   172.9/ 200.2    29.6/  47.3     1.3/   3.4
+    12-20': speed bins [0.0, 0.3, 0.45, 0.6, 0.75, 0.9, 1.5]
+      radial      361.9/ 318.1   273.3/ 258.3   179.3/ 194.9    64.9/  93.1    10.1/  23.8     0.6/   2.2
+      tangential  362.6/ 318.2   273.7/ 258.9   177.2/ 192.6    65.2/  93.7     9.9/  23.4     0.6/   2.1
+  truth reach [23.98]: T_out 5/50/95% [ 2.   8.5 15.6]; gains over King (median) energy 29.3, reach 38.1, stretch 31.2; chi2 of the true cause, 95%: 33.4 (24 bins)
+    6-12': speed bins [0.0, 0.3, 0.45, 0.6, 0.75, 0.9, 1.5]
+      radial      797.1/ 774.2   621.6/ 609.4   421.2/ 434.6   166.1/ 200.7    25.9/  46.7     1.0/   3.3
+      tangential  804.2/ 776.9   630.8/ 605.3   448.8/ 437.0   188.1/ 200.2    32.8/  47.3     1.4/   3.4
+    12-20': speed bins [0.0, 0.3, 0.45, 0.6, 0.75, 0.9, 1.5]
+      radial      339.7/ 318.1   261.1/ 258.3   170.8/ 194.9    58.7/  93.1     8.4/  23.8     0.5/   2.2
+      tangential  347.5/ 318.2   284.3/ 258.9   205.7/ 192.6    87.2/  93.7    14.7/  23.4     0.8/   2.1
+  truth stretch [0.94, 1.03]: T_out 5/50/95% [ 2.3  6.1 11.2]; gains over King (median) energy 1.8, reach 8.1, stretch 25.8; chi2 of the true cause, 95%: 33.2 (24 bins)
+    6-12': speed bins [0.0, 0.3, 0.45, 0.6, 0.75, 0.9, 1.5]
+      radial      784.8/ 774.2   589.9/ 609.4   389.0/ 434.6   156.4/ 200.7    27.8/  46.7     1.2/   3.3
+      tangential  806.2/ 776.9   635.0/ 605.3   466.4/ 437.0   221.6/ 200.2    56.1/  47.3     4.7/   3.4
+    12-20': speed bins [0.0, 0.3, 0.45, 0.6, 0.75, 0.9, 1.5]
+      radial      322.5/ 318.1   250.7/ 258.3   176.8/ 194.9    73.4/  93.1    14.5/  23.8     1.0/   2.2
+      tangential  330.2/ 318.2   271.5/ 258.9   205.2/ 192.6   103.3/  93.7    27.4/  23.4     2.8/   2.1
+  template a=0': excess variance per 1% dark mass at [0.35, 0.63, 0.87, 1.09, 1.32, 1.63]': [0.1896, 0.1386, 0.1075, 0.0882, 0.0735, 0.0594] (g_min/g_max -6.8e-03)
+  template a=1': excess variance per 1% dark mass at [0.35, 0.63, 0.87, 1.09, 1.32, 1.63]': [0.0832, 0.0751, 0.067, 0.0601, 0.0534, 0.0459] (g_min/g_max 1.3e-12)
+  template a=2': excess variance per 1% dark mass at [0.35, 0.63, 0.87, 1.09, 1.32, 1.63]': [0.0397, 0.0384, 0.0368, 0.0351, 0.0333, 0.0308] (g_min/g_max 9.2e-13)
+ring radii [0.35 0.63 0.87 1.09 1.32 1.63]  error scale needed per ring [2.6  2.44 2.25 1.83 1.56 1.78]
+  errors    : D_core  -5.65 +- 3.84, quantiles 2.5/5/95/97.5 [-13.64 -12.63  -0.22   1.5 ]; lam(high err) - lam(low err) 0.031 +- 0.027
+  dispersion: D_core   4.29 +- 2.97, quantiles 2.5/5/95/97.5 [-0.6   0.05  9.48 10.1 ]; lam(high err) - lam(low err) 0.001 +- 0.024
+  truth a=0' (M_dark/M_stars 0.0152, level 0.994, ring lam [1.136 1.098 1.076 1.062 1.051 1.04 ]): S_ext -5.18 +- 4.60, 5/50/95% [-12.72  -4.31   0.63]
+  truth a=1' (M_dark/M_stars 0.0346, level 0.955, ring lam [1.109 1.097 1.085 1.074 1.064 1.05 ]): S_ext 1.50 +- 1.34, 5/50/95% [-0.55  1.55  3.52]
+  truth a=2' (M_dark/M_stars 0.0579, level 0.966, ring lam [1.09  1.086 1.082 1.078 1.073 1.066]): S_ext 2.29 +- 1.29, 5/50/95% [0.5  2.26 4.35]
+wrote C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim\NGC6121_hypothesis_4.5_2.25_predict.json

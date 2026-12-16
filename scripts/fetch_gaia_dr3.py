@@ -34,6 +34,9 @@ DR3_COLS = """source_id, ra, dec, pmra, pmdec, pmra_error, pmdec_error, pmra_pmd
 
 
 def run_counted(select, where, out, label):
+    """Run one archive query after first asking how many rows it should return, so that a truncated
+    download is noticed. Skipped if the output file already exists.
+    """
     if os.path.exists(out):
         print(f"exists: {out}")
         return
@@ -46,6 +49,7 @@ def run_counted(select, where, out, label):
 
 
 def main(radius_arcmin=16.5):
+    """Download the DR3 sources of 47 Tuc within radius_arcmin, then the DR3-DR4 neighbourhood table."""
     os.makedirs(OUT, exist_ok=True)
     rad = radius_arcmin / 60.0
     cone = f"1=CONTAINS(POINT(ra,dec),CIRCLE({RA0},{DEC0},{rad}))"

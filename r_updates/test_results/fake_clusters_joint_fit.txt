@@ -1,0 +1,45 @@
+mask: 523 of 39950 Gaia stars cut
+fake BH 1.0% seed 20003
+    BH 0.00%: moving rho gains 0.37 (predicted 0.65), counts alone -0.18, q [ 8.02  0.91 -0.1  -1.76 -0.95]
+    BH 0.25%: moving rho gains 0.18 (predicted 0.43), counts alone -0.17, q [ 8.02  0.9  -0.1  -1.75 -0.95]
+    BH 0.50%: moving rho gains 0.32 (predicted 0.44), counts alone -0.27, q [ 8.03  0.9  -0.09 -1.73 -0.95]
+    BH 0.75%: moving rho gains 0.92 (predicted 0.84), counts alone -0.52, q [ 8.03  0.9  -0.08 -1.71 -0.95]
+    BH 1.00%: moving rho gains 2.38 (predicted 1.78), counts alone -0.98, q [ 8.02  0.9  -0.07 -1.69 -0.94]
+    BH 1.25%: moving rho gains 4.75 (predicted 3.46), counts alone -1.68, q [ 8.02  0.91 -0.06 -1.66 -0.94]
+    BH 1.50%: moving rho gains 8.21 (predicted 6.01), counts alone -2.62, q [ 8.02  0.92 -0.05 -1.64 -0.95]
+  rho fixed at the counts-only fit: [  0.    4.6   7.9   8.4   4.4  -4.7 -19.1] max 8.4 at 0.75%, limit 0.83% 
+  rho free within the counts    : [  0.    4.4   7.9   9.    6.4  -0.3 -11.3] max 9.0 at 0.75%, limit 0.88% 
+  440 s
+fake BH 0.0% seed 20001
+    BH 0.00%: moving rho gains 0.23 (predicted 0.34), counts alone -0.09, q [ 8.14  1.52 -0.01 -0.94 -0.94]
+    BH 0.25%: moving rho gains -0.12 (predicted 0.21), counts alone -0.07, q [ 8.14  1.52 -0.01 -0.93 -0.94]
+    BH 0.50%: moving rho gains -0.19 (predicted 0.23), counts alone -0.12, q [ 8.14  1.51 -0.01 -0.93 -0.94]
+    BH 0.75%: moving rho gains -0.11 (predicted 0.41), counts alone -0.25, q [ 8.15  1.5  -0.   -0.93 -0.94]
+    BH 1.00%: moving rho gains 0.11 (predicted 0.82), counts alone -0.47, q [ 8.15  1.49  0.   -0.93 -0.94]
+    BH 1.25%: moving rho gains 0.74 (predicted 1.53), counts alone -0.78, q [ 8.15  1.47  0.01 -0.93 -0.93]
+    BH 1.50%: moving rho gains 1.78 (predicted 2.69), counts alone -1.21, q [ 8.15  1.44  0.01 -0.93 -0.93]
+  rho fixed at the counts-only fit: [  0.    1.2  -0.5  -4.2 -10.8 -21.8 -37.5] max 1.2 at 0.25%, limit 0.45% 
+  rho free within the counts    : [  0.    0.9  -0.7  -4.4 -10.9 -21.3 -36. ] max 0.9 at 0.25%, limit 0.45% 
+  447 s
+fake BH 0.5% seed 20002
+    BH 0.00%: moving rho gains 0.43 (predicted 0.46), counts alone -0.18, q [ 8.08  1.27 -0.05 -1.29 -0.96]
+    BH 0.25%: moving rho gains 0.40 (predicted 0.43), counts alone -0.27, q [ 8.08  1.26 -0.05 -1.28 -0.96]
+    BH 0.50%: moving rho gains 0.73 (predicted 0.65), counts alone -0.45, q [ 8.09  1.25 -0.04 -1.28 -0.96]
+    BH 0.75%: moving rho gains 1.29 (predicted 1.17), counts alone -0.77, q [ 8.09  1.24 -0.04 -1.27 -0.96]
+    BH 1.00%: moving rho gains 2.46 (predicted 2.04), counts alone -1.25, q [ 8.09  1.24 -0.03 -1.27 -0.96]
+    BH 1.25%: moving rho gains 4.29 (predicted 3.32), counts alone -1.92, q [ 8.09  1.23 -0.03 -1.26 -0.96]
+    BH 1.50%: moving rho gains 6.61 (predicted 5.09), counts alone -2.79, q [ 8.09  1.22 -0.02 -1.26 -0.96]
+  rho fixed at the counts-only fit: [  0.    5.    6.7   4.6  -1.1 -10.2 -23.6] max 6.7 at 0.50%, limit 0.66% 
+  rho free within the counts    : [  0.    5.    7.    5.4   1.   -6.3 -17.5] max 7.0 at 0.50%, limit 0.72% 
+  412 s
+M4
+    BH 0.00%: moving rho gains 2.31 (predicted 3.73), counts alone -1.85, q [ 8.07  1.39 -0.01 -1.14 -0.95]
+    BH 0.25%: moving rho gains 2.44 (predicted 5.33), counts alone -2.02, q [ 8.09  1.25 -0.   -1.16 -0.94]
+    BH 0.50%: moving rho gains 2.70 (predicted 8.08), counts alone -2.52, q [ 8.1   1.11  0.   -1.19 -0.93]
+    BH 0.75%: moving rho gains 3.44 (predicted 10.16), counts alone -3.27, q [ 8.1   1.07  0.01 -1.19 -0.93]
+    BH 1.00%: moving rho gains 5.07 (predicted 10.44), counts alone -3.97, q [ 8.1   1.11  0.01 -1.18 -0.93]
+    BH 1.25%: moving rho gains 7.25 (predicted 10.12), counts alone -4.96, q [ 8.09  1.22  0.02 -1.15 -0.94]
+    BH 1.50%: moving rho gains 10.41 (predicted 10.87), counts alone -6.49, q [ 8.07  1.32  0.03 -1.12 -0.94]
+  rho fixed at the counts-only fit: [  0.    3.7   5.7   5.7   2.   -7.1 -22.2] max 5.7 at 0.50%, limit 0.84% 
+  rho free within the counts    : [  0.    3.9   6.1   6.9   4.8  -2.2 -14.1] max 6.9 at 0.75%, limit 0.91% 
+  519 s

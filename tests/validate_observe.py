@@ -32,6 +32,7 @@ RESULTS = []
 
 
 def check(name, err, tol):
+    """Record one test and print PASS or FAIL: it passes if err is finite and within tol."""
     ok = bool(np.isfinite(err) and err <= tol)
     RESULTS.append((name, err, tol, ok))
     print(f"{'PASS' if ok else 'FAIL'}  {name:70s} err = {err:.2e} (tol {tol:.0e})", flush=True)
@@ -62,14 +63,16 @@ rr = rigid_rotator_king(m_rr, omega)
 r_test, st = 2.0, 0.8
 mine = float(rho_vphi(rr, m_rr.pot, [r_test], [st])[0])
 # brute force: Cartesian velocity grid at (r, theta) with the axis along z, point in x-z plane
-phi = float(m_rr.pot.phi(r_test)); vmax = np.sqrt(2 * (0 - phi))
+phi = float(m_rr.pot.phi(r_test))
+vmax = np.sqrt(2 * (0 - phi))
 n = 120
 g = (np.arange(n) + 0.5) / n * 2 * vmax - vmax
 VX, VY, VZ = np.meshgrid(g, g, g, indexing="ij")
 pos = np.array([r_test * st, 0.0, r_test * np.sqrt(1 - st**2)])
 E = 0.5 * (VX**2 + VY**2 + VZ**2) + phi
 Lvec = np.stack([pos[1] * VZ - pos[2] * VY, pos[2] * VX - pos[0] * VZ, pos[0] * VY - pos[1] * VX])
-Lmag = np.sqrt((Lvec**2).sum(0)); Lz = Lvec[2]
+Lmag = np.sqrt((Lvec**2).sum(0))
+Lz = Lvec[2]
 f = np.where(E < 0, rr(E, Lmag, Lz), 0.0)
 dv3 = (g[1] - g[0]) ** 3
 brute = float(np.sum(f * VY) * dv3)          # v_phi = v_y at azimuth 0
@@ -95,7 +98,8 @@ Rx = np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
 P = Rx @ np.stack([smp["x"], smp["y"], smp["z"]])
 V = Rx @ np.stack([smp["vx"], smp["vy"], smp["vz"]])
 check("O4 frame: rotation axis maps to (0, sin i, cos i)", float(np.abs(Rx @ [0, 0, 1] - [0, np.sin(a), np.cos(a)]).max()), 1e-12)
-Rsky = np.hypot(P[0], P[1]); pa = np.arctan2(P[1], P[0])
+Rsky = np.hypot(P[0], P[1])
+pa = np.arctan2(P[1], P[0])
 vT = -np.sin(pa) * V[0] + np.cos(pa) * V[1]
 vR = np.cos(pa) * V[0] + np.sin(pa) * V[1]
 vz = V[2]
@@ -103,7 +107,8 @@ edges = np.geomspace(0.25, 0.6 * m.r_t, 9)
 rows = []
 for lo, hi in zip(edges[:-1], edges[1:]):
     k = (Rsky >= lo) & (Rsky < hi)
-    Rm = float(np.median(Rsky[k])); nk = k.sum()
+    Rm = float(np.median(Rsky[k]))
+    nk = k.sum()
     mc = dict(sig_R=vR[k].std(), sig_T=vT[k].std(), vT=vT[k].mean(), sig_los=vz[k].std(),
               A_los=2 * np.abs(np.mean(vz[k] * np.exp(1j * pa[k]))))
     th = {key: float(cur.at(np.array([Rm]), key)[0]) for key in mc}
@@ -147,15 +152,20 @@ m2 = solve_mode2(f1K, h_orientation_average(u, W0), W0)
 rot2 = differential_rotator_king(m2, u)
 r0_, s0_ = 5.0, 0.9
 mo = moments_axisym(rot2, 0.0, m2.pot, [r0_], [s0_], nv=96, n_psi=64)
-phi = float(m2.pot.phi(r0_)); vmax = np.sqrt(-2 * phi); n = 140
+phi = float(m2.pot.phi(r0_))
+vmax = np.sqrt(-2 * phi)
+n = 140
 g = (np.arange(n) + 0.5) / n * 2 * vmax - vmax
 VX, VY, VZ = np.meshgrid(g, g, g, indexing="ij")
 pos = np.array([r0_ * s0_, 0, r0_ * np.sqrt(1 - s0_**2)])
 E = 0.5 * (VX**2 + VY**2 + VZ**2) + phi
 Lv = np.stack([pos[1] * VZ - pos[2] * VY, pos[2] * VX - pos[0] * VZ, pos[0] * VY - pos[1] * VX])
 fb = np.where(E < 0, rot2(E, np.sqrt((Lv**2).sum(0)), Lv[2]), 0.0) * (g[1] - g[0]) ** 3
-er = pos / r0_; eph = np.array([0, 1.0, 0]); eth = np.cross(eph, er)
-vr = VX * er[0] + VY * er[1] + VZ * er[2]; vth = VX * eth[0] + VY * eth[1] + VZ * eth[2]
+er = pos / r0_
+eph = np.array([0, 1.0, 0])
+eth = np.cross(eph, er)
+vr = VX * er[0] + VY * er[1] + VZ * er[2]
+vth = VX * eth[0] + VY * eth[1] + VZ * eth[2]
 bf = dict(rho=fb.sum(), rvr2=(fb * vr**2).sum(), rvth2=(fb * vth**2).sum(), rvph2=(fb * VY**2).sum(), rvph=(fb * VY).sum())
 check("O7 axisym moments (rho, <vr2>, <vth2>, <vph2>, <vph>) vs brute force", max(abs(mo[k][0] / bf[k] - 1) for k in bf), 1e-3)
 Rr = np.geomspace(0.2, 0.5 * m.r_t, 10)

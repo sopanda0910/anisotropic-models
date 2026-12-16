@@ -27,6 +27,12 @@ see THEORY §12.2 for the plan.
 import numpy as np
 
 
+# Table resolution for fits. At fixed parameters, lnL of the M4 King fits moved by 2-21 between
+# nR = 36 and 120 and by 4-9 between n = 34 and 50 (audit 2026-12-12): too much for comparing
+# model shapes. nR also sets the size of the kinks in lnL(r0) at the radial nodes.
+TABLE_NR, TABLE_NV = 120, 50
+
+
 class VDFTable:
     """Projected velocity-distribution tables of a spherical model on a grid of R.
 
@@ -91,9 +97,12 @@ def vdf_table(model, R=None, n=34, nz=48, nR=36, R_min_frac=1e-3, R_max_frac=0.9
         wz = wq * tmax * Rj * np.cosh(t)                    # dz = R cosh t dt
         c = T.centres(j)
         dv3 = (2 * V / n) ** 3
-        vR, vT, vz = np.meshgrid(c, c, c, indexing="ij")
+        # Without rotation, and with both signs of z summed, P is even in each velocity component:
+        # for even n only the positive octant is computed and then mirrored (8x less work).
+        cc = c[n // 2:] if n % 2 == 0 else c
+        vR, vT, vz = np.meshgrid(cc, cc, cc, indexing="ij")
         v2 = vR * vR + vT * vT + vz * vz
-        P = np.zeros((n, n, n))
+        P = np.zeros(v2.shape)
         for zk, wk in zip(z, wz):
             r2 = Rj * Rj + zk * zk
             phi = float(pot.phi(np.sqrt(r2)))
@@ -105,6 +114,9 @@ def vdf_table(model, R=None, n=34, nz=48, nR=36, R_min_frac=1e-3, R_max_frac=0.9
             for s in (1.0, -1.0):
                 L = np.sqrt(r2 * vT[ok] ** 2 + (s * zk * vR[ok] - Rj * vz[ok]) ** 2)
                 P[ok] += wk * df(E[ok], L)
+        if n % 2 == 0:
+            for ax in range(3):
+                P = np.concatenate([np.flip(P, ax), P], axis=ax)
         P *= dv3
         S = P.sum()
         T.Sigma[j] = S

@@ -47,6 +47,9 @@ _KING = {}
 
 
 def king_grid():
+    """Isotropic King models for W0 = 2 to 15, with concentration, radii and normalised projected
+    dispersions; computed once and remembered.
+    """
     if _KING:
         return _KING
     from gcdf.df import f1_lowered_isothermal, h_isotropic
@@ -67,6 +70,7 @@ def king_grid():
 
 
 def king_for(p):
+    """(King model whose concentration log10(r_t / R_c) is closest to the catalogue value, that value)."""
     c = np.log10(p["rt_pc"] / p["rc_pc"])
     grid = king_grid()
     k = min(grid.values(), key=lambda m: abs(m["c"] - c))
@@ -75,6 +79,9 @@ def king_for(p):
 
 # ---------------------------------------------------------------- loading
 def load(name):
+    """Read all profiles of one cluster and prepare them: radii in units of r_h, reliability and range
+    flags, and the cluster's concentration group.
+    """
     p = g.cluster_params(name)
     base = os.path.join(g.INTERIM, p["gaia_name"])
     rd = lambda k: pd.read_csv(f"{base}_prof_{k}.csv") if os.path.exists(f"{base}_prof_{k}.csv") else pd.DataFrame()
@@ -148,6 +155,7 @@ def inner_hst(d, n_per_bin=120):
 
 
 def wmean(v, e):
+    """Error-weighted mean: (mean, error, reduced chi^2 of the scatter, number of points used)."""
     v, e = np.asarray(v, float), np.asarray(e, float)
     ok = np.isfinite(v) & np.isfinite(e) & (e > 0)
     if ok.sum() == 0:
@@ -214,6 +222,10 @@ def pm_pattern(d):
 
 
 def outer_slope(d, rmin_rh=2.0):
+    """Slope d ln sigma / d ln R of the Gaia dispersion beyond rmin_rh half-light radii.
+
+    Weighted straight-line fit; returns (slope, error, first radius, last radius), NaN for < 3 rings.
+    """
     gp = d["gaia"]
     s = gp[gp.ok & (gp.R_rh >= rmin_rh)]
     if len(s) < 3:
@@ -228,6 +240,12 @@ def outer_slope(d, rmin_rh=2.0):
 
 
 def stats(d):
+    """All numbers of one cluster for the survey table.
+
+    Anisotropy ratios in five ranges of R/r_h (about the mean, and with rotation included), peak
+    rotation, v/sigma at r_h, inclination estimate, proper-motion patterns, outer slope against the King
+    model, central rise of the dispersion, and the influence radius of a black hole of 0.5% of the mass.
+    """
     p, summ = d["p"], d["summ"]
     s0 = p["sig0"]
     rh = p["rhl_arcmin"]
@@ -351,6 +369,7 @@ def stats(d):
 
 # ---------------------------------------------------------------- figures
 def grid(n, w=3.2, h=2.5):
+    """Figure with five panels per row for n clusters, each w x h inches; unused panels hidden."""
     nc = 5
     nr = int(np.ceil(n / nc))
     fig, axs = plt.subplots(nr, nc, figsize=(w * nc, h * nr), squeeze=False)
@@ -360,10 +379,12 @@ def grid(n, w=3.2, h=2.5):
 
 
 def n_used(axs):
+    """Number of visible panels."""
     return sum(ax.get_visible() for ax in axs)
 
 
 def mark_rh(ax, p, rgmin_rh=None, x="rh"):
+    """Mark r_h (dashed), r_t (dash-dot) and the radii where Gaia is too crowded (grey) on an R/r_h axis."""
     ax.axvline(1, color="#999999", ls="--", lw=0.8)
     rt = p["rt_pc"] / p["rhl_pc"]
     ax.axvline(rt, color="#999999", ls="-.", lw=0.8)
@@ -372,6 +393,9 @@ def mark_rh(ax, p, rgmin_rh=None, x="rh"):
 
 
 def fig_anisotropy(D, S):
+    """a_anisotropy.png: proper-motion anisotropy against radius, one panel per cluster;
+    a_anisotropy_overlay.png: all clusters together, and the mean of each group.
+    """
     fig, axs = grid(len(D))
     for ax, d in zip(axs, D):
         p = d["p"]
@@ -396,19 +420,20 @@ def fig_anisotropy(D, S):
         ax.set_ylim(0.6, 1.5)
         ax.set_title(f"{p['display']}  [{d['group']}]", fontsize=8.5)
     for ax in list(axs)[::5]:
-        ax.set_ylabel(r"$\sigma_T/\sigma_R$")
+        ax.set_ylabel(r"$\sigma_T/\sigma_R$ (> 1 tangential)")
     for ax in axs[max(0, n_used(axs) - 5):n_used(axs)]:
-        ax.set_xlabel(r"$R/r_h$")
-    fig.suptitle(r"(a) $\sigma_T/\sigma_R$ about the mean: HST bright (orange ◆; open = faint), Gaia DR4 "
-                 r"(blue ●; open <150 members). Purple ■: Gaia $\sqrt{\sigma_T^2+\langle v_T\rangle^2}/\sigma_R$ "
-                 r"(rotation included). Grey band: Gaia crowding limit; dashed $r_h$, dash-dot $r_t$; R < 0.6 $r_t$",
+        ax.set_xlabel(r"projected radius $R/r_h$")
+    fig.suptitle(r"(a) Anisotropy of the proper motions. $\sigma_T/\sigma_R$ about the mean: HST bright (orange ◆; open: faint), Gaia DR4 "
+                 r"(blue ●; open: < 150 members)."
+                 "\n" r"Purple ■: Gaia $\sqrt{\sigma_T^2+\langle v_T\rangle^2}/\sigma_R$ "
+                 r"(rotation included). Grey band: too crowded for Gaia; dashed: $r_h$; dash-dot: $r_t$; only $R<0.6\,r_t$ shown",
                  fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     fig.savefig(os.path.join(OUT, "a_anisotropy.png"))
     plt.close(fig)
 
     # overlay: groups, then group-wise weighted means in R/r_h bins
-    fig, axs = plt.subplots(1, 3, figsize=(17, 4.8), sharey=True)
+    fig, axs = plt.subplots(1, 3, figsize=(13.5, 4.8), sharey=True)
     eb = np.array([0.03, 0.1, 0.25, 0.5, 1, 2, 4, 8, 16, 40])
     for grp, col in GROUP_C.items():
         allt = []
@@ -423,7 +448,9 @@ def fig_anisotropy(D, S):
                 s_ = a[(a.R_rh >= lo) & (a.R_rh < hi)]
                 if len(s_) >= 2:
                     m, e, chi2, n = wmean(s_.tot, s_.e_tot)
-                    xm.append(np.sqrt(lo * hi)); ym.append(m); em.append(e * np.sqrt(max(chi2, 1)))
+                    xm.append(np.sqrt(lo * hi))
+                    ym.append(m)
+                    em.append(e * np.sqrt(max(chi2, 1)))
             axs[2].errorbar(xm, ym, em, fmt="s-", ms=5, color=col, label=grp)
         allp = []
         for d in D:
@@ -441,20 +468,27 @@ def fig_anisotropy(D, S):
             s = a[(a.R_rh >= lo) & (a.R_rh < hi)]
             if len(s) >= 2:
                 m, e, chi2, n = wmean(s.ratio, s.e_ratio)
-                xm.append(np.sqrt(lo * hi)); ym.append(m); em.append(e * np.sqrt(max(chi2, 1)))
+                xm.append(np.sqrt(lo * hi))
+                ym.append(m)
+                em.append(e * np.sqrt(max(chi2, 1)))
         ncl = sum(d["group"] == grp for d in D)
         axs[1].errorbar(xm, ym, em, fmt="o-", ms=5, color=col, label=f"{grp} ({ncl} clusters)")
     for ax in axs:
         ax.axhline(1, color="#444444", lw=0.8)
         ax.axvline(1, color="#999999", ls="--", lw=0.8)
         ax.set_xscale("log")
-        ax.set_xlabel(r"$R/r_h$")
-        ax.set_ylim(0.65, 1.3)
-    axs[0].set_ylabel(r"$\sigma_T/\sigma_R$")
-    axs[0].set_title("all bins (HST bright + Gaia reliable, ≥150 members)")
-    axs[1].set_title("σ_T/σ_R: weighted mean per group (errors × √χ²_red)")
+        ax.set_xlabel(r"projected radius $R/r_h$")
+    # the third panel shows a different ratio, so each panel carries its own y label
+    about_mean = r"$\sigma_T/\sigma_R$ about the mean motion  (> 1 tangential)"
+    axs[0].set_ylabel(about_mean)
+    axs[1].set_ylabel(about_mean)
+    axs[2].set_ylabel(r"$\sqrt{\sigma_T^2+\langle v_T\rangle^2}\,/\,\sigma_R$  (> 1 tangential)")
+    for ax in axs:
+        ax.tick_params(labelleft=True)
+    axs[0].set_title("every radial bin of every cluster")
+    axs[1].set_title("mean of each group, rotation removed")
     axs[1].legend(fontsize=8, loc="lower left")
-    axs[2].set_title("√(σ_T²+⟨v_T⟩²)/σ_R (Gaia only): weighted mean per group")
+    axs[2].set_title("mean of each group, rotation included (Gaia)")
     for ax in axs:
         ax.set_ylim(0.65, 1.4)
     fig.tight_layout()
@@ -463,40 +497,46 @@ def fig_anisotropy(D, S):
 
 
 def fig_sigma(D):
+    """b_sigma_norm.png: dispersion profiles in units of the central value against the isotropic King
+    model of the same concentration (no fit).
+    """
     fig, axs = grid(len(D))
     for ax, d in zip(axs, D):
         p = d["p"]
         s0 = p["sig0"]
         k, c = king_for(p)
         x = k["R"] / k["Rh"]
-        ax.plot(x, k["los"], color=C["king"], lw=1, label="King LOS")
-        ax.plot(x, k["pm"], color=C["king"], lw=1, ls="--", label="King PM")
+        ax.plot(x, k["los"], color=C["king"], lw=1, label="King model, line of sight")
+        ax.plot(x, k["pm"], color=C["king"], lw=1, ls="--", label="King model, proper motions")
         h, gp, l = d["hst"], d["gaia"], d["los"]
         if len(h):
-            ax.errorbar(h.R_rh, h.s1d / s0, h.e_s1d / s0, fmt="D", ms=3, color=C["hst"], lw=0.7, label="HST PM")
+            ax.errorbar(h.R_rh, h.s1d / s0, h.e_s1d / s0, fmt="D", ms=3, color=C["hst"], lw=0.7, label="HST proper motions")
         if len(gp):
             s = gp[gp.ok]
-            ax.errorbar(s.R_rh, s.s1d / s0, s.e_s1d / s0, fmt="o", ms=3, color=C["gaia"], lw=0.7, label="Gaia PM")
+            ax.errorbar(s.R_rh, s.s1d / s0, s.e_s1d / s0, fmt="o", ms=3, color=C["gaia"], lw=0.7, label="Gaia proper motions")
         if len(l):
-            ax.errorbar(l.R_rh, l.s / s0, l.e_s / s0, fmt="s", ms=3, color=C["los"], lw=0.7, label="LOS")
+            ax.errorbar(l.R_rh, l.s / s0, l.e_s / s0, fmt="s", ms=3, color=C["los"], lw=0.7, label="line of sight")
         mark_rh(ax, p, d["summ"].get("R_gaia_min_rh"))
-        ax.set_xscale("log"); ax.set_yscale("log")
-        ax.set_xlim(0.02, 40); ax.set_ylim(0.08, 2)
-        ax.set_title(f"{p['display']}  W0={k['W0']:.1f} (c={c:.2f})", fontsize=8.5)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlim(0.02, 40)
+        ax.set_ylim(0.08, 2)
+        ax.set_title(f"{p['display']}   ($W_0$ = {k['W0']:.1f})", fontsize=8.5)
     list(axs)[0].legend(fontsize=7, loc="lower left")
     for ax in list(axs)[::5]:
-        ax.set_ylabel(r"$\sigma/\sigma_0$")
+        ax.set_ylabel(r"dispersion $\sigma/\sigma_0$")
     for ax in axs[max(0, n_used(axs) - 5):n_used(axs)]:
-        ax.set_xlabel(r"$R/r_h$")
-    fig.suptitle(r"(b) normalised dispersion, $\sigma_0$ = Baumgardt central $\sigma$; PM 1D = "
-                 r"$\sqrt{(\sigma_R^2+\sigma_T^2)/2}$; isotropic King with $\log(r_t/R_c)$ matched "
-                 r"(no fit; PM km/s scale with D)", fontsize=10)
+        ax.set_xlabel(r"projected radius $R/r_h$")
+    fig.suptitle(r"(b) Dispersion profiles in units of the catalogue central value $\sigma_0$ (proper motions: "
+                 r"$\sqrt{(\sigma_R^2+\sigma_T^2)/2}$), and the isotropic King model with the catalogue concentration "
+                 r"(no fit)", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     fig.savefig(os.path.join(OUT, "b_sigma_norm.png"))
     plt.close(fig)
 
 
 def fig_rotation(D):
+    """c_rotation.png: rotation in the plane of the sky and along the line of sight."""
     fig, axs = grid(len(D))
     for ax, d in zip(axs, D):
         p = d["p"]
@@ -506,12 +546,12 @@ def fig_rotation(D):
         if len(gp):
             s = gp[gp.ok]
             ax.errorbar(s.R_rh, s.mT_kms / s0, s.e_mT_kms / s0, fmt="o", ms=3, color=C["gaia"], lw=0.7,
-                        label=r"Gaia $v_T$")
+                        label=r"Gaia $\langle v_T\rangle$")
             ax.errorbar(s.R_rh * 1.04, s.mR_kms / s0, s.e_mR_kms / s0, fmt="o", ms=2.5, mfc="white",
-                        color=C["gaia"], alpha=0.5, lw=0.5, label=r"Gaia $v_R$ (null)")
+                        color=C["gaia"], alpha=0.5, lw=0.5, label=r"Gaia $\langle v_R\rangle$ (test: 0)")
         r = d["rot"]
         if len(r):
-            ax.errorbar(r.R_rh, r.A / s0, r.e_A / s0, fmt="s", ms=4, color=C["los"], lw=0.8, label="LOS A")
+            ax.errorbar(r.R_rh, r.A / s0, r.e_A / s0, fmt="s", ms=4, color=C["los"], lw=0.8, label="line of sight, amplitude")
         mark_rh(ax, p, d["summ"].get("R_gaia_min_rh"))
         ax.set_xscale("log")
         ax.set_xlim(0.1, 40)
@@ -519,17 +559,20 @@ def fig_rotation(D):
         ax.set_title(p["display"], fontsize=8.5)
     list(axs)[0].legend(fontsize=7, loc="upper right")
     for ax in list(axs)[::5]:
-        ax.set_ylabel(r"$v/\sigma_0$")
+        ax.set_ylabel(r"rotation $v/\sigma_0$")
     for ax in axs[max(0, n_used(axs) - 5):n_used(axs)]:
-        ax.set_xlabel(r"$R/r_h$")
-    fig.suptitle(r"(c) rotation: plane-of-sky $v_T$ (Gaia; >0 = counter-clockwise in x=E, y=N) and "
-                 r"LOS sinusoid amplitude $A$ per radial bin, both / $\sigma_0$", fontsize=10)
+        ax.set_xlabel(r"projected radius $R/r_h$")
+    fig.suptitle(r"(c) Rotation in units of the central dispersion: mean $v_T$ in the plane of the sky (Gaia; > 0: from east towards "
+                 r"north) and amplitude of the line-of-sight rotation", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     fig.savefig(os.path.join(OUT, "c_rotation.png"))
     plt.close(fig)
 
 
 def fig_outer(D, S):
+    """d_outer.png: outer dispersion against the tidal radius, with King and Keplerian curves;
+    d_outer_slopes.png: measured outer slope against the King slope.
+    """
     fig, axs = grid(len(D))
     for ax, d in zip(axs, D):
         p = d["p"]
@@ -539,31 +582,33 @@ def fig_outer(D, S):
         # King scaled with r_h (as in panel b) and then expressed in catalogue r_t: King's own
         # truncation lies at only ~9-13 R_h, i.e. at 0.2-0.7 of the catalogue (Jacobi) r_t
         xk = k["R"] / k["Rh"] / rt_rh
-        ax.plot(xk, k["pm"], color=C["king"], ls="--", lw=1, label="King PM")
-        ax.plot(xk, k["los"], color=C["king"], lw=1, label="King LOS")
+        ax.plot(xk, k["pm"], color=C["king"], ls="--", lw=1, label="King model, proper motions")
+        ax.plot(xk, k["los"], color=C["king"], lw=1, label="King model, line of sight")
         gp, l = d["gaia"], d["los"]
         if len(gp):
             s = gp[gp.ok & (gp.R_rh > 1)]
             x = s.R_rh / rt_rh
-            ax.errorbar(x, s.s1d / s0, s.e_s1d / s0, fmt="o", ms=3, color=C["gaia"], lw=0.7, label="Gaia PM")
+            ax.errorbar(x, s.s1d / s0, s.e_s1d / s0, fmt="o", ms=3, color=C["gaia"], lw=0.7, label="Gaia proper motions")
             if len(s):
                 x0, y0 = x.values[0], s.s1d.values[0] / s0
                 xx = np.geomspace(x0, 1, 20)
-                ax.plot(xx, y0 * (xx / x0) ** -0.5, color=C["ref"], ls=":", lw=1, label=r"$R^{-1/2}$")
+                ax.plot(xx, y0 * (xx / x0) ** -0.5, color=C["ref"], ls=":", lw=1, label=r"Keplerian $R^{-1/2}$")
         if len(l):
             s = l[l.R_rh > 1]
-            ax.errorbar(s.R_rh / rt_rh, s.s / s0, s.e_s / s0, fmt="s", ms=3, color=C["los"], lw=0.7, label="LOS")
-        ax.set_xscale("log"); ax.set_yscale("log")
-        ax.set_xlim(0.01, 1.2); ax.set_ylim(0.05, 1.2)
+            ax.errorbar(s.R_rh / rt_rh, s.s / s0, s.e_s / s0, fmt="s", ms=3, color=C["los"], lw=0.7, label="line of sight")
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlim(0.01, 1.2)
+        ax.set_ylim(0.05, 1.2)
         ax.axvline(1, color="#999999", ls="-.", lw=0.8)
         ax.set_title(p["display"], fontsize=8.5)
     list(axs)[0].legend(fontsize=7, loc="lower left")
     for ax in list(axs)[::5]:
-        ax.set_ylabel(r"$\sigma/\sigma_0$")
+        ax.set_ylabel(r"dispersion $\sigma/\sigma_0$")
     for ax in axs[max(0, n_used(axs) - 5):n_used(axs)]:
-        ax.set_xlabel(r"$R/r_t$")
-    fig.suptitle(r"(d) outer dispersion profile (R > r_h) vs tidal radius; dotted: Keplerian $R^{-1/2}$ "
-                 r"anchored at the first bin outside $r_h$; King (r_t/R_c matched) scaled by $r_h$", fontsize=10)
+        ax.set_xlabel(r"projected radius $R/r_t$")
+    fig.suptitle(r"(d) Outer dispersion profile ($R>r_h$) against the tidal radius $r_t$. Dotted: Keplerian fall $R^{-1/2}$ "
+                 r"from the first ring outside $r_h$; lines: King model of the catalogue concentration", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     fig.savefig(os.path.join(OUT, "d_outer.png"))
     plt.close(fig)
@@ -577,23 +622,29 @@ def fig_outer(D, S):
         ax.errorbar(s["king_outer_slope"], sl[0], sl[1], fmt="o", color=col, ms=5)
         ax.annotate(s["display"].split(" (")[0], (s["king_outer_slope"], sl[0]), fontsize=7,
                     xytext=(4, 2), textcoords="offset points", color="#333333")
-    lim = [-1.3, 0.1]
+    ok = [s for s in S if np.isfinite(s["outer_slope"][0]) and "king_outer_slope" in s]
+    xs, ys = [s["king_outer_slope"] for s in ok], [s["outer_slope"][0] for s in ok]
+    lim = [min(xs + ys) - 0.15, max(xs + ys) + 0.15]   # wide enough for the line of equality
     ax.plot(lim, lim, color="#444444", lw=0.8)
     ax.axhline(-0.5, color=C["ref"], ls=":", lw=0.8)
-    ax.text(lim[0] + 0.02, -0.48, "Keplerian", fontsize=7, color="#555555")
+    ax.text(max(xs) + 0.14, -0.495, "Keplerian", fontsize=7, color="#555555", ha="right")
     for grp, col in GROUP_C.items():
         ax.plot([], [], "o", color=col, label=grp)
     ax.legend(fontsize=8, loc="lower right")
-    ax.set_xlim(lim); ax.set_ylim(lim)
-    ax.set_xlabel(r"isotropic King: d ln σ / d ln R over the same radii")
-    ax.set_ylabel(r"Gaia: d ln σ$_{\rm 1D}$ / d ln R  (R > 2 $r_h$)")
-    ax.set_title("(d) outer slope: above the line = flatter than King")
+    ax.set_xlim(min(xs) - 0.1, max(xs) + 0.15)
+    ax.set_ylim(min(ys) - 0.1, max(ys) + 0.1)
+    ax.set_xlabel(r"slope $d\ln\sigma/d\ln R$ of the isotropic King model, same radii")
+    ax.set_ylabel(r"measured slope $d\ln\sigma/d\ln R$ (Gaia, $R>2\,r_h$)")
+    ax.set_title("Does the dispersion fall as in a King model? (above the line: more slowly)")
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "d_outer_slopes.png"))
     plt.close(fig)
 
 
 def fig_central(D, S):
+    """e_central.png: dispersions near the centre, with the influence radius of a black hole of 0.5% of
+    the cluster mass. Clusters without HST data are left out.
+    """
     Dh = [d for d in D if len(d["hst"])]
     fig, axs = grid(len(Dh))
     for ax, d in zip(axs, Dh):
@@ -607,14 +658,14 @@ def fig_central(D, S):
         hi = d.get("hst_inner", pd.DataFrame())
         if len(hi):
             ax.errorbar(hi.R * 60, hi.s1d, hi.e_s1d, fmt="o", ms=2.5, color="#333333", mfc="white", lw=0.6,
-                        label=r"HST 1D, fine bins (~120 stars)")
+                        label=r"HST, R and T averaged, ~120 stars each")
         l = d["los"]
         l = l[l.R_rh < 1.5]
         if len(l):
-            ax.errorbar(l.R * 60, l.s, l.e_s, fmt="^", ms=3, color=C["los"], lw=0.7, label="LOS")
+            ax.errorbar(l.R * 60, l.s, l.e_s, fmt="^", ms=3, color=C["los"], lw=0.7, label="line of sight")
         k, c = king_for(p)
         x = k["R"] / k["Rh"] * p["rhl_arcmin"] * 60
-        ax.plot(x, k["pm"] * s0, color=C["king"], ls="--", lw=1, label=r"King PM ($\sigma_0$ cat.)")
+        ax.plot(x, k["pm"] * s0, color=C["king"], ls="--", lw=1, label=r"King model (catalogue $\sigma_0$)")
         ax.axvline(s["r_infl_arcsec"], color="#c0392b", lw=1, ls=":")
         ax.text(s["r_infl_arcsec"], 0.02, r" $r_{\rm infl}$", transform=ax.get_xaxis_transform(), fontsize=7,
                 color="#c0392b")
@@ -627,17 +678,18 @@ def fig_central(D, S):
         ax.set_title(f"{p['display']}: innermost bin {rin:.1f}\"", fontsize=8.5)
     list(axs)[0].legend(fontsize=7, loc="lower left")
     for ax in list(axs)[::5]:
-        ax.set_ylabel(r"$\sigma$ [km/s]")
+        ax.set_ylabel(r"dispersion $\sigma$ [km/s]")
     for ax in axs[max(0, n_used(axs) - 5):n_used(axs)]:
-        ax.set_xlabel("R [arcsec]")
-    fig.suptitle(r"(e) central dispersions (HST bright, LOS) inside 1.5 $r_h$; red dotted: $r_{\rm infl}=GM_\bullet/\sigma_0^2$ "
-                 r"for $M_\bullet$ = 0.5% of the cluster mass; grey dotted: $r_c$", fontsize=10)
+        ax.set_xlabel("projected radius R [arcsec]")
+    fig.suptitle(r"(e) Central dispersions inside 1.5 $r_h$. Red dotted: influence radius $r_{\rm infl}=GM_\bullet/\sigma_0^2$ "
+                 r"of a black hole of 0.5% of the cluster mass; grey dotted: core radius $r_c$", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     fig.savefig(os.path.join(OUT, "e_central.png"))
     plt.close(fig)
 
 
 def main(names):
+    """Load the named clusters, draw figures (a)-(e) and write survey_table.json and survey_table.csv."""
     os.makedirs(OUT, exist_ok=True)
     D = []
     for n in names:
@@ -662,10 +714,13 @@ def main(names):
     for s in S:
         r = {k: v for k, v in s.items() if not isinstance(v, (list, tuple, dict))}
         for k in [k for k in s if k.startswith("ratio_")]:
-            r[k] = s[k][0]; r["e_" + k] = s[k][1]; r["chi2_" + k] = s[k][2]
+            r[k] = s[k][0]
+            r["e_" + k] = s[k][1]
+            r["chi2_" + k] = s[k][2]
         r["outer_slope"], r["e_outer_slope"] = s["outer_slope"][:2]
         for k in [k for k in s if k.startswith("tot_") or k.startswith("gratio_")]:
-            r[k] = s[k][0]; r["e_" + k] = s[k][1]
+            r[k] = s[k][0]
+            r["e_" + k] = s[k][1]
         if "vsig_rh" in s:
             r["vsig_rh"], r["e_vsig_rh"], r["vsig_R_rh"] = s["vsig_rh"]
         if "incl" in s:

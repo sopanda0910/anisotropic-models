@@ -38,6 +38,7 @@ SMC_PM = (0.686, -1.237)
 
 
 def load(p):
+    """Read the raw Gaia DR4 table of cluster p, only the columns needed, with compact number types."""
     f = os.path.join(g.RAW, "gaia_dr4", f"{p['gaia_name']}_gaia_source.csv.gz")
     dt = {c: "float32" for c in ["parallax_error", "pmra_error", "pmdec_error", "pmra_pmdec_corr", "ruwe",
                                   "astrometric_excess_noise", "ipd_gof_harmonic_amplitude",
@@ -87,6 +88,10 @@ def quality_cuts(df, glim, plx_nsig, plx_floor, p):
 
 
 def bins_and_cells(df, redges, nsec):
+    """(ring, cell) index of every star: rings in radius, each divided into nsec position-angle sectors.
+
+    The cluster dispersion is constant in a ring; the mixture fractions are free in each cell.
+    """
     rb = np.clip(np.searchsorted(redges, df["R"].values) - 1, 0, len(redges) - 2)
     sec = np.clip((df["PA"].values / (360.0 / nsec)).astype(int), 0, nsec - 1)
     return rb, rb * nsec + sec
@@ -102,6 +107,15 @@ def field_init(name, u):
 
 
 def run(name, glim=19.0, floor=0.01, err_scale=1.0, plx_nsig=3.0, plx_floor=0.02):
+    """From the raw Gaia table to the membership catalogue of one cluster.
+
+    1. Quality cuts (magnitude limit glim, parallax within plx_nsig errors plus plx_floor [mas]).
+    2. Up to three passes of the membership model (one cluster Gaussian per ring + field Gaussians,
+       deconvolved from the errors), each time re-centring on the fitted systemic proper motion.
+    3. Membership probability for every star with a standard solution, a parallax check, and output to
+       data/interim/<cluster>_gaia*.
+    err_scale multiplies the catalogue errors; floor [mas/yr] is added to them in quadrature.
+    """
     p = g.cluster_params(name)
     out_base = os.path.join(g.INTERIM, p["gaia_name"])
     df = load(p)

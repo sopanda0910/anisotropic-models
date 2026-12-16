@@ -35,6 +35,11 @@ ALT_PMEM_MIN = 0.002
 
 
 def read_baumgardt_rv(p):
+    """Read Baumgardt's line-of-sight velocity compilation of cluster p into a table.
+
+    Two file layouts exist; in the alternative one ("P_Mem NRV" in the header) the memberships are
+    probabilities, turned here into 0 / 1 with the threshold ALT_PMEM_MIN.
+    """
     path = os.path.join(g.RAW, "baumgardt", f"{p['bm_name']}.txt")
     rows = []
     with open(path) as fh:
@@ -67,6 +72,12 @@ def read_baumgardt_rv(p):
 
 
 def run(name, max_sep=0.5):
+    """Merge Gaia DR4 and Baumgardt line-of-sight velocities of one cluster into one catalogue.
+
+    Matches the two lists within max_sep arcsec, measures the velocity zero point from stars in common
+    and shifts Gaia to Baumgardt's, keeps the more precise value of each shared star, and removes the
+    perspective term. Writes data/interim/<cluster>_los*.
+    """
     p = g.cluster_params(name)
     base = os.path.join(g.INTERIM, p["gaia_name"])
     gaia = pd.read_csv(base + "_gaia.csv.gz")

@@ -38,7 +38,8 @@ W0s_multi = [float(w) for w in (sys.argv[2].split(",") if len(sys.argv) > 2 else
 ROT = [(1.0, 2.0)] if name in ("NGC104", "NGC_104", "NGC5904", "NGC7078", "NGC5139") else [(0.0, 1.0)]
 INCLS = [35.0, 50.0] if ROT[0][0] > 0 else [90.0]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIG = os.path.join(ROOT, "figures", "observe"); os.makedirs(FIG, exist_ok=True)
+FIG = os.path.join(ROOT, "figures", "observe")
+os.makedirs(FIG, exist_ok=True)
 data = load_profiles(name, include_faint=True)
 par = data["params"]
 tm = tracer_masses(name)
@@ -57,6 +58,11 @@ def interp_curves(ca, cb, w):
 
 
 def curves_for_mass(mm, m, rot_args, incl, R):
+    """Projected profiles of a tracer of stellar mass m [M_sun] in the multi-mass model mm.
+
+    Interpolates in ln m between the two nearest mass components; rot_args = (kappa, L0) adds the same
+    rotation law to each component, seen at inclination incl [deg].
+    """
     lm = np.log(mm.mj)
     order = np.argsort(lm)
     x = np.log(m)
@@ -113,9 +119,9 @@ for _, r in best.iterrows():
             key = "sig_los" if tr == "los" else "sig_R"
             a = ax[2] if tr == "los" else ax[0]
             a.plot(Rp, predict(curves[tr], sc, Rp, key, unit), ls=ls,
-                   label=f"{r['model']} W0={r['W0']:g} {tr} (d={r['d']:.2f})")
+                   label=f"{r['model']}-mass King, W0 = {r['W0']:g}, {tr.replace('_', ' ').replace('hst', 'HST').replace('los', 'line of sight')}")
     for tr, ls in (("gaia", "-"),):
-        ax[1].plot(Rp, predict(curves[tr], sc, Rp, "sig_R", "masyr"), ls=ls, label=f"{r['model']} gaia")
+        ax[1].plot(Rp, predict(curves[tr], sc, Rp, "sig_R", "masyr"), ls=ls, label=f"{r['model']}-mass King, W0 = {r['W0']:g}")
 for s in data["sets"]:
     if s["key"] == "sig_R":
         a = ax[1] if s["tracer"] == "gaia" else ax[0]
@@ -123,7 +129,11 @@ for s in data["sets"]:
                    mfc="none" if "faint" in s["label"] else None, color="k", label=s["label"])
     if s["key"] == "sig_los":
         ax[2].errorbar(s["R"], s["value"], s["err"], fmt="D", ms=3, color="k", label=s["label"])
-for a, yl in zip(ax, [r"HST $\sigma_R$ [mas/yr]", r"Gaia $\sigma_R$ [mas/yr]", r"$\sigma_{\rm los}$ [km/s]"]):
-    a.set_xscale("log"); a.set_xlabel("R [arcmin]"); a.set_ylabel(yl); a.legend(fontsize=6)
-fig.suptitle(f"{par['display']}: single- vs multi-mass (tracer masses {', '.join(f'{k} {v:.2f}' for k, v in tm.items())})")
-fig.tight_layout(); fig.savefig(os.path.join(FIG, f"{par['gaia_name']}_multimass_check.png"), dpi=120)
+for a, yl in zip(ax, [r"HST radial dispersion $\sigma_R$ [mas/yr]", r"Gaia radial dispersion $\sigma_R$ [mas/yr]", r"line-of-sight dispersion $\sigma_{\rm los}$ [km/s]"]):
+    a.set_xscale("log")
+    a.set_xlabel("projected radius R [arcmin]")
+    a.set_ylabel(yl)
+    a.legend(fontsize=6)
+fig.suptitle(f"{par['display']}: does mass segregation reconcile proper motions and line-of-sight velocities? Best King models with one or many stellar masses")
+fig.tight_layout()
+fig.savefig(os.path.join(FIG, f"{par['gaia_name']}_multimass_check.png"), dpi=120)

@@ -1,0 +1,11 @@
+seed 4001 ext (0.01, 0.5): null built in 61 s
+  mb 0.0000: (a)    4.66  (b)    4.66  ok True/True  s_hst 1.193/1.193
+  mb 0.0010: (a)    4.95  (b)    4.95  ok True/True  s_hst 1.184/1.184
+  mb 0.0025: (a)    5.22  (b)    5.22  ok True/True  s_hst 1.161/1.161
+  mb 0.0050: (a)    5.33  (b)    5.33  ok True/True  s_hst 1.119/1.119
+  mb 0.0075: (a)    4.46  (b)    4.46  ok True/True  s_hst 1.078/1.078
+  mb 0.0100: (a)    2.37  (b)    2.37  ok True/True  s_hst 1.034/1.034
+  mb 0.0125: (a)   -1.46  (b)   -1.46  ok True/True  s_hst 0.988/0.988
+  mb 0.0150: (a)   -7.55  (b)   -7.55  ok True/True  s_hst 0.944/0.944
+  mb 0.0175: (a)  -15.86  (b)  -15.86  ok True/True  s_hst 0.902/0.902
+  mb 0.0200: (a)  -25.97  (b)  -25.97  ok True/True  s_hst 0.858/0.858

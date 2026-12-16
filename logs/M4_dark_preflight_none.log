@@ -1,0 +1,10 @@
+none 9101: gain 0.0 (SE 0.0) at mu 0.0 a 0.0' | extended -0.1 [0.005, 4.0] BH -2.7 0.005 | BH 95% limit 0.0032 | s_hst 1.05->1.05 v0 4.82->4.82 d 1.794->1.794 | count chi2 14->14 | 137 fits 44+474 s
+time 518 s, 137 fits, 3.8 s per fit
+profile: [(0.0, 0.0, None), (0.0025, -0.83, None), (0.005, -2.74, None), (0.0075, -6.02, None), (0.01, -10.54, None), (0.0125, -16.01, (0.07, 4.0))]
+(1) dips (mass, fall, rise): none
+(2) mb 0.0: profile 0.00, all 26 extended masses 0.00 at None, missed 0.00
+(2) mb 0.005: profile -2.74, all 26 extended masses -2.74 at None, missed 0.00
+(2) mb 0.01: profile -10.54, all 26 extended masses -10.52 at None, missed 0.02
+(2) largest miss of the hill climb 0.02 (187 extra fits)
+(3) converged: True True
+(4) best [0.0, 0.0], best BH [0.005, 0.0] gain -2.74, 95% limit 0.0032, truth ()

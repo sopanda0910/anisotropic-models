@@ -16,6 +16,11 @@ from .moments import moments
 
 
 def sample(df, pot, N, r_max, r_min=None, rdf=None, nshell=200, nv=200, neta=100, seed=None):
+    """Draw N stars from df(E, L) in the potential pot, between r_min and r_max (model units).
+
+    Radii come from the density, speeds and angles from f at the nearest of nshell radii (nv x neta cells).
+    rdf: optional rotating part (gcdf.rotation). Returns a dictionary of positions x, y, z and velocities vx, vy, vz.
+    """
     rng = np.random.default_rng(seed)
     r_min = r_min or r_max * 1e-5
     # 1. radii

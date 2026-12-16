@@ -1,0 +1,111 @@
+                             model        lnL    dlnL     se  dist  in_class  z_vuong  undecided  W0    g          run  delta
+               king_v3:W04.5_g2.25 -158721.54    0.00   0.00  0.00      True     0.00       True 4.5 2.25      king_v3    NaN
+                    king_v3:W05_g2 -158725.18    3.64   5.30  1.38      True     0.69       True 5.0 2.00      king_v3    NaN
+                  king_v3:W04_g2.5 -158727.61    6.08   4.74  2.56      True     1.28       True 4.0 2.50      king_v3    NaN
+                king_v3:W03.5_g2.5 -158728.83    7.30   5.76  2.53      True     1.27       True 3.5 2.50      king_v3    NaN
+  multimass_v3:W03.5_g2.5_delta0.2 -158730.23    8.69   4.97  3.50     False     1.75      False 3.5 2.50 multimass_v3   0.20
+   multimass_v3:W04_g2.25_delta0.2 -158734.37   12.84   4.00  6.43     False     3.21      False 4.0 2.25 multimass_v3   0.20
+                 king_v3:W04_g2.25 -158741.72   20.19   8.76  4.61     False     2.30      False 4.0 2.25      king_v3    NaN
+    multimass_v3:W04.5_g2_delta0.2 -158745.78   24.25   6.68  7.26     False     3.63      False 4.5 2.00 multimass_v3   0.20
+multimass_v3:W03.5_g2.25_delta0.35 -158747.90   26.36   7.48  7.05     False     3.53      False 3.5 2.25 multimass_v3   0.35
+ multimass_v3:W03.5_g2.5_delta0.35 -158750.22   28.69   8.56  6.71     False     3.35      False 3.5 2.50 multimass_v3   0.35
+                 king_v3:W06_g1.75 -158758.72   37.18  11.69  6.36     False     3.18      False 6.0 1.75      king_v3    NaN
+                 king_v3:W05_g2.25 -158758.73   37.20   8.80  8.45     False     4.23      False 5.0 2.25      king_v3    NaN
+                  king_v3:W04.5_g2 -158759.38   37.84  13.52  5.60     False     2.80      False 4.5 2.00      king_v3    NaN
+  multimass_v3:W04_g2.25_delta0.35 -158759.39   37.85   8.16  9.28     False     4.64      False 4.0 2.25 multimass_v3   0.35
+ multimass_v3:W04.5_g2.25_delta0.2 -158760.58   39.05   8.17  9.55     False     4.78      False 4.5 2.25 multimass_v3   0.20
+    multimass_v3:W04_g2.5_delta0.2 -158762.07   40.54   9.67  8.38     False     4.19      False 4.0 2.50 multimass_v3   0.20
+     multimass_v3:W04_g2_delta0.35 -158762.81   41.27   9.47  8.71     False     4.36      False 4.0 2.00 multimass_v3   0.35
+                  king_v3:W06_g1.5 -158764.48   42.94  17.82  4.82     False     2.41      False 6.0 1.50      king_v3    NaN
+ multimass_v3:W03.5_g2.25_delta0.2 -158769.41   47.87  12.06  7.94     False     3.97      False 3.5 2.25 multimass_v3   0.20
+      multimass_v3:W05_g2_delta0.2 -158774.39   52.86   9.29 11.38     False     5.69      False 5.0 2.00 multimass_v3   0.20
+                king_v3:W04.5_g2.5 -158775.27   53.73  11.20  9.60     False     4.80      False 4.5 2.50      king_v3    NaN
+                 king_v3:W05_g1.75 -158778.47   56.93  18.25  6.24     False     3.12      False 5.0 1.75      king_v3    NaN
+   multimass_v3:W04.5_g2_delta0.35 -158785.77   64.23  10.34 12.42     False     6.21      False 4.5 2.00 multimass_v3   0.35
+      multimass_v3:W04_g2_delta0.2 -158788.20   66.67  15.72  8.48     False     4.24      False 4.0 2.00 multimass_v3   0.20
+      multimass_v3:W04_g2_delta0.5 -158799.72   78.19  12.20 12.82     False     6.41      False 4.0 2.00 multimass_v3   0.50
+               king_v3:W03.5_g2.25 -158802.69   81.16  17.45  9.30     False     4.65      False 3.5 2.25      king_v3    NaN
+                  king_v3:W07_g1.5 -158814.97   93.43  20.81  8.98     False     4.49      False 7.0 1.50      king_v3    NaN
+                 king_v3:W07_g1.25 -158815.61   94.08  27.22  6.91     False     3.46      False 7.0 1.25      king_v3    NaN
+   multimass_v3:W03.5_g2_delta0.35 -158821.52   99.99  19.10 10.47     False     5.24      False 3.5 2.00 multimass_v3   0.35
+    multimass_v3:W05_g1.5_delta0.2 -158825.69  104.16  22.52  9.25     False     4.62      False 5.0 1.50 multimass_v3   0.20
+   multimass_v3:W05_g1.5_delta0.35 -158827.83  106.30  18.36 11.58     False     5.79      False 5.0 1.50 multimass_v3   0.35
+                 king_v3:W06_g1.25 -158833.32  111.78  28.74  7.78     False     3.89      False 6.0 1.25      king_v3    NaN
+                    king_v3:W04_g2 -158837.33  115.79  22.81 10.15     False     5.08      False 4.0 2.00      king_v3    NaN
+   multimass_v3:W04_g2.5_delta0.35 -158838.36  116.82  16.06 14.55     False     7.28      False 4.0 2.50 multimass_v3   0.35
+                    king_v3:W06_g2 -158855.83  134.30  17.89 15.02     False     7.51      False 6.0 2.00      king_v3    NaN
+      multimass_v3:W03_g2_delta0.5 -158858.36  136.83  22.58 12.12     False     6.06      False 3.0 2.00 multimass_v3   0.50
+multimass_v3:W04.5_g2.25_delta0.35 -158862.38  140.85  17.13 16.44     False     8.22      False 4.5 2.25 multimass_v3   0.35
+  multimass_v3:W04.5_g2.5_delta0.2 -158864.98  143.44  17.30 16.58     False     8.29      False 4.5 2.50 multimass_v3   0.20
+    multimass_v3:W05_g1.5_delta0.5 -158867.62  146.09  22.00 13.28     False     6.64      False 5.0 1.50 multimass_v3   0.50
+   multimass_v3:W05_g2.25_delta0.2 -158868.12  146.58  17.29 16.96     False     8.48      False 5.0 2.25 multimass_v3   0.20
+                    king_v3:W07_g1 -158873.87  152.33  34.25  8.90     False     4.45      False 7.0 1.00      king_v3    NaN
+    multimass_v3:W03.5_g2_delta0.2 -158878.52  156.99  25.43 12.35     False     6.17      False 3.5 2.00 multimass_v3   0.20
+    multimass_v3:W04_g1.5_delta0.5 -158879.71  158.17  24.88 12.71     False     6.36      False 4.0 1.50 multimass_v3   0.50
+                  king_v3:W05_g1.5 -158884.62  163.08  30.86 10.57     False     5.28      False 5.0 1.50      king_v3    NaN
+                 king_v3:W08_g1.25 -158891.03  169.50  33.06 10.25     False     5.13      False 8.0 1.25      king_v3    NaN
+                  king_v3:W05_g2.5 -158894.49  172.95  18.89 18.32     False     9.16      False 5.0 2.50      king_v3    NaN
+     multimass_v3:W05_g2_delta0.35 -158900.47  178.94  19.36 18.48     False     9.24      False 5.0 2.00 multimass_v3   0.35
+                    king_v3:W08_g1 -158929.16  207.62  38.11 10.90     False     5.45      False 8.0 1.00      king_v3    NaN
+     multimass_v3:W03_g2_delta0.35 -158931.17  209.63  29.37 14.27     False     7.14      False 3.0 2.00 multimass_v3   0.35
+   multimass_v3:W04_g1.5_delta0.35 -158941.92  220.38  32.30 13.65     False     6.82      False 4.0 1.50 multimass_v3   0.35
+                  king_v3:W03.5_g2 -158945.07  223.53  31.53 14.18     False     7.09      False 3.5 2.00      king_v3    NaN
+                 king_v3:W07_g1.75 -158945.87  224.34  25.50 17.60     False     8.80      False 7.0 1.75      king_v3    NaN
+                    king_v3:W06_g1 -158949.84  228.31  37.76 12.09     False     6.05      False 6.0 1.00      king_v3    NaN
+                  king_v3:W08_g1.5 -158950.64  229.11  29.43 15.57     False     7.78      False 8.0 1.50      king_v3    NaN
+                 king_v3:W09_g1.25 -158982.68  261.15  38.60 13.53     False     6.77      False 9.0 1.25      king_v3    NaN
+                 king_v3:W04_g1.75 -158984.73  263.20  35.63 14.77     False     7.39      False 4.0 1.75      king_v3    NaN
+      multimass_v3:W03_g2_delta0.2 -158999.01  277.47  34.49 16.09     False     8.05      False 3.0 2.00 multimass_v3   0.20
+                  king_v3:W09_g1.5 -159015.25  293.71  33.45 17.56     False     8.78      False 9.0 1.50      king_v3    NaN
+                 king_v3:W05_g1.25 -159036.26  314.72  41.13 15.30     False     7.65      False 5.0 1.25      king_v3    NaN
+ multimass_v3:W04.5_g2.5_delta0.35 -159037.11  315.57  24.96 25.29     False    12.65      False 4.5 2.50 multimass_v3   0.35
+    multimass_v3:W04_g1.5_delta0.2 -159044.44  322.91  39.43 16.38     False     8.19      False 4.0 1.50 multimass_v3   0.20
+      multimass_v3:W05_g2_delta0.5 -159050.86  329.33  28.80 22.87     False    11.43      False 5.0 2.00 multimass_v3   0.50
+                    king_v3:W03_g2 -159066.41  344.87  38.75 17.80     False     8.90      False 3.0 2.00      king_v3    NaN
+                    king_v3:W09_g1 -159070.67  349.13  45.36 15.39     False     7.70      False 9.0 1.00      king_v3    NaN
+    multimass_v3:W05_g2.5_delta0.2 -159071.77  350.24  25.75 27.20     False    13.60      False 5.0 2.50 multimass_v3   0.20
+  multimass_v3:W05_g2.25_delta0.35 -159078.19  356.65  27.05 26.37     False    13.19      False 5.0 2.25 multimass_v3   0.35
+   multimass_v3:W05_g2.5_delta0.35 -159133.74  412.21  29.79 27.67     False    13.84      False 5.0 2.50 multimass_v3   0.35
+    multimass_v3:W03_g1.5_delta0.5 -159164.35  442.81  44.79 19.77     False     9.89      False 3.0 1.50 multimass_v3   0.50
+                  king_v3:W04_g1.5 -159182.90  461.37  47.14 19.57     False     9.79      False 4.0 1.50      king_v3    NaN
+                 king_v3:W09_g1.75 -159205.01  483.48  36.73 26.32     False    13.16      False 9.0 1.75      king_v3    NaN
+                  king_v3:W07_g0.5 -159215.35  493.82  53.61 18.42     False     9.21      False 7.0 0.50      king_v3    NaN
+                 king_v3:W08_g1.75 -159230.85  509.31  36.87 27.63     False    13.81      False 8.0 1.75      king_v3    NaN
+                    king_v3:W05_g1 -159249.08  527.55  53.62 19.68     False     9.84      False 5.0 1.00      king_v3    NaN
+                 king_v3:W03_g1.75 -159298.60  577.06  50.79 22.73     False    11.36      False 3.0 1.75      king_v3    NaN
+                    king_v3:W07_g2 -159315.15  593.62  36.72 32.33     False    16.17      False 7.0 2.00      king_v3    NaN
+   multimass_v3:W03_g1.5_delta0.35 -159320.37  598.83  52.83 22.67     False    11.34      False 3.0 1.50 multimass_v3   0.35
+                  king_v3:W08_g0.5 -159321.86  600.32  58.34 20.58     False    10.29      False 8.0 0.50      king_v3    NaN
+                  king_v3:W06_g0.5 -159359.00  637.46  59.42 21.46     False    10.73      False 6.0 0.50      king_v3    NaN
+                 king_v3:W04_g1.25 -159440.00  718.47  60.15 23.89     False    11.94      False 4.0 1.25      king_v3    NaN
+    multimass_v3:W03_g1.5_delta0.2 -159455.67  734.13  58.48 25.11     False    12.55      False 3.0 1.50 multimass_v3   0.20
+                  king_v3:W09_g0.5 -159516.07  794.54  68.69 23.13     False    11.57      False 9.0 0.50      king_v3    NaN
+                  king_v3:W03_g1.5 -159598.52  876.98  64.69 27.11     False    13.56      False 3.0 1.50      king_v3    NaN
+                    king_v3:W09_g2 -159670.59  949.05  46.38 40.92     False    20.46      False 9.0 2.00      king_v3    NaN
+                    king_v3:W04_g1 -159740.48 1018.95  71.99 28.31     False    14.15      False 4.0 1.00      king_v3    NaN
+                  king_v3:W05_g0.5 -159789.79 1068.25  74.60 28.64     False    14.32      False 5.0 0.50      king_v3    NaN
+                 king_v3:W03_g1.25 -159947.40 1225.86  77.14 31.78     False    15.89      False 3.0 1.25      king_v3    NaN
+                    king_v3:W08_g2 -160014.78 1293.24  51.90 49.84     False    24.92      False 8.0 2.00      king_v3    NaN
+                    king_v3:W03_g1 -160362.31 1640.78  89.81 36.54     False    18.27      False 3.0 1.00      king_v3    NaN
+                  king_v3:W04_g0.5 -160495.53 1773.99  99.07 35.81     False    17.91      False 4.0 0.50      king_v3    NaN
+                  king_v3:W03_g0.5 -161254.02 2532.49 117.25 43.20     False    21.60      False 3.0 0.50      king_v3    NaN
+
+class (2 sigma, 3 shape parameter(s): deficit < 1.42 SE): 4 of 90 models
+       min  max  n_models
+W0     3.5  5.0         4
+g      2.0  2.5         4
+delta  NaN  NaN         4
+
+where king_v3:W04.5_g2.25 beats king_v3:W05_g2 (positive = best wins), by dataset:radius:
+dlnL_gaia:1-3'     -34.35
+dlnL_gaia:10-30'   -57.28
+dlnL_gaia:3-10'     63.45
+dlnL_gaia:>30'      31.98
+dlnL_hst:1-3'        0.70
+dlnL_hst:<1'        -0.36
+dlnL_los:1-3'       -0.19
+dlnL_los:10-30'     -0.13
+dlnL_los:3-10'       0.07
+dlnL_los:<1'         0.06
+dlnL_los:>30'       -0.02
+wrote data/interim/NGC6121_classes_king_mm_v3.csv

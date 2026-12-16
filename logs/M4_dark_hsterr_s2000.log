@@ -1,0 +1,9 @@
+hsterr 2000: gain 0.1 (SE 0.4) at mu 0.04 a 4.0' | extended 0.1 [0.04, 4.0] BH -1.7 0.005 | BH 95% limit 0.0043 | s_hst 1.16->1.16 v0 4.84->4.74 d 1.795->1.795 | count chi2 6->6 | 152 fits 41+398 s
+hsterr 2001: gain 0.0 (SE 0.0) at mu 0.0 a 0.0' | extended -0.0 [0.005, 4.0] BH -3.9 0.005 | BH 95% limit 0.0026 | s_hst 1.24->1.24 v0 4.76->4.76 d 1.763->1.763 | count chi2 12->12 | 117 fits 41+309 s
+hsterr 2002: gain 0.3 (SE 0.6) at mu 0.01 a 2.0' | extended 0.3 [0.01, 2.0] BH -0.3 0.005 | BH 95% limit 0.0055 | s_hst 1.09->1.05 v0 4.74->4.70 d 1.765->1.764 | count chi2 4->4 | 130 fits 39+348 s
+hsterr 2003: gain 1.4 (SE 1.2) at mu 0.02 a 2.0' | extended 1.4 [0.02, 2.0] BH -0.3 0.005 | BH 95% limit 0.0038 | s_hst 1.14->1.08 v0 4.82->4.74 d 1.802->1.800 | count chi2 11->11 | 158 fits 49+558 s
+hsterr 2004: gain 0.8 (SE 1.6) at mu 0.005 a 0.0' | extended 0.8 [0.005, 0.25] BH 0.8 0.005 | BH 95% limit 0.0080 | s_hst 1.30->1.18 v0 4.84->4.79 d 1.790->1.783 | count chi2 9->9 | 162 fits 59+539 s
+hsterr 2005: gain 0.3 (SE 0.5) at mu 0.07 a 4.0' | extended 0.3 [0.07, 4.0] BH -2.5 0.005 | BH 95% limit 0.0029 | s_hst 1.12->1.12 v0 4.84->4.67 d 1.786->1.786 | count chi2 16->16 | 114 fits 71+289 s
+hsterr 2006: gain 0.2 (SE 0.7) at mu 0.005 a 1.0' | extended 0.2 [0.005, 1.0] BH -0.9 0.005 | BH 95% limit 0.0052 | s_hst 1.28->1.21 v0 4.89->4.86 d 1.808->1.805 | count chi2 8->8 | 134 fits 43+345 s
+hsterr 2007: gain 0.3 (SE 0.7) at mu 0.005 a 1.0' | extended 0.3 [0.005, 1.0] BH 0.2 0.005 | BH 95% limit 0.0065 | s_hst 1.28->1.22 v0 4.81->4.77 d 1.792->1.789 | count chi2 7->7 | 152 fits 40+394 s
+hsterr 2008: gain 0.0 (SE 0.0) at mu 0.0 a 0.0' | extended -0.0 [0.005, 4.0] BH -2.1 0.005 | BH 95% limit 0.0038 | s_hst 1.09->1.09 v0 4.86->4.86 d 1.794->1.794 | count chi2 9->9 | 116 fits 54+313 s

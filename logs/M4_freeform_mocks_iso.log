@@ -1,0 +1,22 @@
+truth iso: f_min/f_max 8.4e-13
+iso 0: lam [300.0, 300.0]  held-out gain -3.3+-2.2  lnL-iso 1.7  count chi2 16->15
+    T/R  1.000 1.001 1.000 1.000 | true 1.000 1.000 1.000 1.000
+    sig  0.810 0.728 0.594 0.455 | true 0.812 0.727 0.594 0.457
+    BH profile (penalised lnL - no BH), mu = (0.0, 0.0025, 0.005, 0.01, 0.015, 0.025) : [  0.   -4.4  -9.4 -23.5 -41.  -80.7] v0 factor [1.005 1.001 0.997 0.989 0.98  0.955]  218 s
+iso 1: lam [30.0, 300.0]  held-out gain 0.4+-2.4  lnL-iso 4.7  count chi2 9->7
+    T/R  1.000 1.000 0.999 1.000 | true 1.000 1.000 1.000 1.000
+    sig  0.816 0.725 0.597 0.456 | true 0.812 0.728 0.595 0.456
+    BH profile (penalised lnL - no BH), mu = (0.0, 0.0025, 0.005, 0.01, 0.015, 0.025) : [  0.   -1.4  -4.  -11.9 -24.1 -62.4] v0 factor [1.004 1.001 0.997 0.989 0.981 0.956]  232 s
+iso 2: lam [300.0, 300.0]  held-out gain -2.3+-1.1  lnL-iso 0.9  count chi2 6->6
+    T/R  1.000 1.000 1.000 1.000 | true 1.000 1.000 1.000 1.000
+    sig  0.812 0.727 0.594 0.458 | true 0.812 0.727 0.594 0.456
+    BH profile (penalised lnL - no BH), mu = (0.0, 0.0025, 0.005, 0.01, 0.015, 0.025) : [  0.   -0.2  -3.3 -13.7 -29.2 -73.3] v0 factor [1.    0.996 0.992 0.983 0.974 0.952]  218 s
+iso 3: lam [300.0, 0.3]  held-out gain 2.8+-4.2  lnL-iso 10.0  count chi2 14->13
+    T/R  1.002 1.001 0.998 1.002 | true 1.000 1.000 1.000 1.000
+    sig  0.809 0.727 0.595 0.457 | true 0.812 0.728 0.595 0.456
+    BH profile (penalised lnL - no BH), mu = (0.0, 0.0025, 0.005, 0.01, 0.015, 0.025) : [  0.   -3.4  -7.9 -20.7 -37.8 -71.8] v0 factor [0.997 0.993 0.989 0.98  0.971 0.94 ]  221 s
+iso 4: lam [300.0, 30.0]  held-out gain 0.1+-1.6  lnL-iso 4.3  count chi2 14->13
+    T/R  1.001 1.010 1.008 1.004 | true 1.000 1.000 1.000 1.000
+    sig  0.807 0.728 0.598 0.457 | true 0.812 0.728 0.596 0.456
+    BH profile (penalised lnL - no BH), mu = (0.0, 0.0025, 0.005, 0.01, 0.015, 0.025) : [  0.   -0.3  -3.1 -13.3 -28.7 -71.7] v0 factor [1.001 0.997 0.993 0.985 0.976 0.951]  231 s
+wrote C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim\NGC6121_freeform_mocks_iso.json

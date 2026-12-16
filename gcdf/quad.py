@@ -20,6 +20,7 @@ from functools import lru_cache
 
 @lru_cache(maxsize=16)
 def eta_rule(n_panel=8, n_dec=7):
+    """Nodes and weights on [0, pi/2], Gauss-Legendre in panels that shrink by decades towards eta = 0."""
     x, w = np.polynomial.legendre.leggauss(n_panel)
     x, w = 0.5 * (x + 1), 0.5 * w
     edges = 0.5 * np.pi * np.concatenate([[0.0], 10.0 ** np.arange(-n_dec, 1)])
@@ -33,6 +34,7 @@ _GLV = {}
 
 
 def _gl01(n):
+    """Cached Gauss-Legendre nodes and weights on [0, 1]."""
     if n not in _GLV:
         x, w = np.polynomial.legendre.leggauss(n)
         _GLV[n] = (0.5 * (x + 1), 0.5 * w)

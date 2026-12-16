@@ -1,0 +1,9 @@
+core 3000: gain 10.1 (SE 3.8) at mu 0.02 a 0.5' | extended 10.1 [0.02, 0.5] BH 8.4 0.01 | BH 95% limit 0.0097 | s_hst 1.40->1.17 v0 5.01->4.89 d 1.790->1.782 | count chi2 8->7 | 171 fits 58+419 s
+core 3001: gain 13.9 (SE 3.6) at mu 0.02 a 0.5' | extended 13.9 [0.02, 0.5] BH 10.4 0.01 | BH 95% limit 0.0077 | s_hst 1.27->1.02 v0 5.07->4.96 d 1.781->1.776 | count chi2 8->7 | 208 fits 82+647 s
+core 3002: gain 14.9 (SE 4.6) at mu 0.02 a 0.25' | extended 14.9 [0.02, 0.25] BH 12.7 0.01 | BH 95% limit 0.0104 | s_hst 1.33->1.05 v0 5.09->4.95 d 1.802->1.791 | count chi2 8->6 | 170 fits 100+523 s
+core 3003: gain 7.6 (SE 3.8) at mu 0.02 a 0.5' | extended 7.6 [0.02, 0.5] BH 4.9 0.01 | BH 95% limit 0.0068 | s_hst 1.37->1.13 v0 5.04->4.93 d 1.796->1.790 | count chi2 6->5 | 142 fits 100+355 s
+core 3004: gain 7.7 (SE 3.9) at mu 0.02 a 0.5' | extended 7.7 [0.02, 0.5] BH 5.2 0.005 | BH 95% limit 0.0067 | s_hst 1.29->1.03 v0 4.96->4.85 d 1.758->1.752 | count chi2 10->10 | 172 fits 82+424 s
+core 3005: gain 9.7 (SE 3.8) at mu 0.02 a 0.5' | extended 9.7 [0.02, 0.5] BH 8.4 0.01 | BH 95% limit 0.0101 | s_hst 1.31->1.04 v0 4.96->4.84 d 1.792->1.784 | count chi2 9->8 | 144 fits 85+364 s
+core 3006: gain 13.7 (SE 3.8) at mu 0.02 a 0.5' | extended 13.7 [0.02, 0.5] BH 11.9 0.01 | BH 95% limit 0.0074 | s_hst 1.41->1.14 v0 5.08->4.97 d 1.793->1.786 | count chi2 6->5 | 196 fits 86+452 s
+core 3007: gain 15.7 (SE 4.4) at mu 0.02 a 0.25' | extended 15.7 [0.02, 0.25] BH 12.5 0.01 | BH 95% limit 0.0100 | s_hst 1.45->1.13 v0 4.99->4.86 d 1.779->1.772 | count chi2 15->14 | 181 fits 49+481 s
+core 3008: gain 11.3 (SE 3.9) at mu 0.02 a 0.5' | extended 11.3 [0.02, 0.5] BH 11.0 0.01 | BH 95% limit 0.0113 | s_hst 1.35->1.11 v0 5.09->4.99 d 1.811->1.811 | count chi2 5->4 | 184 fits 65+513 s

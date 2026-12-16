@@ -82,6 +82,7 @@ class NestedDF:
         return E2, Lc, E1
 
     def __call__(self, E, L):
+        """f(E, L): cluster part g h evaluated in the cluster-only potential, plus the Bahcall-Wolf cusp if there is a black hole."""
         E = np.asarray(E, float)
         Eb, Lb = np.broadcast_arrays(E, np.asarray(L, float))
         out = np.zeros(Eb.shape)
@@ -111,6 +112,7 @@ class Mode1Model:
         return _mom.moments(self.df, self.pot, r, **kw)
 
     def project(self, R, nr=300):
+        """Projected density and velocity dispersions at projected radii R (model units); nr radii in the line-of-sight integral."""
         rg = np.geomspace(max(self.r[1], 1e-4 * self.r_t), self.r_t * 0.999, nr)
         m = self.moments(rg)
         return _proj.project(rg, m["rho"], m["rho_sr2"], m["beta"], R)
@@ -236,6 +238,13 @@ def _nested_excess(rho_star, r_t, M_bh, dm, cusp_norm, r_cut_fac, r_infl, join_f
     return rho_x
 
 
+def _sigma0_sq(rho_star, pot, r_t):
+    """Central 1D velocity dispersion squared of the isotropic model without the BH (Jeans)."""
+    r = np.geomspace(pot.r[0] * 10, r_t * (1 - 1e-9), 4000)
+    rho = rho_star(r)
+    return float(np.trapezoid(rho * pot.mass(r) / r, np.log(r)) / rho[0])
+
+
 def _bw_cusp(rho_star, r_t, r_infl, cusp_norm, q=4.0):
     """Bahcall-Wolf cusp on the fixed density (Binney §8.2, eq. 8.38b with the 8.40
     normalisation: rho_0 = rho_* at r_0 = r_infl), applied as a factor on rho_*:
@@ -254,12 +263,18 @@ def _bw_cusp(rho_star, r_t, r_infl, cusp_norm, q=4.0):
 
 
 def build_mode1(rho_star, r_t, ra=np.inf, alpha=0.0, M_bh=0.0, rho_dm=None, bh_mode="bw",
-                cusp_norm=1.0, r_cut_fac=3.0, join_fac=5.0, N=160, rmin=1e-6, rmax=1e4, n=6000):
+                cusp_norm=1.0, r_cut_fac=3.0, join_fac=5.0, join_k=None, N=160, rmin=1e-6, rmax=1e4, n=6000):
     """Fixed-density model. rho_star: callable, zero for r >= r_t. ra = inf -> isotropic.
     M_bh: black-hole mass (model units). rho_dm: callable dark-matter density (or None).
 
-    bh_mode = "bw" (default): rho_* plus a Bahcall-Wolf cusp inside r_infl (_bw_cusp; Binney
-        eq. 8.38b, 8.40, amplitude x cusp_norm), f1 inverted in Phi[rho_* + cusp + rho_DM] - M_bh/r.
+    bh_mode = "bw" (default): rho_* plus a Bahcall-Wolf cusp (_bw_cusp, q = 2) that joins rho_* at
+        r_join = k G M_bh / sigma0^2 (amplitude x cusp_norm), f1 inverted in
+        Phi[rho_* + cusp + rho_DM] - M_bh/r. r_infl = G M_bh / sigma0^2 is where the BH's gravity takes
+        over; k >= 1 is the smallest value (steps of 2^(1/4), up to 8) for which the isotropic f1 is
+        nowhere negative, unless join_k is given. Cusp mass ~0.03-1 M_bh.
+    bh_mode = "bw_2m" (the "bw" of 2026-12-08 to 12-14, kept to reproduce old numbers): joins at
+        M_*(<r) = 2 M_bh with q = 4. In a cored cluster that radius is many times G M_bh / sigma0^2: the cusp
+        held ~3.4 M_bh, raised the central surface density several-fold and LOWERED the central dispersion.
         Some cusp is compulsory: an isotropic f >= 0 around a point mass needs rho to rise at least
         as r^(-1/2) (Tremaine et al. 1994); the relaxed form is the BW r^(-7/4) cusp. Its excess
         mass is a few M_bh, and rho = rho_* outside ~r_infl, as the brief requires.
@@ -277,6 +292,12 @@ def build_mode1(rho_star, r_t, ra=np.inf, alpha=0.0, M_bh=0.0, rho_dm=None, bh_m
         cusp_norm scaling eq. (8.40) at r_infl and r_cut = r_cut_fac r_infl. Changes the outer
         density (it pulls the cluster inwards) and is kept for comparison.
     """
+    if bh_mode == "bw" and M_bh > 0 and join_k is None:
+        for join_k in 2.0 ** (np.arange(13) / 4):
+            Mk = build_mode1(rho_star, r_t, M_bh=M_bh, rho_dm=rho_dm, cusp_norm=cusp_norm, join_k=float(join_k),
+                             rmin=rmin, rmax=rmax, n=n)
+            if Mk.g_neg >= -1e-6:
+                break
     zero = lambda r: np.zeros_like(np.asarray(r, float))
     dm = rho_dm if rho_dm is not None else zero
     M = Mode1Model()
@@ -291,11 +312,15 @@ def build_mode1(rho_star, r_t, ra=np.inf, alpha=0.0, M_bh=0.0, rho_dm=None, bh_m
         rr = np.geomspace(rmin * 10, r_t, 4000)
         M.r_infl = float(np.interp(2 * M_bh, pot_star.mass(rr), rr))   # M_*(<r_infl) = 2 M_bh
         if bh_mode == "bw":
+            M.r_infl = M_bh / _sigma0_sq(rho_star, pot_star, r_t)
+            M.join_k, M.r_join = float(join_k), float(join_k) * M.r_infl
+            cusp = _bw_cusp(rho_star, r_t, M.r_join, cusp_norm, q=2.0)
+        elif bh_mode == "bw_2m":
             cusp = _bw_cusp(rho_star, r_t, M.r_infl, cusp_norm)
         elif bh_mode == "fixed_rho":
             cusp = _nested_excess(rho_star, r_t, M_bh, dm, cusp_norm, r_cut_fac, M.r_infl,
                                   join_fac, rmin, rmax, n, N)
-    target = (lambda r: rho_star(r) + cusp(r)) if M_bh > 0 and bh_mode in ("fixed_rho", "bw") else rho_star
+    target = (lambda r: rho_star(r) + cusp(r)) if M_bh > 0 and bh_mode in ("fixed_rho", "bw", "bw_2m") else rho_star
     target_safe = rho_star_safe(target, r_t)
     tot = lambda r: rho_star_safe(rho_star, r_t, zero_out=True)(r) + cusp(r) + dm(r)
     pot_cl = SphericalPotential.from_density(tot, rmin=rmin, rmax=rmax, n=n)
@@ -303,7 +328,7 @@ def build_mode1(rho_star, r_t, ra=np.inf, alpha=0.0, M_bh=0.0, rho_dm=None, bh_m
     rr_ = np.exp(lr)
     M.M_cusp = float(np.trapezoid(4 * np.pi * rr_ ** 3 * cusp(rr_), lr))    # stellar excess over rho_*
     M.M_dm_rt = float(pot_cl.mass(r_t) - pot_star.mass(r_t)) - M.M_cusp
-    if M_bh > 0 and bh_mode in ("fixed_rho", "bw"):
+    if M_bh > 0 and bh_mode in ("fixed_rho", "bw", "bw_2m"):
         pot = SphericalPotential.from_density(tot, extra_mass=lambda r: M_bh * np.ones_like(r),
                                               rmin=rmin, rmax=rmax, n=n)
     else:

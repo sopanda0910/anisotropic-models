@@ -686,11 +686,11 @@ of sight. It is the DF integrated along the line of sight:
   E = |v|²/2 + Φ(√(R² + z²)),   L² = (R² + z²) v_T² + (z v_R − R v_z)²,           (T.35)
 
 (for a star at sky position (R, 0) and depth z; L follows from L = r × v). We tabulate it on a
-regular 3D velocity grid (33 cells per axis, spanning ± the local escape speed) at ~36 radii.
+regular 3D velocity grid (50 cells per axis, spanning ± the local escape speed) at 120 radii.
 Summing over v_z gives the proper-motion distribution, summing over (v_R, v_T) gives the
 line-of-sight distribution, and the normalisation Σ(R) is the projected density. Check: the
 second moments of the tables reproduce the existing projection code (`gcdf/project.py`) to
-≤7×10⁻⁴ for King, Michie and tangential Cuddeford–Louis models; a table takes ~0.3–1.3 s.
+≤7×10⁻⁴ for King, Michie and tangential Cuddeford–Louis models (checked on 36-radius tables).
 
 **Step 2: one star.** A star at R_i with measured velocity u_i (mas/yr or km/s) and error
 covariance C_i is either a cluster member or a field star:
@@ -726,8 +726,10 @@ Treating the stars as a Poisson process with intensity N Σ̂(R) c(R) (cluster) 
 with Σ̂ the model's normalised surface density, N and n the cluster and field numbers (both
 maximised exactly at each evaluation), and c(R) the astrometric completeness: the fraction of
 all Gaia sources with G < 19 at radius R that pass the quality cuts. The parallax cut is not
-part of c, because it removes foreground field stars, not members; that only rescales n. Only
-radii where c ≥ 0.5 are used (detection itself fails in crowded cores, which c cannot see);
+part of c, because it removes foreground field stars, not members; that only rescales n. The
+integrals cover only the area that was searched: they stop at the edge of the Gaia download (60′ for
+M4) even if r_t is larger. When
+the stars are split by mass (§14.4), each group has its own c(R | magnitude). Only
 HST covers the centre.
 
 **Step 4: fitting.** The model shape (W₀, anisotropy, …) fixes the tables. For each shape, the
@@ -737,11 +739,53 @@ L-BFGS-B; the membership fractions or counts are maximised exactly inside every 
 the catalogue prior (σ at least 2%). Mock tests: catalogues drawn from a known model, with the
 real stars' positions and errors (`mock_like`, `mock_positions`).
 
+**Choices that the 2026-12-12 audit changed (code of 2026-12-13):**
+* *Table size.* 120 radii × 50 velocity cells. With 36 × 34, lnL moved by up to 20 between King
+  shapes when the table was refined, and lnL(r₀) had kinks wherever stars crossed a table radius.
+* *Stars in both Gaia and HST.* Their Gaia entry is kept and the HST one dropped. Dropping the
+  Gaia entry left a hole in the counts that c(R) does not contain (M4: 23% of the stars at
+  2–2.5′ missing; NGC 288: 75% at 1–1.5′), which (T.37) read as a real dip in the density.
+* *LOS cells.* The LOS cluster fraction η is fitted in six radial cells, the last holding the
+  outer 1% of the stars. With one cell, a single star at 57.8′ acted as a hard lower limit on
+  r_t (a step of ~10 in lnL).
+* *Optimiser.* Three starting points, because the M4 fits have two families of optima
+  (s_HST ≈ 0.4 and ≈ 2), analytic gradients (below), and
+  bounds stop runaway scales. The lnL difference between the two best runs is saved as
+  `start_spread`.
+
+These change lnL, so fits made before 2026-12-13 (the M4 King grid, NGC 288) are provisional and
+cannot be compared with new ones.
+
+**Speed (`gcdf/fastlike.py`, 2026-12-13).** One evaluation used to take 6.7 s for M4 (46,000 stars ×
+2 table radii × 2,500 cells), and a gradient by finite differences about 15 of them. Now the value
+and the full gradient together take 0.02–0.08 s, with the same result (lnL equal to 10⁻⁹):
+* *Local sums.* The Gaussian is written as N(δ_R; a) N(δ_T | δ_R), and only the cells within 10σ of the
+  star are summed. Most field stars are far from the cluster's motion and need no sum at all.
+* *Recurrence.* Along a table row the cells are equally spaced, so each exponential follows from the
+  last by two multiplications.
+* *Analytic gradient.* With w = M N(δ; S) the weight of a cell at μ = v/k, every derivative needs only
+  Σw, Σwδ and Σwδδᵀ:
+
+    ∂p/∂ln k = −Σ w μᵀS⁻¹δ − (Δ²/12k²) Σ w (|S⁻¹δ|² − tr S⁻¹),
+    ∂p/∂ln s = Σ w (δᵀS⁻¹ s²C S⁻¹δ − tr S⁻¹s²C),                                           (T.44)
+
+  with ∂/∂ln d = −∂/∂ln v₀ = ∂/∂ln k for proper motions, and ∂/∂ln r₀ from the interpolation in
+  ln R. The membership fractions and counts are at their maximum, so they add nothing (envelope
+  theorem).
+* *Table symmetry.* Without rotation the velocity distribution is even in each component, so one
+  octant is computed and mirrored (42 s → 5 s per table).
+* *Tried and rejected:* describing each table by a few zero-centred Gaussians. It changed the lnL
+  difference between two King shapes by 23–630 (3 to 34 Gaussians, weights of either sign),
+  because a lowered distribution is flatter than a Gaussian and ends sharply at the escape speed.
+
+The slow NumPy version is kept as the reference (`BACKEND = "numpy"`); `tests/validate_fastlike.py`
+compares the two.
+
 **Known limitations (to be lifted):**
 * Spherical, non-rotating models only. An inclined rotator's distribution depends on position
   angle as well as R; tables over (R, PA) are the planned extension.
-* One tracer mass per dataset. Multi-mass models will use each star's own mass from its
-  magnitude.
+* One tracer mass per dataset in single-mass models. The multi-mass version (§14.4) uses each
+  star's own mass from its magnitude.
 * Stars beyond the model's tidal radius can only be field stars. Real escapers (THEORY §16,
   docs/GAIA_QUALITATIVE.md) will therefore pull r_t outwards until an escaper term is added;
   for now fits use R < 0.5 r_t (catalogue).
@@ -807,7 +851,8 @@ at its own mean stellar mass, moving in the *total* potential.
   m_WD = 0.109 m_i + 0.394 (Kalirai et al. 2008). Neutron stars are 1.4 M☉ with retention
   f_NS (default 0.05); black holes have retention f_BH (default 0). The slopes and retention
   fractions are fit parameters, since the present-day MF of an evolved cluster is flattened
-  by escapers. With the defaults, white dwarfs carry ≈ 32% of the mass.
+  by escapers. With the defaults, white dwarfs carry ≈ 36% of the mass. The lowest WD bin now
+  starts at 0.45 M☉: it started at 0.5, which lost the WDs of 0.45–0.5 M☉ (3–4% of the mass).
 * Tracer masses: the sample mean of m(M) = m_TO − 0.085(M − 4.0) below the turn-off, and m_TO
   above it. M is the absolute magnitude (F606W for HST, G for Gaia and LOS stars); extinction
   is neglected. For 47 Tuc: LOS giants 0.85, HST bright 0.78, Gaia 0.70, HST faint 0.63 M☉.
@@ -823,6 +868,35 @@ Against LIMEPY:
 * the Michie-anisotropic multi-mass model matches β_j(r).
 
 Also checked: heavier components are colder and more concentrated.
+
+### 14.4 Per-star multi-mass likelihood (implemented 2026-12-12; no fit run yet)
+
+Before this, §14 was used only for moments (the 47 Tuc check). In the per-star likelihood (§12.2):
+* **Mass per star.** Each star gets a mass from its apparent magnitude, corrected for distance
+  and extinction (M4: A_V ≈ 1.2–1.3, A_G ≈ 1.1), using m = m_TO above the turn-off and the
+  §14.2 linear relation below it. Gaia/HST tracers in M4 then span ≈ 0.6–0.85 M☉. This is a
+  placeholder for isochrone masses with a binary prior (as in the NGC 3201 study below).
+* **Mass groups.** The stars of each dataset are split by assigned mass into the tracer
+  components (MS bins 0.5–0.65, 0.65–0.75, 0.75–m_TO). Each group is scored against the VDF
+  table of its own component (`vdf_table(model.component(j))`), in the total potential.
+  The Gaia star-count term (T.37) uses that component's Σ_j(R), its own count integrals and
+  its own completeness, so the term conditions on magnitude: P(R | m) ∝ Σ_m(R) c(R | m).
+  The completeness must depend on m: in M4 at 2–3′, 51% of the faintest group pass the quality
+  cuts but 68% of the brightest. With one c(R) for all, that loss of faint stars in the core
+  would look like mass segregation.
+* **Comparing with single-mass models.** The single-mass fits must be split into the same
+  groups (`--split-mass`), so that both have the same number of free counts and fractions.
+* **Shape parameters.** W0, g, δ, and the MF slopes (a_low, a_high) and remnant retention.
+  Anisotropy goes in per component through `h_for`, with a CL or Michie radius scaled as
+  r_a,j = r_a μ_j^η.
+* **Why before CL on real data.** A single-mass CL model has to explain hotter faint stars and
+  a hot core through anisotropy alone. Segregation gives a physical cause for both. In the
+  NGC 3201 study, single-mass CL results looked unphysical, which is Binney's reason for
+  asking for this step.
+
+Comparison: a colleague's NGC 3201 analysis (github.com/Birdy-74/ngc3201-dynamics, branch
+multimass-selection) used four LIMEPY components (0.35, 0.65, 0.80, 0.95 M☉ remnants) and found
+δ ≈ 0.4–0.65 preferred over δ = 0 by ~16–24 in lnL, consistent with Dickson et al. (δ ≈ 0.46).
 
 ---
 
@@ -1146,7 +1220,11 @@ Bahcall–Wolf cusp f ∝ |E|^(1/4), ρ ∝ r^(−7/4), with ⟨v²⟩ = 1.09 GM
   as well adds stellar mass of 14 M_• (μ = 0.2%) to 30 M_• (μ = 5%). In the first M4 mock
   study this made the "BH" models 3–155% heavier than the truth, so their Δ ln L measured the
   extra mass, not the black hole. Kept only for comparison.
-* *Adopted (`bh_mode="bw"`, default).* The fixed density with a Bahcall–Wolf cusp, applied as
+* *Adopted 2026-12-14 (`bh_mode="bw"`, default).* As (T.40) below, but joining at r_join = k GM_•/σ₀² instead of r_infl, with exponent 2
+  instead of 4: ρ = ρ_* [1 + (c (r/r_join)^(−7/4))²]^(1/2). k ≥ 1 is the smallest value (steps of 2^¼) for which the isotropic f ≥ 0.
+  In a cored cluster M_*(<r) = 2M_• holds far outside GM_•/σ₀² (M4, 0.2–0.5%: 6–11 times), so the version below gave a cusp of ~3.4 M_• that
+  LOWERED the central dispersion. The cusp now holds 0.03–1 M_•. Numbers in the bullets below refer to the old version.
+* *Superseded (`bh_mode="bw_2m"`).* The fixed density with a Bahcall–Wolf cusp, applied as
   a factor on ρ_*:
 
   ρ(r) = ρ_*(r) [1 + (c (r/r_infl)^(−7/4))⁴]^(1/4),   M_*(<r_infl) = 2M_•.          (T.40)
@@ -1172,9 +1250,146 @@ Bahcall–Wolf cusp f ∝ |E|^(1/4), ρ ∝ r^(−7/4), with ⟨v²⟩ = 1.09 GM
   - radial anisotropy, which lowers σ_los but changes σ_T/σ_R.
 * So DM limits are quoted after escapers are modelled, with the anisotropy marginalised.
 
+**Caveat: the fixed density must be the mass density, not the star counts.** Equation (T.38) takes
+ρ_* as both the tracer and the mass. In a segregated cluster they differ: white dwarfs and
+neutron stars sink, low-mass stars move out. In our multi-mass models (W₀ = 4, g = 1.5) the
+fraction of the mass inside 0.25 r_h differs from the fraction of the visible tracers inside it
+by 0.3% (δ = 0.2) to 0.9% (δ = 0.5) of M_*, and by up to 5% inside r_h. Mass errors of that size
+are as large as the BH masses we want to exclude (0.2–1%). Binney makes the same warning for real
+clusters (Ch. 9, pp. 395–396: missing faint core stars, dark remnants). So BH and DM limits from a
+single-mass ρ_* are only indicative; the quoted limits need ρ_* and Φ from a multi-mass base.
+
+**Caveat on the first mock sensitivities.** They held the distance and all error scales at their
+true values and used one noise realisation, so they are too optimistic.
+`scripts/mock_wrong_f.py` now refits those nuisances by default.
+
 **Still to do.**
-* The cluster centre as free parameters in the likelihood (the brief's main worry for the
-  black hole).
-* Mock catalogues at DR4 quality made from a fixed-density model, fitted with deliberately
-  wrong (r_a, α, M_•, M_DM), to map which signatures reveal a wrong f.
+* The cluster centre as free parameters (the brief's main worry for the black hole): in the
+  likelihood (`--centre`), not yet used in a limit.
+* Rerun the mocks at DR4 quality (a first study is done for M4) with free nuisances and several
+  noise realisations, to map which signatures reveal a wrong (r_a, α, M_•, M_DM).
 * Escapers in fixed-density form: an E > E_max tail like SPES.
+
+---
+
+## 18. Confidence intervals and classes of acceptable models (`gcdf/confidence.py`)
+
+Binney's request: find the *classes* of models that are most likely, with confidence intervals
+on their parameters, not just the single best fit. There are two kinds of parameter.
+
+### 18.1 Continuous parameters: sandwich covariance
+
+θ = (r0, v0, d, error scales, dv_los, centre dx, dy, …) at a fixed model shape. With per-star
+log-likelihoods ℓ_i(θ) and total ℓ = Σ ℓ_i:
+
+  H = −∂²ℓ/∂θ∂θᵀ,   J = Σ_i g_i g_iᵀ  with  g_i = ∂ℓ_i/∂θ,   Cov(θ̂) = H⁻¹ J H⁻¹.      (T.41)
+
+* If the model were exactly true, H = J in expectation and (T.41) reduces to the Fisher
+  ellipsoid H⁻¹. This is the colleague's "local ellipsoid" (built from J), with
+  Δχ² = 15.51 for 95% in 8 dimensions.
+* Our residuals (§12.2, PLAN 2026-12-10) show the model is not exactly true. Then J ≠ H, and only
+  the sandwich form stays a valid large-N covariance (Huber 1967; White 1982).
+* Per-star scores for the positional term: the global −N G − n H term (T.37) has no per-star
+  split. It is shared equally among the stars of that set when forming g_i. It cancels from
+  H, which is computed from the total.
+* Steps: finite differences of the per-star ℓ_i at the optimum, using the `per_star` output of
+  `loglike`; profile-likelihood checks along the principal axes to test whether the surface
+  really is quadratic.
+* **Priors.** A Gaussian prior is an outside measurement with its own scatter. It therefore adds
+  1/sd² to J as well as to H (in the coordinate used). Leaving it out of J gave s_HST an
+  error of 0.02–0.04 when the prior itself had sd 0.1 and the data alone allowed 0.2–0.5.
+* **Quoted error.** In nine M4-like mocks (36–120 table radii) H⁻¹ was too small for r₀ by a
+  factor 2–4, because lnL(r₀) is not exactly quadratic, while J⁻¹ came within a factor 2. Until
+  mocks show that a smaller error is safe, the code quotes the largest of the three
+  (`se` = max of H⁻¹, sandwich, J⁻¹). In 12 further mocks (`scripts/check_fit_errors.py`,
+  2026-12-13) the pulls (fit − truth)/se had sd 1.0–1.25 for r₀, v₀, d, s_LOS and the LOS zero point, each
+  known to ±21%: consistent with 1, perhaps up to 25% too small. H⁻¹ alone gave r₀ ± 0.17 against a
+  scatter of 0.29.
+
+### 18.2 Discrete model shapes: paired per-star comparison
+
+Shapes (W0, g, δ, anisotropy, M_•, M_DM, …) are compared at their own best θ. For models A and B:
+
+  d_i = ℓ_i(A) − ℓ_i(B),   ΔlnL = Σ d_i,   SE(ΔlnL) = √(N var(d_i))                       (T.42)
+
+(the Vuong 1989 test for non-nested, possibly misspecified models).
+* With N ~ 5×10⁴ stars, a naive Wilks cut (Δ2lnL < 3.84) rejects almost every alternative,
+  including differences caused purely by model imperfections that would change sign in
+  another sample. (T.42) measures how much ΔlnL would scatter between samples.
+* **From SE to σ.** Let Δ be the offset of a shape parameter from its best value. Near the best,
+  ΔlnL = ½HΔ² and SE = √J Δ, while the sandwich error of the parameter is √J/H. So the offset in
+  units of its own error is
+
+    n_σ = Δ H/√J = 2 ΔlnL / SE(ΔlnL).                                                        (T.43)
+
+  A shape 2σ away has ΔlnL = 1 SE, not 2 SE. (If the model is exact, H = J and this is the usual
+  ΔlnL = n_σ²/2.)
+* **Class of most likely models:** every shape with 2ΔlnL/SE below the chosen level. For one
+  shape parameter at 2σ this means ΔlnL < 1 SE. For a joint region in n_shape parameters the
+  level is the square root of the χ² quantile (2.49, 2.83, 3.12 for 2, 3, 4 parameters at 95.45%).
+  With several parameters (T.43) can only understate the distance (Cauchy–Schwarz), so the
+  class errs on the large side. The rule first written here, ΔlnL < 2 SE, was a 4σ class. In a
+  one-parameter test it covered the truth 100% of the time; ΔlnL < 1 SE covered it 95.4%.
+* Report the parameter range spanned by the class, for example the range of W0, δ and r_a, and
+  the largest M_• in the class as the BH upper limit. The grid must be finer than the class,
+  because the deficit is measured from the best grid point.
+* **Unrelated families** (for example SPES against multi-mass): (T.43) does not apply, because one
+  shape is not a small step from the other. There ΔlnL/SE is Vuong's z, and z < 1.645 only says
+  that the data do not prefer one significantly. No parameter range follows from it.
+* **Limits at a boundary** (M_• ≥ 0). The one-sided 95% limit is 1.645σ, that is ΔlnL = 0.82 SE,
+  which becomes the usual Δ2lnL = 2.71 when H = J. We report both and calibrate them on mocks.
+
+### 18.3 Calibration
+
+Coverage is checked on mock catalogues drawn from the best model with the real positions,
+errors and selection (as in `scripts/mock_wrong_f.py`): for each mock, refit and see whether
+the class contains the truth. The colleague did this for NGC 3201 (about 96.5% coverage of a
+nominal 95% set over 7,200 tests). It is expensive, so it comes after the shape grids.
+
+## 19. Free-form f(E, L) at fixed potential (`gcdf/freeform.py`)
+
+  f(E, L) = f₀(E) Σ_jk w_jk B_j(ln r_c(E)) C_k(L/L_c(E)),   w_jk > 0.                 (T.44)
+
+* f₀ is the isotropic DF of the reference density in the chosen potential; B, C are linear hats (12 × 5). Equal weights give f₀.
+* Penalties: second differences of ln w along E, first differences along L/L_c (towards isotropy), strengths from 5-fold cross-validation.
+  Star counts fix the surface density beyond ~2′; inside, a 5% prior ties it to the reference (HST positions are not used).
+* Φ, r₀, v₀, d and the error scales are fixed in a fit and scanned outside. The density of f is NOT forced to generate Φ.
+* What it can decide: whether ANY f(E, L) in the given potential fits. What it cannot: which potential is right, unless Φ is scanned.
+* Stars beyond the escape speed of Φ cannot be members whatever the weights.
+
+## 20. Smooth transition from bound to unbound stars (`gcdf/escapers.py`)
+
+With ε = Φ(r_crit) − E (σ = 1), P(g, ε) the regularised incomplete gamma function:
+
+  f(ε) = A { e^ε P(g, ε) θ(ε) + q t(ε) },  t = 1 + ε/η² (ε > 0),  t = e^{ε/η²} (−E_cut < ε < 0).     (T.45)
+
+* f and df/dε are continuous at ε = 0 for g > 1. g = 2, q = 1 − B is SPES (Claydon+2019); q = 0 is the King family (g = 1 King, g = 2 Wilson).
+* f depends on E only, so it is an equilibrium by Jeans' theorem; no H-theorem is needed. The approximation is steadiness: unbound stars leave, and
+  (T.45) assumes they are replaced at the same rate. Acceptable just above ε = 0 (slow escape), poor for fast stars and for tidal tails.
+* E_cut = Φ(3 r_crit) − Φ(r_crit) keeps the mass finite. ρ depends on ψ only, so Poisson is an ODE with a tabulated ρ(ψ).
+* In the free-form model (T.44) q t(ε) is one extra, isotropic, unsmoothed component; the tiles describe the bound stars.
+* Fitted without the tail, a cluster that has escapers returns a low W0, a high g and an edge 2–3 times too far out (mocks, PLAN 2026-12-14).
+* **Uneven background.** The field term of (T.37) becomes n h(x, y) p_f(u), ln h a polynomial in position fitted to stars that cannot be members
+  (> 3 mas/yr from the cluster), normalised to ∫ c h dA = ∫ c dA, then held fixed. It assumes that field stars with cluster-like motions are
+  distributed like the faster ones.
+
+## 21. Central dark mass of any size, stellar density fixed (`gcdf/darkcore.py`)
+
+  Φ(r) = Φ_*(r) − Σ_k μ_k M_* / √(r² + a_k²),      a = 0: black hole.                          (T.46)
+
+* ρ of the bound stars is held fixed; the reference f₀ is its Eddington inversion in Φ. The tiles (T.44) and the escaper tail (T.45) act on top.
+* A flat core around a compact mass needs f < 0. A black hole gets a Bahcall–Wolf cusp (joined at k GM/σ₀², its mass included). In every case f₀ is
+  made non-decreasing in binding energy, which adds a weak cusp. This raises the reference density only inside a few GM/σ₀².
+* v₀, d (prior) and the HST error scale (prior 1.1 ± 0.15) are profiled for every mass. If s_HST is held fixed, underestimated errors look like mass;
+  if it is free, part of a real central mass is hidden in it. The fake clusters measure how much.
+* ΔlnL against "no dark mass" has no χ² distribution here: μ ≥ 0 is a boundary and a is undefined at μ = 0. Use the fake-cluster distribution.
+
+## 22. How results are stated (from 2026-12-14)
+
+* **Test:** p = (1 + k)/(1 + n), with k of n fake clusters, drawn from the fitted null model and refitted in full, at or above the observed statistic.
+  If k = 0 the statement is p < 1/(n + 1); no Gaussian sigma is inferred from it.
+* **Estimate:** raw value corrected by the mean offset in mocks, error = mock scatter × √(1 + 1/n) × Student t. The curvature error alone is not quoted.
+* **Goodness of fit:** compared with refitted mocks, not with χ² tables (fitted tiles absorb degrees of freedom; correct models give a count χ² of 5–23).
+* **Limits:** with measured coverage. **Pass rates:** with the Clopper–Pearson limit (5 of 5 only shows > 55%).
+* **Several tests:** Holm. **Pre-set or looked at afterwards** is always said. M4 suggested these models, so M4 cannot confirm them independently.
+* All errors are conditional on the error model of the proper motions, a spherical non-rotating steady cluster and one stellar population.

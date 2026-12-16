@@ -1,0 +1,3 @@
+bh 15000: gain 16.9 (SE 6.8) at mu 0.01 a 0.0' | extended 11.8 [0.02, 0.25] BH 16.9 0.01 | BH 95% limit 0.0160 | s_hst 1.30->1.04 v0 4.91->4.83 d 1.798->1.792 | count chi2 12->12 | 323 fits 85+860 s
+bh 15001: gain 8.4 (SE 3.3) at mu 0.01 a 0.0' | extended 7.6 [0.01, 0.25] BH 8.4 0.01 | BH 95% limit 0.0128 | s_hst 1.25->1.07 v0 4.88->4.83 d 1.782->1.785 | count chi2 13->12 | 285 fits 58+891 s
+bh 15002: gain 6.6 (SE 2.4) at mu 0.01 a 0.25' | extended 6.6 [0.01, 0.25] BH 5.5 0.01 | BH 95% limit 0.0106 | s_hst 1.22->1.09 v0 4.96->4.91 d 1.806->1.807 | count chi2 24->23 | 285 fits 77+981 s

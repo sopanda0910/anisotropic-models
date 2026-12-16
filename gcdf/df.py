@@ -38,6 +38,7 @@ class DF:
         self.eps_break = getattr(f1, "eps_break", None)
 
     def __call__(self, E, L):
+        """f(E, L) = f1(E) h(E, L), zero at and above the edge energy E_max."""
         E = np.asarray(E, float)
         Eb, Lb = np.broadcast_arrays(E, np.asarray(L, float))
         out = np.zeros(Eb.shape)
@@ -54,6 +55,7 @@ class DF_OM:
         self.f1, self.ra, self.E_max, self.name = f1, ra, E_max, name
 
     def __call__(self, E, L):
+        """f(Q) with Q = E + L^2 / (2 ra^2), zero for Q >= E_max."""
         Q = np.asarray(E, float) + np.asarray(L, float) ** 2 / (2 * self.ra**2)
         out = np.zeros(np.shape(Q))
         ok = Q < self.E_max
@@ -142,6 +144,7 @@ def h_michie(ra):
 
 
 def _as_fn(a):
+    """Return a function of eps: `a` itself if callable, otherwise the constant a."""
     if callable(a):
         return a
     a0 = float(a)

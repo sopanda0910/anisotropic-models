@@ -62,13 +62,13 @@ PASS	F7 h(c) A0=-0.12: central isotropy |beta(r->0)|	1.320e-04	0.01
 PASS	F7 h(c) A0=-0.12: positivity (min f >= 0)	1.000e-16	1e-12
 PASS	F12 h(c) A0=-0.12: Jeans equation, median rel. residual	2.198e-04	0.003
 PASS	F12 h(c) A0=-0.12: Jeans equation, max rel. residual	1.246e-02	0.03
-INFO	F7 King (isotropic)             r_t=33.7 r_h=3.92 beta(rh)=-0.00 beta in [-0.00,-0.00] xi=1.00 (0s)	nan	nan
-INFO	F7 Michie ra=15 r0              r_t=38 r_h=3.96 beta(rh)=+0.04 beta in [+0.00,+0.15] xi=1.03 (0s)	nan	nan
-INFO	F7 b(E)-CL radial               r_t=62.8 r_h=3.48 beta(rh)=+0.06 beta in [+0.00,+0.54] xi=1.07 (1s)	nan	nan
-INFO	F7 b(E)-CL radial->tangential   r_t=36.3 r_h=8.18 beta(rh)=+0.03 beta in [-0.59,+0.13] xi=1.00 (1s)	nan	nan
-INFO	F7 b(E)-CL tangential           r_t=21.8 r_h=4.47 beta(rh)=-0.14 beta in [-0.48,-0.00] xi=0.90 (1s)	nan	nan
-INFO	F7 h(c) A0=+0.3                 r_t=34.6 r_h=4.37 beta(rh)=+0.27 beta in [+0.00,+0.42] xi=1.33 (10s)	nan	nan
-INFO	F7 h(c) A0=-0.12                r_t=33.4 r_h=3.75 beta(rh)=-0.13 beta in [-0.40,-0.00] xi=0.89 (10s)	nan	nan
+INFO	F7 King (isotropic)             r_t=33.7 r_h=3.92 beta(rh)=-0.00 beta in [-0.00,-0.00] xi=1.00 (1s)	nan	nan
+INFO	F7 Michie ra=15 r0              r_t=38 r_h=3.96 beta(rh)=+0.04 beta in [+0.00,+0.15] xi=1.03 (1s)	nan	nan
+INFO	F7 b(E)-CL radial               r_t=62.8 r_h=3.48 beta(rh)=+0.06 beta in [+0.00,+0.54] xi=1.07 (2s)	nan	nan
+INFO	F7 b(E)-CL radial->tangential   r_t=36.3 r_h=8.18 beta(rh)=+0.03 beta in [-0.59,+0.13] xi=1.00 (2s)	nan	nan
+INFO	F7 b(E)-CL tangential           r_t=21.8 r_h=4.47 beta(rh)=-0.14 beta in [-0.48,-0.00] xi=0.90 (2s)	nan	nan
+INFO	F7 h(c) A0=+0.3                 r_t=34.6 r_h=4.37 beta(rh)=+0.27 beta in [+0.00,+0.42] xi=1.33 (17s)	nan	nan
+INFO	F7 h(c) A0=-0.12                r_t=33.4 r_h=3.75 beta(rh)=-0.13 beta in [-0.40,-0.00] xi=0.89 (13s)	nan	nan
 INFO	F8 h(c) A0=+0.3: potential iterations r_t = [33.7089, 34.4569, 34.6578, 34.6477, 34.6476]	nan	nan
 PASS	F8 h(c): structure nearly unchanged vs isotropic King (r_t)	2.785e-02	0.05
 PASS	F9 rotation mode=direction, kappa=0.6: <v_phi> vs brute-force 3D	1.058e-04	0.002
@@ -93,11 +93,11 @@ PASS	F13 W0=9, ra=25 r0: beta(r) ours vs LIMEPY	1.998e-07	0.01
 PASS	F13 W0=7 critical r_a: ours 4.7802 vs LIMEPY 4.7802 r0 (= 4.045 b)	0.000e+00	0.002
 PASS	F14 BH: mu=1e-6 -> King limit (r_t)	8.270e-06	0.001
 PASS	F14 BH mu=0.001: fixed point M_bh/M_* = mu	4.163e-05	0.001
-INFO	F14 BH mu=0.001: M_bh=0.01797, r_infl=0.224 r0, r_t=33.98 (King 33.71), r_h=4 (4s)	nan	nan
+INFO	F14 BH mu=0.001: M_bh=0.01797, r_infl=0.224 r0, r_t=33.98 (King 33.71), r_h=4 (13s)	nan	nan
 PASS	F14 BH mu=0.003: fixed point M_bh/M_* = mu	3.105e-07	0.001
-INFO	F14 BH mu=0.003: M_bh=0.05476, r_infl=0.323 r0, r_t=34.39 (King 33.71), r_h=4.18 (6s)	nan	nan
+INFO	F14 BH mu=0.003: M_bh=0.05476, r_infl=0.323 r0, r_t=34.39 (King 33.71), r_h=4.18 (14s)	nan	nan
 PASS	F14 BH mu=0.01: fixed point M_bh/M_* = mu	2.847e-07	0.001
-INFO	F14 BH mu=0.01: M_bh=0.1975, r_infl=0.554 r0, r_t=35.06 (King 33.71), r_h=4.98 (8s)	nan	nan
+INFO	F14 BH mu=0.01: M_bh=0.1975, r_infl=0.554 r0, r_t=35.06 (King 33.71), r_h=4.98 (16s)	nan	nan
 PASS	F14 BH mu=0.01: Bahcall-Wolf slope -dln rho/dln r -> 7/4 at r ~ 1e-4.5 r_infl	9.643e-04	0.05
 PASS	F14 BH mu=0.01: sigma_r^2 r/M_bh -> 1/(1+gamma) = 4/11 (isotropic Kepler cusp)	5.107e-04	0.05
 PASS	F14 BH mu=0.01: Jeans equation incl. BH, median rel. residual	7.905e-04	0.003

@@ -1,0 +1,27 @@
+HST error scale from 460 stars in both catalogues: 1.057 +- 0.058, upper 95% 1.148; Gaia scale there 2.01
+s_hst fixed 1.06: gain per star-by-star fit 29.6 at [[0.02, 0.25]]; v0 4.81->4.69 d 1.809->1.805 (45 s)
+     best at each size (arcmin): {0.0: (0.02, 27.9), 0.25: (0.02, 29.6), 0.5: (0.04, 27.2), 1.0: (0.04, 26.4)}
+s_hst fixed 1.15: gain per star-by-star fit 27.2 at [[0.02, 0.25]]; v0 4.81->4.69 d 1.810->1.806 (85 s)
+     best at each size (arcmin): {0.0: (0.02, 24.4), 0.25: (0.02, 27.2), 0.5: (0.02, 24.5), 1.0: (0.04, 23.9)}
+measured no mass fraction of field stars {'hst': 0.001, 'gaia': 0.7066, 'los': 0.0051} converged True
+self-test, chi2 / cells on data drawn from the model: {'hst': '101 +- 2 / 102', 'gaia': '127 +- 2 / 136', 'los': '28 +- 1 / 30'}
+measured mass fraction of field stars {'hst': 0.001, 'gaia': 0.7062, 'los': 0.0051} converged True
+[measured] 6 speeds x 3 directions: hst chi2 125 -> 101 / 102 (p 0.063 -> 0.517) gain 11.4 | gaia chi2 194 -> 178 / 136 (p 0.001 -> 0.009) gain 7.8 | los chi2 39 -> 39 / 30 (p 0.135 -> 0.133) gain -0.0 | total gain 19.2
+     gain by ring: {'hst': [4.8, 2.4, 1.6, 0.5, 1.0, 1.1], 'gaia': [3.4, 1.8, 1.7, -0.3, 0.4, 0.2, 0.5, 0.1], 'los': [0.2, -0.2, -0.3, -0.1, 0.1, 0.3]}
+     chi2 by ring, no mass / mass: {'hst': ['27/17', '21/15', '19/15', '21/20', '19/17', '19/17'], 'gaia': ['27/20', '17/13', '17/13', '8/9', '25/24', '11/11', '25/24', '65/65'], 'los': ['4/4', '5/5', '5/6', '5/5', '12/12', '8/7']}
+[measured] 4 speeds x 1 directions: hst chi2 38 -> 18 / 18 (p 0.004 -> 0.437) gain 9.5 | gaia chi2 36 -> 30 / 24 (p 0.052 -> 0.197) gain 3.3 | los chi2 24 -> 24 / 18 (p 0.168 -> 0.172) gain 0.1 | total gain 12.9
+[measured] 8 speeds x 1 directions: hst chi2 80 -> 52 / 42 (p 0.000 -> 0.144) gain 13.0 | gaia chi2 99 -> 85 / 56 (p 0.000 -> 0.007) gain 6.9 | los chi2 42 -> 41 / 42 (p 0.469 -> 0.504) gain 0.4 | total gain 20.3
+     gain by ring: {'hst': [5.8, 3.1, 1.2, 0.6, 1.0, 1.3], 'gaia': [2.5, 3.5, 0.9, -0.3, 0.1, 0.3, -0.1, 0.2], 'los': [0.3, -0.1, -0.3, -0.0, 0.1, 0.3]}
+     chi2 by ring, no mass / mass: {'hst': ['18/5', '24/17', '8/5', '11/9', '9/7', '12/9'], 'gaia': ['20/15', '16/9', '9/8', '4/5', '6/5', '8/8', '10/11', '26/25'], 'los': ['4/3', '5/5', '7/8', '6/6', '13/13', '7/6']}
+[measured] 12 speeds x 4 directions: hst chi2 324 -> 298 / 282 (p 0.045 -> 0.247) gain 12.9 | gaia chi2 502 -> 486 / 376 (p 0.000 -> 0.000) gain 7.9 | los chi2 69 -> 68 / 66 (p 0.392 -> 0.414) gain 0.3 | total gain 21.2
+upper 95% no mass fraction of field stars {'hst': 0.001, 'gaia': 0.7066, 'los': 0.0051} converged True
+upper 95% mass fraction of field stars {'hst': 0.001, 'gaia': 0.7062, 'los': 0.0051} converged True
+[upper 95%] 6 speeds x 3 directions: hst chi2 119 -> 98 / 102 (p 0.117 -> 0.594) gain 10.2 | gaia chi2 194 -> 181 / 136 (p 0.001 -> 0.006) gain 6.3 | los chi2 39 -> 39 / 30 (p 0.130 -> 0.126) gain -0.0 | total gain 16.4
+     gain by ring: {'hst': [4.2, 2.2, 1.6, 0.4, 0.9, 1.0], 'gaia': [3.9, 1.6, 1.3, -0.3, -0.3, 0.3, -0.2, 0.2], 'los': [0.1, -0.2, -0.3, -0.0, -0.0, 0.4]}
+     chi2 by ring, no mass / mass: {'hst': ['25/17', '20/15', '19/15', '20/20', '18/16', '17/16'], 'gaia': ['26/19', '16/12', '16/14', '8/8', '26/26', '11/11', '26/27', '65/64'], 'los': ['4/4', '5/5', '5/6', '5/5', '12/12', '8/8']}
+[upper 95%] 4 speeds x 1 directions: hst chi2 35 -> 17 / 18 (p 0.010 -> 0.534) gain 8.7 | gaia chi2 36 -> 30 / 24 (p 0.054 -> 0.185) gain 3.0 | los chi2 23 -> 23 / 18 (p 0.205 -> 0.206) gain 0.0 | total gain 11.8
+[upper 95%] 8 speeds x 1 directions: hst chi2 77 -> 51 / 42 (p 0.001 -> 0.151) gain 11.9 | gaia chi2 95 -> 84 / 56 (p 0.001 -> 0.009) gain 5.3 | los chi2 42 -> 41 / 42 (p 0.483 -> 0.507) gain 0.3 | total gain 17.4
+     gain by ring: {'hst': [5.4, 3.0, 1.1, 0.3, 0.8, 1.1], 'gaia': [2.0, 2.7, 0.7, -0.1, -0.2, -0.0, 0.3, -0.1], 'los': [0.3, -0.2, -0.2, 0.1, -0.0, 0.3]}
+     chi2 by ring, no mass / mass: {'hst': ['16/4', '23/16', '7/5', '12/11', '9/8', '10/8'], 'gaia': ['19/15', '13/8', '9/7', '4/4', '7/7', '9/9', '11/10', '24/24'], 'los': ['4/4', '5/5', '6/7', '7/7', '13/13', '7/6']}
+[upper 95%] 12 speeds x 4 directions: hst chi2 315 -> 291 / 282 (p 0.084 -> 0.341) gain 12.1 | gaia chi2 503 -> 495 / 376 (p 0.000 -> 0.000) gain 4.7 | los chi2 68 -> 67 / 66 (p 0.406 -> 0.428) gain 0.4 | total gain 17.2
+done 263 s

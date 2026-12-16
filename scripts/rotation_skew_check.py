@@ -36,7 +36,8 @@ from scipy import optimize  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, ROOT); sys.path.insert(0, HERE)
+sys.path.insert(0, ROOT)
+sys.path.insert(0, HERE)
 warnings.filterwarnings("ignore")
 
 from gcdf.df import f1_lowered_isothermal, h_isotropic, h_michie, h_cuddeford_louis, alpha_step, DF  # noqa: E402
@@ -81,6 +82,7 @@ _KING = {}
 
 
 def king(W):
+    """(King model of central potential W, its projected half-mass radius), solved once and remembered."""
     if W not in _KING:
         m = solve_mode2(F1K, h_isotropic(), W)
         _KING[W] = (m, proj_rh(m))
@@ -92,6 +94,7 @@ def mk_tanh(lam, W=W0):
     m, rh = king(W)
 
     def build(kappa):
+        """Model with rotation amplitude kappa (at most 1)."""
         rot = RotatingDF(m.df, min(kappa, 1.0), L0=lam * rh)
         return m, rot, rot
     return build
@@ -100,6 +103,7 @@ def mk_tanh(lam, W=W0):
 def mk_rigid():
     """Family 2: rigid rotator f_King(eps + omega Lz) (existing gcdf.rotation)."""
     def build(om):
+        """Model rotating rigidly at angular speed om."""
         m = solve_mode2(F1K, h_rigid_rotator_king(om), W0)
         rot = rigid_rotator_king(m, om)
         return m, rot, rot.f_full
@@ -112,6 +116,7 @@ def mk_diff(lam):
     L1 = lam * rhK
 
     def build(umax):
+        """Model whose rotation term u(Lz) peaks at umax."""
         u = u_differential(2 * umax / L1, L1)
         m = solve_mode2(F1K, h_orientation_average(u, W0), W0)
         rot = differential_rotator_king(m, u)
@@ -122,6 +127,7 @@ def mk_diff(lam):
 def mk_rotframe(h0, shift_of_amp):
     """Family 4: rotating-frame f1(E_J) h0(E_J, L), E_J = E - u(E, L, Lz)."""
     def build(amp):
+        """Self-consistent model with rotation amplitude amp."""
         m, rot = solve_rotframe(F1K, h0, shift_of_amp(amp), W0)
         return m, rot, rot.f_full
     return build
@@ -132,14 +138,17 @@ def mk_twocomp(frac, mass_ratio, kind, lam_odd=0.01):
     ratio T_c/T_h = 1/mass_ratio via the multi-mass s_j^2 scaling, delta = 1/2).
     kind 'rigid': cold component f_King((eps + omega Lz)/s_c^2) (amp = omega);
     kind 'odd':   cold component f_King(eps/s_c^2) [1 + kappa tanh(Lz/L0)], L0 = lam_odd R_h (amp = kappa)."""
-    mj = np.array([1.0, mass_ratio]); Mj = np.array([1 - frac, frac])
+    mj = np.array([1.0, mass_ratio])
+    Mj = np.array([1 - frac, frac])
     _, rhK = king(W0)
     cache = {}
 
     def solve(om):
+        """Solve the two-component model; the odd kind does not change the density, so it is solved once."""
         key = round(om, 8) if kind == "rigid" else 0.0
         if key not in cache:
             def h_for(j, s2, mu, om=om):
+                """Angular-momentum factor of component j: the cold one (j = 1) rotates if the kind is rigid."""
                 if j == 1 and kind == "rigid":
                     hr = h_rigid_rotator_king(om / s2)
                     return lambda E, L: hr(np.asarray(E, float) / s2, L)
@@ -148,6 +157,7 @@ def mk_twocomp(frac, mass_ratio, kind, lam_odd=0.01):
         return cache[key]
 
     def build(amp):
+        """Two-component model with the cold component's rotation amplitude amp."""
         mm = solve(amp if kind == "rigid" else 0.0)
         hot, cold = mm.comp_dfs
         s2c = mm.s2j[1]
@@ -160,7 +170,8 @@ def mk_twocomp(frac, mass_ratio, kind, lam_odd=0.01):
                 fc = np.where((E < 0) & (E - om * np.asarray(Lz, float) < 0), cold.f1(EJ), 0.0)
                 return hot(E, L) + fc
         else:
-            kap = min(amp, 1.0); L0 = lam_odd * rhK
+            kap = min(amp, 1.0)
+            L0 = lam_odd * rhK
 
             def f_full(E, L, Lz):
                 return hot(E, L) + cold(E, L) * kap * np.tanh(np.asarray(Lz, float) / L0) + cold(E, L)
@@ -209,11 +220,17 @@ def specs():
 
 # ===================================================================== calibration
 def vt_curve(model, rot, rh, incl=CAL_INCL, R_rh=CAL_R):
+    """|<v_T>| / sigma_R of the model at the radii R_rh (in units of rh), seen at inclination incl."""
     sc = ShapeCurves(model, rot, incl, R=R_rh * rh)
     return np.abs(sc.vT) / sc.sig_R
 
 
 def calibrate(key, spec):
+    """Choose the rotation amplitude of one model so that it matches 47 Tuc's <v_T>/sigma_R.
+
+    "fixed": given; "linear": <v_T> is proportional to it (least squares, capped at 1); "log": bounded
+    search in its logarithm. Returns amplitude, model, rotation, full f, R_h and the resulting curve.
+    """
     fam, lab, build, kind, br = spec
     t = time.time()
     if kind == "fixed":
@@ -228,6 +245,7 @@ def calibrate(key, spec):
             amp = 1.0
     else:
         def cost(la):
+            """Squared distance from 47 Tuc's rotation curve at amplitude exp(la); 1000 if the model fails."""
             try:
                 m, rot, _ = build(np.exp(la))
                 if not m.truncated:
@@ -248,9 +266,11 @@ def calibrate(key, spec):
 
 # ===================================================================== measurement
 def _gc_fit(v):
+    """(h3, excess kurtosis) of the velocities v from a Gram-Charlier maximum-likelihood fit."""
     mu, sd = v.mean(), v.std()
 
     def nll(t):
+        """-ln L of mean, ln sigma, h3, h4."""
         if np.any(np.abs(t[2:]) > 0.6):
             return 1e30
         return -np.sum(_gc_logpdf(v, t[0], np.exp(t[1]), 0.0, t[2], t[3]))
@@ -260,10 +280,12 @@ def _gc_fit(v):
 
 
 def _gg_fit(v):
+    """Excess kurtosis of v from a generalized-Gaussian maximum-likelihood fit."""
     mu, sd = v.mean(), v.std()
     z = np.zeros_like(v)
 
     def nll(t):
+        """-ln L of mean, ln scale, ln shape exponent."""
         b = np.exp(t[2])
         if not 0.6 < b < 12:
             return 1e30
@@ -286,6 +308,12 @@ def _smooth_profiles(R, vR, vT):
 
 
 def measure(s, incl, rng, edges_rh=np.geomspace(0.5, 10.0, 12), fits=True):
+    """Observe the star sample s at inclination incl and measure it as the Gaia data were measured.
+
+    One row per ring (edges in units of the projected half-mass radius): <v_T>/sigma_R, sigma_T/sigma_R,
+    skewness, kurtosis and, with fits=True, the maximum-likelihood h3 and kurtosis. Skewness is signed
+    so that negative means a tail against the rotation.
+    """
     o = incline(s, incl)
     x, y = o["x"], o["y"]
     R = np.hypot(x, y)
@@ -330,6 +358,7 @@ def measure(s, incl, rng, edges_rh=np.geomspace(0.5, 10.0, 12), fits=True):
 
 
 def exact_curves(m, rot, rh, incl):
+    """The same profiles from the projected moments of the model: no sampling noise, for comparison."""
     R = np.geomspace(0.3, 12, 30) * rh
     R = R[R < 0.95 * m.r_t]
     sc = ShapeCurves(m, rot, incl, R=R, method="axisym")
@@ -339,6 +368,7 @@ def exact_curves(m, rot, rh, incl):
 
 
 def run(keys=None):
+    """Calibrate, sample and measure the models named in keys (default: all); one csv per model in runs/."""
     S = specs()
     keys = keys or list(S)
     for key in keys:
@@ -363,9 +393,13 @@ def run(keys=None):
             parts.append(d)
             ex.assign(key=key).to_csv(os.path.join(OUT, "runs", f"{key}_exact_i{inc:g}.csv"), index=False)
         df = pd.concat(parts, ignore_index=True)
-        df.insert(0, "key", key); df.insert(1, "family", fam); df.insert(2, "label", lab)
-        df["amp"] = amp; df["W0"] = 7.0 if key == "ref_W7" else W0
-        df["rt_rh"] = m.r_t / rh; df["acceptance"] = info["acceptance"]
+        df.insert(0, "key", key)
+        df.insert(1, "family", fam)
+        df.insert(2, "label", lab)
+        df["amp"] = amp
+        df["W0"] = 7.0 if key == "ref_W7" else W0
+        df["rt_rh"] = m.r_t / rh
+        df["acceptance"] = info["acceptance"]
         df.to_csv(fcsv, index=False)
         sel = df[(df.incl == 35) & (df.R_rh > 1.5) & (df.R_rh < 8)]
         print(f"   i=35, 1.5-8 R_h: vT/sR={sel.vT_sR.mean():.2f} sT/sR={sel.sT_sR.mean():.2f} h3T={sel.h3T.mean():+.3f} "
@@ -382,11 +416,13 @@ def validate():
     lines = []
 
     def log(s):
-        print(s, flush=True); lines.append(s)
+        print(s, flush=True)
+        lines.append(s)
     om = 0.08
     h_exact = h_rigid_rotator_king(om)
     h_tab = orientation_average_h(rotframe_full(F1K, h_isotropic(), shift_rigid(om)), F1K, W0)
-    E = -np.geomspace(1e-3, W0, 50)[:, None]; L = np.geomspace(1e-3, 60, 50)[None, :]
+    E = -np.geomspace(1e-3, W0, 50)[:, None]
+    L = np.geomspace(1e-3, 60, 50)[None, :]
     rel = np.abs(h_tab(E, L) / h_exact(E, L) - 1)
     log(f"V1 rotframe orientation average vs T.26 (omega={om}): max rel diff {rel.max():.2e}, median {np.median(rel):.2e}")
     from gcdf.axisym import moments_axisym
@@ -403,7 +439,8 @@ def validate():
         st = Rc / r
         vphi = (s["x"] * s["vy"] - s["y"] * s["vx"]) / Rc
         rh = proj_rh(m)
-        worst = 0.0; msg = []
+        worst = 0.0
+        msg = []
         for rr in (0.5, 1.0, 2.0, 4.0):
             for lo, hi in ((0.3, 0.4), (0.93, 0.97)):
                 sel = (r > rr * rh / 1.05) & (r < rr * rh * 1.05) & (st >= lo) & (st < hi)
@@ -441,6 +478,7 @@ def validate():
 
 # ===================================================================== figures
 def load_data():
+    """Gaia results of the four rotating clusters, signed and normalised like the model measurements."""
     rows = []
     for n, lab in (("NGC104", "47 Tuc"), ("NGC5139", "omega Cen"), ("NGC5904", "M5"), ("NGC6656", "M22")):
         d = pd.read_csv(os.path.join(ROOT, "figures", "gaia_qual", f"{n}_shape.csv"))
@@ -453,7 +491,16 @@ def load_data():
     return pd.concat(rows, ignore_index=True)
 
 
+def pretty(label):
+    """Model description with proper symbols instead of the spelled-out names used in the csv files."""
+    for a, b in (("Omega0", "Ω₀"), ("Omega", "Ω"), ("omega", "ω"), ("sigma", "σ"), ("kappa", "κ"), ("eps", "ε"),
+                 ("W0", "W₀"), ("L0", "L₀"), ("L1", "L₁"), ("r0", "r₀"), ("r_a", "rₐ"), ("R_h", "Rₕ"), ("=", " = ")):
+        label = label.replace(a, b)
+    return label
+
+
 def figs():
+    """Collect the model runs, write model_curves.csv and summary.csv, and draw the four figures."""
     import glob
     runs = [pd.read_csv(f) for f in sorted(glob.glob(os.path.join(OUT, "runs", "*.csv"))) if "_exact_" not in f]
     df = pd.concat(runs, ignore_index=True)
@@ -484,9 +531,9 @@ def figs():
 
     fam_col = {"0 doc reference": "#888888", "1 King+tanh": "#257de0", "2 rigid": "#ec4647", "3 differential": "#f4b400",
                "4 rot. frame": "#6a4ce2", "5 two-component": "#1aa260"}
-    panels = [("vT_sR", r"$\langle v_T\rangle/\sigma_R$"), ("sT_sR", r"$\sigma_T/\sigma_R$ (about mean)"),
-              ("h3T", r"$h_3(v_T)\cdot{\rm sign}\langle v_T\rangle$"), ("kggT", r"$\kappa(v_T)$ (gen. Gaussian)"),
-              ("kggR", r"$\kappa(v_R)$"), ("dk", r"$\kappa_T-\kappa_R$"), ("h3R", r"$h_3(v_R)$ (null)")]
+    panels = [("vT_sR", r"rotation $\langle v_T\rangle/\sigma_R$"), ("sT_sR", r"$\sigma_T/\sigma_R$ (about mean)"),
+              ("h3T", r"skewness $h_3$ of $v_T$"), ("kggT", r"excess kurtosis of $v_T$"),
+              ("kggR", r"excess kurtosis of $v_R$"), ("dk", r"kurtosis $T-R$"), ("h3R", r"$h_3$ of $v_R$ (test: 0)")]
     for inc in (35.0, 0.0):
         groups = list(dict.fromkeys(df.family))
         fig, ax = plt.subplots(len(panels), len(groups), figsize=(3.2 * len(groups), 2.3 * len(panels)), sharex=True,
@@ -498,7 +545,7 @@ def figs():
                 for i, (col, ylab) in enumerate(panels):
                     a = ax[i, j]
                     a.plot(g.R_rh, g[col], ls=ls, color=fam_col.get(fam, "k"), lw=1.4,
-                           label=f"{g.label.iloc[0]}" if i == 0 else None)
+                           label=pretty(g.label.iloc[0]) if i == 0 else None)
             for i, (col, ylab) in enumerate(panels):
                 a = ax[i, j]
                 e = {"h3T": "e_h3T", "kggT": "e_kggT", "kggR": "e_kggR", "h3R": "e_h3R", "dk": "e_dk"}.get(col)
@@ -508,36 +555,45 @@ def figs():
                 a.set_xscale("log")
                 if j == 0:
                     a.set_ylabel(ylab)
-            ax[0, j].set_title(fam, fontsize=9)
-            ax[0, j].legend(fontsize=6, loc="lower left")
-            ax[-1, j].set_xlabel(r"$R/R_h$")
+            ax[0, j].set_title({"0 doc reference": "King, reference rotation", "1 King+tanh": "King + tanh(Lz) rotation",
+                                "2 rigid": "rigid rotation", "3 differential": "differential rotation",
+                                "4 rot. frame": "rotating frame", "5 two-component": "two components"}[fam], fontsize=9)
+            h, lab = ax[0, j].get_legend_handles_labels()
+            ax[-1, j].legend(h, lab, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.3))
+            ax[-1, j].set_xlabel(r"projected radius $R/R_h$")
         ax[0, 0].set_xlim(0.4, 11)
-        fig.suptitle(f"Rotating DF families vs 47 Tuc (black), axis {inc:g} deg from line of sight\n"
-                     "(amplitude scaled to 47 Tuc <v_T>/sigma_R at 35 deg)", fontsize=10)
-        fig.tight_layout()
+        fig.suptitle(f"Rotating model families (lines) against 47 Tuc (points), rotation axis {inc:g}° from the line of sight\n"
+                     r"(only the rotation amplitude is set to the data, at 35°; $h_3<0$: tail against the rotation)", fontsize=10)
+        fig.tight_layout(rect=(0, 0, 1, 0.985))
         fig.savefig(os.path.join(OUT, f"families_i{inc:g}.png"), dpi=110)
         plt.close(fig)
 
     # compact h3-vs-kappa plane at i = 35
-    fig, ax = plt.subplots(1, 2, figsize=(11, 4.5))
+    fig, ax = plt.subplots(1, 2, figsize=(13, 4.5))
     s35 = summ[summ.incl == 35]
     for _, r in s35.iterrows():
         c = fam_col.get(r.family, "k")
         ax[0].scatter(r.dk, r.h3T, color=c, s=30)
-        ax[0].annotate(r.key, (r.dk, r.h3T), fontsize=6)
         ax[1].scatter(r.vT_sR, r.h3T, color=c, s=30)
-        ax[1].annotate(r.key, (r.vT_sR, r.h3T), fontsize=6)
+        if r.key.startswith("rf_OmE_p") and "michie" not in r.key:
+            name = f"p = {r.key.split('_p')[1]}"
+            ax[0].annotate(name, (r.dk, r.h3T), fontsize=7, xytext=(5, 3), textcoords="offset points")
+            ax[1].annotate(name, (r.vT_sR, r.h3T), fontsize=7, xytext=(5, 3), textcoords="offset points")
     for cl, mk in (("47 Tuc", "*"), ("omega Cen", "D"), ("M5", "s"), ("M22", "^")):
         t = data[(data.cluster == cl) & (data.R_rh > 1.2)]
         ax[0].errorbar(t.dk.mean(), t.h3T.mean(), t.h3T.std() / np.sqrt(len(t)), t.dk.std() / np.sqrt(len(t)),
-                       fmt=mk, color="k", ms=9, label=cl)
+                       fmt=mk, color="k", ms=9, label=cl.replace("omega", "ω"))
         ax[1].errorbar(t.vT_sR.mean(), t.h3T.mean(), fmt=mk, color="k", ms=9, label=cl)
     for a in ax:
         a.axhline(0, color="0.7", lw=0.6)
-        a.set_ylabel(r"$h_3(v_T)\cdot{\rm sign}\langle v_T\rangle$ (1.5-8 $R_h$)")
-    ax[0].set_xlabel(r"$\kappa_T-\kappa_R$ (1.5-8 $R_h$)"); ax[1].set_xlabel(r"$\langle v_T\rangle/\sigma_R$")
-    ax[0].legend(fontsize=7)
-    fig.suptitle("Models at i = 35 deg (colours = family, see families_i35.png) vs data (black)", fontsize=10)
+        a.set_ylabel(r"skewness $h_3$ of $v_T$  (< 0: tail against the rotation)")
+    ax[0].set_xlabel(r"excess kurtosis, tangential $-$ radial")
+    ax[1].set_xlabel(r"rotation $\langle v_T\rangle/\sigma_R$")
+    for fam, c in fam_col.items():
+        ax[0].plot([], [], "o", color=c, ms=5, label=fam[2:].replace("doc reference", "reference King + tanh").replace("rot. frame", "rotating frame (p: Ω ∝ εᵖ)"))
+    h, lab = ax[0].get_legend_handles_labels()
+    ax[1].legend(h, lab, fontsize=8, loc="center left", bbox_to_anchor=(1.01, 0.5))
+    fig.suptitle(r"Can a rotating model reproduce the observed skewness? Means over 1.5–8 $R_h$: models at 35° (colours: family), data (black)", fontsize=10)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "h3_kappa_plane.png"), dpi=110)
     plt.close(fig)
@@ -547,11 +603,17 @@ def figs():
     for cl, mk in (("47 Tuc", "o"), ("omega Cen", "D"), ("M5", "s"), ("M22", "^")):
         t = data[data.cluster == cl]
         for a, col in zip(ax, ("vT_sR", "h3T", "kggT")):
-            a.plot(t.R_rh, t[col], mk + "-", ms=4, lw=0.8, label=cl)
+            a.plot(t.R_rh, t[col], mk + "-", ms=4, lw=0.8, label=cl.replace("omega", "ω"))
     for a, (col, ylab) in zip(ax, [panels[0], panels[2], panels[3]]):
-        a.set_xscale("log"); a.set_xlabel(r"$R/r_h$"); a.set_ylabel(ylab)
+        a.set_xscale("log")
+        a.set_xlabel(r"projected radius $R/r_h$")
+        a.set_xticks([1.5, 2, 3, 5, 8], ["1.5", "2", "3", "5", "8"])
+        a.set_xticks([], minor=True)
+        a.set_ylabel(ylab)
     ax[0].legend(fontsize=7)
-    fig.tight_layout(); fig.savefig(os.path.join(OUT, "data_rotators.png"), dpi=110); plt.close(fig)
+    fig.tight_layout()
+    fig.savefig(os.path.join(OUT, "data_rotators.png"), dpi=110)
+    plt.close(fig)
 
 
 if __name__ == "__main__":

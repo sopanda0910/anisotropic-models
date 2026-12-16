@@ -63,6 +63,9 @@ def rstd(x):
 
 
 def load(p):
+    """Read the 47 Tuc inputs: DR4 kinematic sample inside RMAX, its membership model, the DR3 sources,
+    and the Gaia DR3-DR4 neighbourhood table.
+    """
     G = pd.read_csv(os.path.join(g.INTERIM, "NGC104_gaia.csv.gz"))
     G = G[G.pass_kin & (G.R < RMAX)].copy()
     xd = np.load(os.path.join(g.INTERIM, "NGC104_gaia_xd.npz"), allow_pickle=True)
@@ -72,6 +75,12 @@ def load(p):
 
 
 def match(G, D3, NB, p, summ):
+    """Pair each DR4 star with its DR3 source.
+
+    Uses the official neighbourhood table, keeping only probable and one-to-one matches. A purely
+    positional match (0.1 arcsec, DR3 moved to the DR4 epoch) is done as a cross-check; its agreement
+    and all counts are written into `summ`. DR3 columns get the suffix "_3".
+    """
     nb = NB[NB.probable_match & NB.source_id.isin(G.source_id) & NB.dr3_source_id.isin(D3.source_id)]
     nb = nb[~nb.source_id.duplicated(keep=False) & ~nb.dr3_source_id.duplicated(keep=False)]
     summ["n_dr4_kin_R<16.5"] = len(G)
@@ -97,6 +106,11 @@ def match(G, D3, NB, p, summ):
 
 
 def dr3_quality(M):
+    """(base, strict) boolean masks of good DR3 astrometry.
+
+    base   close to the cuts of our DR4 sample (RUWE < 1.4 etc.);
+    strict adds the tighter RUWE and scan-angle amplitude cuts in the style of Vasiliev & Baumgardt 2021.
+    """
     base = ((M.ruwe_3 < 1.4) & (M.ipd_frac_multi_peak_3 <= 2) & (M.visibility_periods_used_3 >= 10)
             & (M.astrometric_excess_noise_3 < 0.5) & M.pmra_3.notna())
     strict = base & (M.ruwe_3 < 1.15) & (M.ipd_gof_harmonic_amplitude_3 < np.exp(0.18 * (M.phot_g_mean_mag_3 - 33)))
@@ -132,6 +146,7 @@ def frames(M, p, xd):
 
 
 def local_density(M, p, rad_as=5.0):
+    """Crowding around each star: DR4 sources with a proper motion within rad_as arcsec, per arcmin^2."""
     raw = pd.read_csv(os.path.join(g.RAW, "gaia_dr4", "NGC104_gaia_source.csv.gz"), usecols=["ra", "dec"])
     x, y = g.sky_to_xy(raw.ra.values, raw.dec.values, p["ra0"], p["dec0"])
     k = np.hypot(x, y) * 60 < RMAX + 0.5
@@ -142,12 +157,18 @@ def local_density(M, p, rad_as=5.0):
 
 
 def fit_bin(s, rel):
+    """Dispersions and mean motion of one ring from the DR3 (rel = "3") or DR4 ("4") proper motions."""
     return g.fit_pm_bin(s["muR_" + rel].values, s["muT_" + rel].values, s["cRR_" + rel].values,
                         s["cRT_" + rel].values, s["cTT_" + rel].values, logLf=s["logLf_" + rel].values,
                         eta0=float(np.clip(s.p_mem.mean(), 0.01, 0.99)), w_init=s.p_mem.values)
 
 
 def profiles(M, sel, edges, kv, nboot, rng, tag):
+    """Dispersion profiles from both releases for the SAME stars, ring by ring.
+
+    Because the stars are shared, the errors of DR4 - DR3 are found by a paired bootstrap (nboot
+    resamplings of the stars; 0 skips it). Dispersions are given in mas/yr and, with kv, in km/s.
+    """
     rows = []
     for r0, r1 in edges:
         s = M[sel & (M.R >= r0) & (M.R < r1)]
@@ -181,6 +202,12 @@ def profiles(M, sel, edges, kv, nboot, rng, tag):
 
 
 def diff_stats(D, col, edges, kv):
+    """Per-star DR4 - DR3 proper-motion differences in bins of `col` (radius, magnitude or density).
+
+    Gives the mean (systematic shift), the robust scatter, and the scatter divided by the quoted
+    errors (zR, zT). zR = 1 would mean independent, correctly estimated errors; z_nested is the value
+    expected if DR4 contains all the DR3 data.
+    """
     rows = []
     for a, b in edges:
         s = D[(D[col] >= a) & (D[col] < b)]
@@ -210,6 +237,7 @@ def diff_stats(D, col, edges, kv):
 
 
 def load_vb21():
+    """Published EDR3 dispersion profile of 47 Tuc (Vasiliev & Baumgardt 2021): R in arcmin, sigma in km/s."""
     rows = []
     with open(os.path.join(g.RAW, "baumgardt", "rv.dat")) as fh:
         for line in fh:
@@ -220,6 +248,7 @@ def load_vb21():
 
 
 def main(nboot=40, seed=1):
+    """Match the releases, compute the profiles and the per-star differences, and write tables and figures."""
     p = g.cluster_params("NGC104")
     kv = p["kms_per_masyr"]
     rng = np.random.default_rng(seed)
@@ -315,11 +344,15 @@ def main(nboot=40, seed=1):
 
 
 def figures(p, P, Ps, prof_full, vb, dR_, dG_, dD_):
+    """Draw edr3_vs_dr4_profiles.png (dispersion profiles of the same stars in both releases) and
+    edr3_vs_dr4_diffs.png (per-star differences against radius, magnitude and crowding).
+    """
     figd = os.path.join(g.FIGDIR, "NGC104")
     os.makedirs(figd, exist_ok=True)
     rh = p["rhl_arcmin"]
 
     def deco(ax):
+        """Common look of the profile panels: log radius, the 3.5-8 arcmin zone shaded, r_h dashed."""
         ax.set_xscale("log")
         ax.axvspan(3.5, 8, color="#eeeeee", zorder=0, lw=0)
         ax.axvline(rh, color="#999999", ls="--", lw=1)
@@ -327,24 +360,24 @@ def figures(p, P, Ps, prof_full, vb, dR_, dG_, dD_):
 
     fig, axs = plt.subplots(4, 1, figsize=(7, 12), sharex=True)
     dx = 1.015
-    for ax, c, lab in ((axs[0], "sR", r"$\sigma_R$ [km/s]"), (axs[1], "sT", r"$\sigma_T$ [km/s]")):
+    for ax, c, lab in ((axs[0], "sR", r"radial on sky  $\sigma_R$ [km/s]"), (axs[1], "sT", r"tangential on sky  $\sigma_T$ [km/s]")):
         ax.errorbar(prof_full.R, prof_full[c + "_kms"], prof_full["e_" + c + "_kms"], fmt="s", ms=4, mfc="white",
-                    color=C["full"], label="DR4, full sample (NGC104_prof_gaia)")
+                    color=C["full"], label="DR4, full sample")
         ax.errorbar(P.R / dx, P[c + "_kms_dr3"], P["e_" + c + "_kms_dr3"], fmt="o", ms=5, color=C["dr3"],
                     label="DR3, matched stars")
         ax.errorbar(P.R * dx, P[c + "_kms_dr4"], P["e_" + c + "_kms_dr4"], fmt="o", ms=5, color=C["dr4"],
                     label="DR4, matched stars")
-        ax.plot(Ps.R, Ps[c + "_kms_dr3"], "x", ms=6, color=C["dr3"], label="DR3, strict cuts (VB21-like)")
-        ax.errorbar(vb.R, vb.sig, [vb.em, vb.ep], fmt="_", ms=10, color=C["ref"], label="VB21 (EDR3, 1D)")
+        ax.plot(Ps.R, Ps[c + "_kms_dr3"], "x", ms=6, color=C["dr3"], label="DR3, matched stars, strict quality cuts")
+        ax.errorbar(vb.R, vb.sig, [vb.em, vb.ep], fmt="_", ms=10, color=C["ref"], label="published: EDR3, Vasiliev & Baumgardt 2021 (R and T averaged)")
         ax.set_ylabel(lab)
         deco(ax)
     axs[0].legend(fontsize=8)
-    axs[0].set_title("47 Tuc: Gaia DR3 vs DR4 proper-motion dispersions, same stars")
+    axs[0].set_title("47 Tuc: proper-motion dispersions of the same stars in Gaia DR3 and DR4")
     ax = axs[2]
-    ax.errorbar(P.R / dx, P.ratio_dr3, P.e_ratio_dr3, fmt="o", ms=5, color=C["dr3"], label="DR3, matched")
-    ax.errorbar(P.R * dx, P.ratio_dr4, P.e_ratio_dr4, fmt="o", ms=5, color=C["dr4"], label="DR4, matched")
+    ax.errorbar(P.R / dx, P.ratio_dr3, P.e_ratio_dr3, fmt="o", ms=5, color=C["dr3"], label="DR3, matched stars")
+    ax.errorbar(P.R * dx, P.ratio_dr4, P.e_ratio_dr4, fmt="o", ms=5, color=C["dr4"], label="DR4, matched stars")
     ax.axhline(1, color="#999999", lw=1)
-    ax.set_ylabel(r"$\sigma_T/\sigma_R$")
+    ax.set_ylabel(r"$\sigma_T/\sigma_R$  (> 1 tangential)")
     ax.legend(fontsize=8)
     deco(ax)
     ax = axs[3]
@@ -352,7 +385,7 @@ def figures(p, P, Ps, prof_full, vb, dR_, dG_, dD_):
     ax.errorbar(P.R * dx, P.dsT_kms, P.e_dsT_kms, fmt="D", ms=4, mfc="white", color=C["dr3"], label=r"$\Delta\sigma_T$")
     ax.axhline(0, color="#999999", lw=1)
     ax.set_ylabel(r"$\sigma_{\rm DR4}-\sigma_{\rm DR3}$ [km/s]" + "\n(paired bootstrap errors)")
-    ax.set_xlabel("R [arcmin]  (shaded: 3.5-8'; dashed: r_h)")
+    ax.set_xlabel("projected radius R [arcmin]   (shaded: 3.5–8 arcmin; dashed: half-light radius)")
     ax.legend(fontsize=8)
     deco(ax)
     fig.tight_layout()
@@ -360,27 +393,27 @@ def figures(p, P, Ps, prof_full, vb, dR_, dG_, dD_):
     plt.close(fig)
 
     fig, axs = plt.subplots(3, 3, figsize=(14, 11))
-    for j, (t, xl, logx) in enumerate(((dR_, "R [arcmin]", True), (dG_, "G [mag]", False),
-                                        (dD_, r"local density, DR4 sources within 5$''$ [arcmin$^{-2}$]", True))):
+    for j, (t, xl, logx) in enumerate(((dR_, "projected radius R [arcmin]", True), (dG_, "magnitude G [mag]", False),
+                                        (dD_, r"local density of DR4 sources [arcmin$^{-2}$]", True))):
         ax = axs[0, j]
-        ax.errorbar(t.x, t.rstd_dR_kms, t.e_rstd_kms, fmt="o-", ms=5, color=C["dr4"], label=r"$\Delta\mu_R$")
-        ax.errorbar(t.x, t.rstd_dT_kms, t.e_rstd_kms, fmt="D-", ms=4, mfc="white", color=C["dr3"], label=r"$\Delta\mu_T$")
-        ax.plot(t.x, t.med_err_quad_R_kms, ":", color=C["ref"], label=r"median $\sqrt{e_3^2+e_4^2}$")
+        ax.errorbar(t.x, t.rstd_dR_kms, t.e_rstd_kms, fmt="o-", ms=5, color=C["dr4"], label="radial")
+        ax.errorbar(t.x, t.rstd_dT_kms, t.e_rstd_kms, fmt="D-", ms=4, mfc="white", color=C["dr3"], label="tangential")
+        ax.plot(t.x, t.med_err_quad_R_kms, ":", color=C["ref"], label=r"quoted errors, independent data: $\sqrt{e_3^2+e_4^2}$")
         ax.plot(t.x, np.sqrt(np.clip(t.med_e3R_kms ** 2 - t.med_e4R_kms ** 2, 0, None)), "--", color=C["ref"],
-                label=r"$\sqrt{e_3^2-e_4^2}$ (nested data)")
-        ax.set_ylabel("robust scatter of DR4-DR3 [km/s]")
+                label=r"quoted errors, DR4 contains DR3: $\sqrt{e_3^2-e_4^2}$")
+        ax.set_ylabel("scatter of DR4 − DR3 [km/s]")
         ax2 = axs[1, j]
-        ax2.plot(t.x, t.zR, "o-", ms=5, color=C["dr4"], label=r"$R$")
-        ax2.plot(t.x, t.zT, "D-", ms=4, mfc="white", color=C["dr3"], label=r"$T$")
-        ax2.plot(t.x, t.z_nestedR, "--", color=C["ref"], label="nested-data expectation")
+        ax2.plot(t.x, t.zR, "o-", ms=5, color=C["dr4"], label="radial")
+        ax2.plot(t.x, t.zT, "D-", ms=4, mfc="white", color=C["dr3"], label="tangential")
+        ax2.plot(t.x, t.z_nestedR, "--", color=C["ref"], label="expected if DR4 contains DR3")
         ax2.axhline(1, color="#999999", lw=1)
-        ax2.set_ylabel(r"robust std of $\Delta\mu/\sqrt{e_3^2+e_4^2}$")
+        ax2.set_ylabel(r"scatter of (DR4 $-$ DR3) / $\sqrt{e_3^2+e_4^2}$")
         ax3 = axs[2, j]
-        ax3.errorbar(t.x, t.mean_dR_kms, t.e_mean_dR_kms, fmt="o-", ms=5, color=C["dr4"], label=r"$\langle\Delta\mu_R\rangle$")
+        ax3.errorbar(t.x, t.mean_dR_kms, t.e_mean_dR_kms, fmt="o-", ms=5, color=C["dr4"], label="radial")
         ax3.errorbar(t.x, t.mean_dT_kms, t.e_mean_dT_kms, fmt="D-", ms=4, mfc="white", color=C["dr3"],
-                     label=r"$\langle\Delta\mu_T\rangle$")
+                     label="tangential")
         ax3.axhline(0, color="#999999", lw=1)
-        ax3.set_ylabel("mean DR4-DR3 [km/s]")
+        ax3.set_ylabel("mean of DR4 − DR3 [km/s]")
         ax3.set_xlabel(xl)
         for a in (ax, ax2, ax3):
             if logx:
@@ -390,7 +423,7 @@ def figures(p, P, Ps, prof_full, vb, dR_, dG_, dD_):
                 a.axvspan(3.5, 8, color="#eeeeee", zorder=0, lw=0)
             a.grid(alpha=0.25, lw=0.6)
             a.legend(fontsize=8)
-    axs[0, 1].set_title("47 Tuc members (p>0.9): per-star DR4 - DR3 proper-motion differences")
+    axs[0, 1].set_title("47 Tuc members: proper motion of each star in DR4 minus DR3")
     fig.tight_layout()
     fig.savefig(os.path.join(figd, "edr3_vs_dr4_diffs.png"), dpi=110)
     plt.close(fig)

@@ -36,6 +36,7 @@ KEEP = re.compile(r"(pm-catalog\.txt$|acs-wfc_ngc\d{4}_f(606|814)w_v1\.0_phot-ca
 
 
 def get(url, path, timeout=600):
+    """Download url to path through a temporary ".part" file, so an interrupted download leaves no half file."""
     tmp = path + ".part"
     with urllib.request.urlopen(url, timeout=timeout) as r, open(tmp, "wb") as fh:
         shutil.copyfileobj(r, fh, 1 << 20)
@@ -43,6 +44,9 @@ def get(url, path, timeout=600):
 
 
 def fetch(name):
+    """Download the auxiliary data of one cluster: Baumgardt's velocities, and the HST (HACKS) published
+    dispersions and catalogue bundle, from which only the files matching KEEP are unpacked.
+    """
     p = g.cluster_params(name)
     bm = os.path.join(g.RAW, "baumgardt", p["bm_name"] + ".txt")
     if not os.path.exists(bm):

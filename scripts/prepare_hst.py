@@ -32,12 +32,14 @@ PH_COLS = ["m", "rms", "qfit", "o", "nf", "nu", "radxs", "sky", "skyrms", "sat",
 
 
 def hst_dir(p):
+    """Folder into which the HST (HACKS) bundle of cluster p was unpacked."""
     base = os.path.join(g.RAW, "hst_hacks", p["hst_name"])
     sub = [d for d in glob.glob(os.path.join(base, "*")) if os.path.isdir(d)]
     return sub[0]
 
 
 def best_phot(d, cl, filt):
+    """Of the per-epoch photometry files in this filter, the one that measured the most stars."""
     best, nbest = None, -1
     for f in glob.glob(os.path.join(d, f"hlsp_hacks_hst_acs-wfc_{cl}_{filt}_v1.0_phot-catalog-ep*.txt")):
         m = np.loadtxt(f, comments="#", usecols=0)
@@ -48,6 +50,13 @@ def best_phot(d, cl, filt):
 
 
 def run(name):
+    """From the HST (HACKS) catalogue to the quality-selected proper-motion sample of one cluster.
+
+    Combines the proper-motion and photometry files, applies the quality cuts, defines the "bright"
+    sample (comparable to Gaia G < 19) and the "faint" one (2 mag deeper), models the field as a broad
+    Gaussian, and compares stars in common with Gaia to test the quoted errors. Writes
+    data/interim/<cluster>_hst*.
+    """
     p = g.cluster_params(name)
     d = hst_dir(p)
     cl = p["hst_name"]

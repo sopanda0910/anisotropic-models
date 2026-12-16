@@ -24,6 +24,12 @@ import gcdata as g  # noqa: E402
 
 
 def run(name):
+    """Prepare the Gaia DR4 crowded-field table of one cluster.
+
+    Steps: quality cuts; membership with the model already fitted to gaia_source; correction of the
+    magnitude-dependent proper-motion zero point measured from members at 4-16 arcmin; star-by-star
+    comparison with gaia_source in rings. Writes data/interim/<cluster>_crowded*.
+    """
     p = g.cluster_params(name)
     gn = p["gaia_name"]
     base = os.path.join(g.INTERIM, gn)
@@ -69,7 +75,9 @@ def run(name):
     for a, b in zip(gb[:-1], gb[1:]):
         t = C[zsel & (C.phot_g_mean_mag >= a) & (C.phot_g_mean_mag < b)]
         if len(t) >= 20:
-            gc.append(0.5 * (a + b)); zx.append(np.median(t.mux)); zy.append(np.median(t.muy))
+            gc.append(0.5 * (a + b))
+            zx.append(np.median(t.mux))
+            zy.append(np.median(t.muy))
     C["zp_x"] = np.interp(C.phot_g_mean_mag, gc, zx)
     C["zp_y"] = np.interp(C.phot_g_mean_mag, gc, zy)
     C["mux"] -= C.zp_x

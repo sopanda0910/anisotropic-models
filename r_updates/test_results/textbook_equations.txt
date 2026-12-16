@@ -1,0 +1,11 @@
+1. density from f = L f1(E) divided by the Hernquist density
+   r =  0.1 b:  3 E^2 (as printed) 1.537046    (3/2) E^2 1.000000
+   r =  1.0 b:  3 E^2 (as printed) 1.065970    (3/2) E^2 1.000000
+   r = 10.0 b:  3 E^2 (as printed) 1.001297    (3/2) E^2 1.000000
+2. density from the ergodic DF, alpha = 0 (eta integral = 1), divided by the Hernquist density
+   r =  0.1 b:  prefactor 2^(3/2) pi (as printed) 0.500000    2^(5/2) pi 1.000000
+   r =  1.0 b:  prefactor 2^(3/2) pi (as printed) 0.500000    2^(5/2) pi 1.000000
+   r = 10.0 b:  prefactor 2^(3/2) pi (as printed) 0.500000    2^(5/2) pi 1.000000
+3. Figure 3.11 at r = 10 b (beta from the project's Cuddeford-Louis inversion, tests/validate_binney.py T8)
+   alpha = +1: beta = +0.694, beta/(2 - beta) = +0.531, read off the figure +0.53
+   alpha = -1: beta = -0.948, beta/(2 - beta) = -0.322, read off the figure -0.32

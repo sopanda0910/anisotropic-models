@@ -1,0 +1,4 @@
+bh 5010: gain 7.2 (SE 3.6) at mu 0.01 a 0.0' | extended 5.6 [0.01, 0.25] BH 7.2 0.01 | BH 95% limit 0.0125 | s_hst 1.23->1.05 v0 4.91->4.86 d 1.779->1.782 | count chi2 16->15 | 193 fits 69+790 s
+bh 5011: gain 9.6 (SE 5.8) at mu 0.01 a 0.0' | extended 3.5 [0.01, 0.25] BH 9.6 0.01 | BH 95% limit 0.0139 | s_hst 1.31->1.12 v0 4.93->4.86 d 1.770->1.768 | count chi2 20->19 | 223 fits 80+1038 s
+bh 5012: gain 11.8 (SE 4.7) at mu 0.01 a 0.0' | extended 6.8 [0.01, 0.25] BH 11.8 0.01 | BH 95% limit 0.0142 | s_hst 1.33->1.09 v0 4.87->4.80 d 1.773->1.773 | count chi2 12->12 | 215 fits 79+796 s
+bh 5013: gain 7.9 (SE 3.2) at mu 0.01 a 0.0' | extended 7.4 [0.01, 0.25] BH 7.9 0.01 | BH 95% limit 0.0120 | s_hst 1.28->1.10 v0 4.91->4.84 d 1.785->1.784 | count chi2 10->9 | 220 fits 77+850 s

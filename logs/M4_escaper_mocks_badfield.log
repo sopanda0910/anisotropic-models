@@ -1,0 +1,23 @@
+field window: seen [ 5  6 14 16 30 51 50] model [ 1.7  4.3  6.1  7.4 21.6 33.  50.4] corrected [ 3.9  9.7 12.2 13.9 34.  43.1 57.3]
+extra field component: 0.245% of the field, sigma 2.92 mas/yr, gain 13.0 in its window
+truth badfield: r_crit 104.6' unbound 0.00%  N 16956 field 2.718
+   lnL of B above the truth: -3.9
+badfield 0: gain of the tail: stage 1 -4.3 (SE 3.7), stage 2 -4.3 (SE 3.7)  230 s
+   A: W0 4.49 g 2.25 r0 3.59' v0 5.56 d 1.818 | r_crit 102.9' unbound 0.00% -> 0.00% | count chi2 10 -> 8 | T/R 0.997 0.999 0.992 0.993 | lam [3.0, 3.0] starts [-159437.6]
+   B: W0 4.49 g 2.25 r0 3.59' v0 5.56 d 1.818 q 5.4e-06 eta 0.23 | r_crit 102.8' unbound 0.00% -> 0.00% | count chi2 10 -> 8 | T/R 0.997 0.999 0.992 0.993 | lam [3.0, 3.0] starts [-159441.9, -159447.6, -159447.6, -159448.2]
+   lnL of B above the truth: 0.9
+badfield 1: gain of the tail: stage 1 0.5 (SE 4.1), stage 2 -0.0 (SE 3.9)  216 s
+   A: W0 4.50 g 2.24 r0 3.61' v0 5.57 d 1.818 | r_crit 104.0' unbound 0.00% -> 0.00% | count chi2 8 -> 7 | T/R 1.000 0.997 0.995 0.987 | lam [3.0, 3.0] starts [-158722.4]
+   B: W0 4.45 g 2.25 r0 3.65' v0 5.56 d 1.808 q 0.00014 eta 0.23 | r_crit 101.3' unbound 0.09% -> 0.04% | count chi2 8 -> 7 | T/R 1.000 0.997 0.995 0.986 | lam [3.0, 3.0] starts [-158721.9, -158730.2, -158730.4, -158731.9]
+   lnL of B above the truth: -1.1
+badfield 2: gain of the tail: stage 1 -2.8 (SE 3.4), stage 2 -2.9 (SE 3.3)  190 s
+   A: W0 4.35 g 2.30 r0 3.74' v0 5.46 d 1.768 | r_crit 106.5' unbound 0.00% -> 0.00% | count chi2 13 -> 14 | T/R 0.998 1.003 1.003 1.009 | lam [3.0, 3.0] starts [-159121.0]
+   B: W0 4.34 g 2.30 r0 3.75' v0 5.45 d 1.766 q 2.3e-06 eta 0.33 | r_crit 107.2' unbound 0.00% -> 0.00% | count chi2 13 -> 14 | T/R 0.998 1.003 1.003 1.009 | lam [3.0, 3.0] starts [-159123.8, -159134.2, -159134.3, -159135.0]
+   lnL of B above the truth: 5.3
+badfield 3: gain of the tail: stage 1 3.4 (SE 3.6), stage 2 3.4 (SE 3.6)  230 s
+   A: W0 4.34 g 2.29 r0 3.72' v0 5.69 d 1.823 | r_crit 105.0' unbound 0.00% -> 0.00% | count chi2 9 -> 9 | T/R 1.001 1.006 0.999 0.981 | lam [3.0, 3.0] starts [-160040.2]
+   B: W0 4.33 g 2.30 r0 3.71' v0 5.71 d 1.826 q 2.3e-06 eta 0.24 | r_crit 106.0' unbound 0.00% -> 0.00% | count chi2 9 -> 9 | T/R 1.001 1.006 0.999 0.982 | lam [3.0, 3.0] starts [-160036.8, -160048.9, -160049.2, -160049.5]
+   lnL of B above the truth: -1.0
+badfield 4: gain of the tail: stage 1 -3.1 (SE 3.5), stage 2 -2.8 (SE 3.3)  258 s
+   A: W0 4.44 g 2.33 r0 3.63' v0 5.53 d 1.790 | r_crit 117.5' unbound 0.00% -> 0.00% | count chi2 9 -> 9 | T/R 1.003 0.994 1.001 1.015 | lam [3.0, 3.0] starts [-159298.3]
+   B: W0 4.40 g 2.31 r0 3.68' v0 5.53 d 1.793 q 7.4e-05 eta 1.00 | r_crit 111.1' unbound 0.28% -> 0.17% | count chi2 10 -> 9 | T/R 1.003 0.994 1.000 1.015 | lam [3.0, 3.0] starts [-159301.4, -159306.3, -159307.1, -159310.6]

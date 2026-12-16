@@ -67,6 +67,7 @@ RMAX_OVERRIDE = {"NGC3201": 0.6}
 
 
 def survey_cone(name):
+    """(ra, dec, radius, None) of a survey cluster, in degrees: 1.1 tidal radii, capped at the survey limit."""
     p = g.cluster_params(name)
     rt_deg = p["rt_arcmin"] / 60.0
     rmax = RMAX_OVERRIDE.get(p["gaia_name"], SURVEY_RMAX)
@@ -136,6 +137,11 @@ def fetch_split(name, ra, dec, rad, glim, f1, n_strips=1):
 
 
 def fetch(name):
+    """Download the Gaia DR4 data of one cluster; files that already exist are kept.
+
+    Clusters listed in CLUSTERS get the full-depth cone (and their crowded-field table); all others get
+    the survey cone with the bright magnitude limit, split into strips when it is large.
+    """
     name = g.cluster_params(name)["gaia_name"]
     os.makedirs(OUT, exist_ok=True)
     f1 = os.path.join(OUT, f"{name}_gaia_source.csv.gz")

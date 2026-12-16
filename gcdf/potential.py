@@ -20,6 +20,7 @@ from scipy.optimize import brentq
 
 
 class SphericalPotential:
+    """Spherical potential tabulated on radii r: Phi(r), M(r), and the circular orbit of each energy (G = 1)."""
     def __init__(self, r, phi, mass, phi_inf=0.0):
         r = np.asarray(r, float)
         self.r = r
@@ -150,6 +151,7 @@ class SphericalPotential:
 
 # ---------------------------------------------------------------- analytic models
 def hernquist(M=1.0, a=1.0):
+    """(rho, Phi, M) of a Hernquist sphere of mass M and scale a, as functions of r."""
     rho = lambda r: M * a / (2 * np.pi * r * (r + a) ** 3)
     phi = lambda r: -M / (r + a)
     mass = lambda r: M * r**2 / (r + a) ** 2
@@ -157,6 +159,7 @@ def hernquist(M=1.0, a=1.0):
 
 
 def plummer(M=1.0, b=1.0):
+    """(rho, Phi, M) of a Plummer sphere of mass M and scale b, as functions of r."""
     rho = lambda r: 3 * M / (4 * np.pi * b**3) * (1 + (r / b) ** 2) ** -2.5
     phi = lambda r: -M / np.sqrt(r * r + b * b)
     mass = lambda r: M * r**3 / (r * r + b * b) ** 1.5

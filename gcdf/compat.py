@@ -13,6 +13,7 @@ _PATCHED = False
 
 
 def _patch():
+    """Apply both SciPy fixes once (see the module docstring)."""
     global _PATCHED
     if _PATCHED:
         return

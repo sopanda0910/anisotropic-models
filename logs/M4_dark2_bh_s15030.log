@@ -1,0 +1,3 @@
+bh 15030: gain 6.4 (SE 2.6) at mu 0.02 a 1.0' | extended 6.4 [0.02, 1.0] BH 4.0 0.005 | BH 95% limit 0.0098 | s_hst 1.33->1.13 v0 4.89->4.80 d 1.785->1.785 | count chi2 8->8 | 317 fits 68+875 s
+bh 15031: gain 10.9 (SE 4.7) at mu 0.01 a 0.0' | extended 7.7 [0.01, 0.25] BH 10.9 0.01 | BH 95% limit 0.0129 | s_hst 1.20->0.98 v0 4.91->4.85 d 1.798->1.796 | count chi2 11->11 | 369 fits 43+1282 s
+bh 15032: gain 3.9 (SE 1.7) at mu 0.005 a 0.0' | extended 3.0 [0.01, 0.25] BH 3.9 0.005 | BH 95% limit 0.0104 | s_hst 1.21->1.11 v0 5.00->4.97 d 1.823->1.823 | count chi2 12->12 | 220 fits 78+720 s

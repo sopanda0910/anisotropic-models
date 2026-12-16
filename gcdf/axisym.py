@@ -77,6 +77,7 @@ class AxisymTable:
                        for k, v in self.raw.items()}
 
     def __call__(self, key, r, s):
+        """Interpolate the moment `key` at spherical radius r and s = sin(polar angle); zero outside the grid."""
         inside = (r > self.r_grid[0]) & (r < self.r_grid[-1])
         lr = np.log(np.clip(r, self.r_grid[0], self.r_grid[-1]))
         val = self.interp[key](np.stack([lr, np.clip(s, 0, 1)], -1))
@@ -119,6 +120,7 @@ def project_axisym(table, R, incl_deg, n_pa=24, nz=300):
         ez = np.array([0.0, 0.0, 1.0])[None, None, :]
 
         def second(a, b):
+            """Density-weighted second moment of the velocity components along the directions a and b."""
             return (A["rvr2"] * (e_r * a).sum(-1) * (e_r * b).sum(-1)
                     + A["rvth2"] * (e_th * a).sum(-1) * (e_th * b).sum(-1)
                     + A["rvph2"] * (e_ph * a).sum(-1) * (e_ph * b).sum(-1))

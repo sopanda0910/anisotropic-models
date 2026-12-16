@@ -41,6 +41,7 @@ _GL = {}
 
 
 def _gl01(n):
+    """Cached Gauss-Legendre nodes and weights on [0, 1]."""
     if n not in _GL:
         x, w = np.polynomial.legendre.leggauss(n)
         _GL[n] = (0.5 * (x + 1), 0.5 * w)
@@ -70,6 +71,7 @@ class Mode2Model:
         return _mom.moments(self.df, self.pot, r, **kw)
 
     def project(self, R, nr=300):
+        """Projected density and velocity dispersions at projected radii R (model units); nr radii in the line-of-sight integral."""
         edge = getattr(self, "r_edge", self.r_t)
         rg = np.geomspace(self.r[1], edge * 0.999 if self.truncated else self.r[-1], nr)
         m = self.moments(rg)

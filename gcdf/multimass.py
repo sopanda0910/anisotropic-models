@@ -60,6 +60,7 @@ class ComponentView:
         return _mom.moments(self.df, self.pot, r, **kw)
 
     def project(self, R, nr=300):
+        """Projected density and velocity dispersions of this mass component at projected radii R (model units)."""
         rg = np.geomspace(self.r[1], self.r_t * 0.999 if self.truncated else self.r[-1], nr)
         m = self.moments(rg)
         return _proj.project(rg, m["rho"], m["rho_sr2"], m["beta"], R)
@@ -92,6 +93,7 @@ class MultiMassModel:
 
 
 def component_scales(mj, Mj, delta=0.5):
+    """(mu_j, sigma_j^2, mean mass): mu_j = m_j / mean mass, and sigma_j^2 = mu_j^(-2 delta); delta = 0.5 is equipartition-like."""
     mj, Mj = np.asarray(mj, float), np.asarray(Mj, float)
     m_mean = Mj.sum() / (Mj / mj).sum()
     mu = mj / m_mean

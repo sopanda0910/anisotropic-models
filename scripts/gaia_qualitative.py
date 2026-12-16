@@ -72,6 +72,11 @@ def short(n):
 
 # ===================================================================== data access
 def load(name, err_scale=1.0):
+    """Read one cluster: parameters p, all stars G, kinematic sample K, membership model xd, profile prof.
+
+    The proper-motion errors are multiplied by err_scale (1.3 tests underestimated errors) and the
+    systematic floor FLOOR is added in quadrature.
+    """
     p = g.cluster_params(name)
     gn = p["gaia_name"]
     G = pd.read_csv(os.path.join(g.INTERIM, gn + "_gaia.csv.gz"))
@@ -135,6 +140,11 @@ def field_disk_prob(xd, cells, r_out, r_in=0.0, err=0.03, nr=40, nth=48):
 
 # ===================================================================== likelihoods
 def _gc_logpdf(v, m, s, e2, h3, h4):
+    """ln of a Gram-Charlier velocity distribution convolved with the errors.
+
+    v velocities, m mean, s intrinsic dispersion, e2 error variances; h3 and h4 are the skewness and
+    kurtosis terms. The bracket is clipped at 1e-4 because the series can turn negative in the wings.
+    """
     S2 = s * s + e2
     S = np.sqrt(S2)
     W = (v - m) / S
@@ -146,6 +156,11 @@ def _gc_logpdf(v, m, s, e2, h3, h4):
 
 
 def _minimize(nll, x0, quick=False):
+    """Minimise nll from x0 and return the solution with its covariance (inverse numerical Hessian).
+
+    quick uses Powell instead of Nelder-Mead. If the member fraction (first parameter) ran to its limit,
+    the other errors are computed with it held fixed.
+    """
     if quick:
         r = optimize.minimize(nll, x0, method="Powell", options=dict(xtol=1e-4, ftol=1e-7, maxfev=3000))
     else:
@@ -204,6 +219,7 @@ def fit_gg(d, logPf, s0, init=None):
     mT0 = np.median(vT[np.abs(vT) < 3 * s0]) if np.any(np.abs(vT) < 3 * s0) else 0.0
 
     def nll(t):
+        """-ln L: generalized-Gaussian cluster in v_R and v_T plus the field density."""
         eta = min(max(1 / (1 + np.exp(-t[0])), 1e-9), 1 - 1e-9)
         bR, bT = np.exp(t[5]), np.exp(t[6])
         if not (0.6 < bR < 12 and 0.6 < bT < 12):
@@ -240,6 +256,7 @@ def moment_kurt(d, nboot=200, rng=None):
         e2 = dm[c].values
 
         def k(idx):
+            """Excess kurtosis of the stars idx after removing the contribution of the errors."""
             uu = u[idx] - np.mean(u[idx])
             ee = e2[idx]
             m2 = np.mean(uu ** 2) - np.mean(ee)
@@ -266,6 +283,7 @@ def fit_window(d, logPf, model="gc", fix_h3R=False, s0=None):
         return eta, t[1], t[2], np.exp(t[3]), np.exp(t[4]), t[5:]
 
     def nll(t):
+        """-ln L of the chosen cluster shape (plain, Gram-Charlier or tilted Gaussian) plus the field."""
         eta, mR, mT, sR, sT, ex = unpack(t)
         if model == "gc":
             h3R = 0.0 if fix_h3R else ex[0]
@@ -314,6 +332,7 @@ def fit_naive(d):
     s0 = max(np.sqrt(max(np.median(np.r_[vR, vT] ** 2) / 0.455 - np.median(cRR), 1e-4)), 0.01)
 
     def nll(t):
+        """-ln L of the Gram-Charlier shape alone: no field component."""
         if np.any(np.abs(t[4:]) > 0.6):
             return 1e30
         return -np.sum(_gc_logpdf(vR, t[0], np.exp(t[2]), cRR, t[4], t[5])
@@ -396,6 +415,9 @@ def shape_tensor(x, y, w=None):
 
 # ===================================================================== per-cluster analysis
 def radial_bins(K, p, nper_min=1500, nb_max=7, rmax=None):
+    """Edges [arcmin] of up to nb_max rings with equal numbers of members (at least nper_min each),
+    starting at Gaia's crowding limit; None if there are too few members.
+    """
     mem = K[(K.p_mem > 0.5) & (K.R >= p["R_gmin"])]
     if rmax is not None:
         mem = mem[mem.R < rmax]
@@ -430,6 +452,11 @@ def window_sample(K, r0, r1, sig, sigf=None, vtf=None, ecut_fac=0.7, nsig=6.0):
 
 
 def analyse_shape(name, p, K, xd, sigf, vtf, err_label="1.0", full=True):
+    """Shape of the proper-motion distribution, ring by ring: excess kurtosis, skewness h3 and tilt.
+
+    Rings inside 0.6 r_t hold equal numbers; beyond it two log-spaced rings are added ("outer"). With
+    full=True the test variants are run too: no field term ("naive") and bright stars only.
+    """
     rows = []
     edges = radial_bins(K, p, rmax=0.6 * p["rt_arcmin"])
     if edges is None:
@@ -808,6 +835,9 @@ def analyse_pops(name, p, K, prof):
 
 
 def run_cluster(name):
+    """Run every analysis of one cluster (shape, tail, mass, position angle, density, ...) and write
+    figures/gaia_qual/<cluster>_*.csv and <cluster>_result.json.
+    """
     print(f"===== {name}", flush=True)
     p, G, K, xd, prof = load(name)
     sigf, vtf = sigma_ref(prof, p)
@@ -887,6 +917,7 @@ def model_refs():
                 o[f"m{comp}"] = mu
                 # Gram-Charlier ML (same estimator as for the data, no errors)
                 def nll(t, v=v):
+                    """-ln L of the Gram-Charlier shape for error-free model velocities."""
                     if np.any(np.abs(t[2:]) > 0.6):
                         return 1e30
                     return -np.sum(_gc_logpdf(v, t[0], np.exp(t[1]), 0.0, t[2], t[3]))
@@ -896,6 +927,7 @@ def model_refs():
                 o[f"h3{comp}"] = r.x[2]
                 # generalized Gaussian ML (the primary estimator used for the data)
                 def nllg(t, v=v):
+                    """-ln L of the generalized Gaussian for error-free model velocities."""
                     b = np.exp(t[2])
                     if not 0.6 < b < 12:
                         return 1e30

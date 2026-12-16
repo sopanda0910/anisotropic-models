@@ -36,6 +36,7 @@ plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.rig
 
 
 def scale_lines(ax, p, vertical=True):
+    """Mark the core radius r_c, half-light radius r_h and tidal radius r_t on an arcmin axis."""
     for k, lab, ls in (("rc", "$r_c$", ":"), ("rhl", "$r_h$", "--"), ("rt", "$r_t$", "-.")):
         ax.axvline(p[k + "_arcmin"], color="#999999", ls=ls, lw=1)
         ax.text(p[k + "_arcmin"], 1.0, " " + lab, transform=ax.get_xaxis_transform(), va="top",
@@ -63,6 +64,11 @@ def pm_profile(df, n_per_bin, rmin=None, rmax=None, min_members=60, mem_col="p_m
 
 
 def los_profile(L, n_per_bin, s_out=40.0):
+    """Line-of-sight dispersion in rings of about n_per_bin stars.
+
+    Each ring is fitted with a Gaussian cluster plus a broad background of dispersion s_out [km/s];
+    R is the median radius [arcmin]. Rings with fewer than 20 stars are skipped.
+    """
     if len(L) < 20:
         return pd.DataFrame(columns=["n", "eta", "mu", "s", "e_mu", "e_s", "r0", "r1", "R"])
     edges = g.equal_number_edges(L.R.values, n_per_bin)
@@ -87,6 +93,10 @@ def eb_split(ax, d, ycol, ecol, xscale=1.0, nmin=150, **kw):
 
 
 def load_rvdat(p):
+    """Published dispersion profiles of this cluster from Baumgardt's table (R converted to arcmin, km/s).
+
+    `src` tells the origin: "RV" = line-of-sight velocities, "VB21" = Gaia EDR3 proper motions.
+    """
     key = p["name"].replace("_", " ")
     rows = []
     with open(os.path.join(g.RAW, "baumgardt", "rv.dat")) as fh:
@@ -100,6 +110,7 @@ def load_rvdat(p):
 
 
 def load_vdisp(p):
+    """Published HST proper-motion dispersions (Libralato et al. 2022), mas/yr; empty if there are none."""
     f = os.path.join(g.RAW, "hst_hacks", f"{p['hst_name']}_vdisp.txt")
     if not os.path.exists(f):
         return pd.DataFrame(columns=["bin", "n", "R_arcsec", "s", "es", "sR", "esR", "sT", "esT", "R"])
@@ -110,6 +121,12 @@ def load_vdisp(p):
 
 
 def main(name):
+    """Full exploration of one cluster: profiles, rotation, counts, ellipticity, then eight figures.
+
+    Reads the files written by prepare_gaia / prepare_los / prepare_hst (and prepare_crowded if present).
+    Writes data/interim/<cluster>_prof_*.csv, _rot_los.csv and _explore_summary.json, and
+    figures/data/<cluster>/*.png.
+    """
     p = g.cluster_params(name)
     gn = p["gaia_name"]
     base = os.path.join(g.INTERIM, gn)
@@ -223,6 +240,7 @@ def main(name):
     # PM rotation: PA of the PM rotation axis from a global fit of muT vs PA is not needed
     # for a spherical-ish system; record weighted mean muT inside / outside r_h
     def wmean(d, a, b):
+        """Error-weighted mean <v_T> and its error [km/s] over the rings with a <= R < b."""
         s = d[(d.R >= a) & (d.R < b)]
         if not len(s):
             return np.nan, np.nan
@@ -270,6 +288,7 @@ def main(name):
         ux, uy, uxy = xx * xx / R2, yy * yy / R2, xx * yy / R2
 
         def distortion(i):
+            """Length of the quadrupole of the members' directions (0 = round) and the tensor components."""
             Qxx, Qyy, Qxy = np.sum(w[i] * ux[i]), np.sum(w[i] * uy[i]), np.sum(w[i] * uxy[i])
             return np.hypot(Qxx - Qyy, 2 * Qxy) / (Qxx + Qyy), Qxx, Qyy, Qxy
         e2, Qxx, Qyy, Qxy = distortion(np.arange(len(w)))
@@ -293,11 +312,11 @@ def main(name):
 
     # 1. sky map ------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(6.2, 6))
-    ax.scatter(FS.x * 60, FS.y * 60, s=1, c=C["field"], lw=0, label="field (subsample)", rasterized=True)
-    ax.scatter(mem.x * 60, mem.y * 60, s=1.5, c=C["gaia"], lw=0, label="Gaia members (p>0.5)",
+    ax.scatter(FS.x * 60, FS.y * 60, s=1, c=C["field"], lw=0, label="field stars (random subsample)", rasterized=True)
+    ax.scatter(mem.x * 60, mem.y * 60, s=1.5, c=C["gaia"], lw=0, label="members (probability > 0.5)",
                rasterized=True, zorder=2)
     ax.scatter(Lm.x * 60, Lm.y * 60, s=4, facecolor="none", edgecolor=C["los"], lw=0.4,
-               label="LOS members", rasterized=True, zorder=1)
+               label="members with line-of-sight velocity", rasterized=True, zorder=1)
     t = np.linspace(0, 2 * np.pi, 300)
     for k, ls in (("rhl", "--"), ("rt", "-.")):
         r = p[k + "_arcmin"]
@@ -306,8 +325,8 @@ def main(name):
     ax.invert_xaxis()
     ax.set_xlabel("x [arcmin]  (east to the left)")
     ax.set_ylabel("y [arcmin]  (north up)")
-    ax.set_title(f"{title}: Gaia DR4 kinematic sample (G<19)\n"
-                 "dashed circle $r_h$, dash-dot circle $r_t$")
+    ax.set_title(f"{title}: Gaia DR4 kinematic sample (G < 19)\n"
+                 "dashed circle: half-light radius $r_h$; dash-dot circle: tidal radius $r_t$")
     ax.legend(loc="upper right", markerscale=4, fontsize=8)
     fig.tight_layout()
     fig.savefig(os.path.join(figd, "sky_map.png"))
@@ -316,14 +335,16 @@ def main(name):
     # 2. VPD ------------------------------------------------------------------
     fig, axs = plt.subplots(1, 2, figsize=(11, 5))
     for ax, lim in zip(axs, (12, 2.0)):
-        ax.scatter(FS.mux, FS.muy, s=1, c=C["field"], lw=0, rasterized=True, label="field (subsample)")
-        ax.scatter(mem.mux, mem.muy, s=1.5, c=C["gaia"], lw=0, rasterized=True, label="members (p>0.5)")
-        ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim)
+        ax.scatter(FS.mux, FS.muy, s=1, c=C["field"], lw=0, rasterized=True, label="field stars (random subsample)")
+        ax.scatter(mem.mux, mem.muy, s=1.5, c=C["gaia"], lw=0, rasterized=True, label="members (probability > 0.5)")
+        ax.set_xlim(-lim, lim)
+        ax.set_ylim(-lim, lim)
         ax.set_aspect("equal")
-        ax.set_xlabel(r"$\mu_x - \mu_{x,0}$ [mas/yr]")
-        ax.set_ylabel(r"$\mu_y - \mu_{y,0}$ [mas/yr]")
+        ax.set_axisbelow(True)
+        ax.set_xlabel(r"$\mu_x$ relative to the cluster [mas/yr]")
+        ax.set_ylabel(r"$\mu_y$ relative to the cluster [mas/yr]")
     axs[0].legend(markerscale=5, fontsize=8, loc="lower left")
-    axs[0].set_title(f"{title}: vector-point diagram (perspective-corrected)")
+    axs[0].set_title(f"{title}: Gaia DR4 proper motions, perspective-corrected")
     axs[1].set_title("zoom on the cluster")
     fig.tight_layout()
     fig.savefig(os.path.join(figd, "vpd.png"))
@@ -331,15 +352,17 @@ def main(name):
 
     # 3. CMD ------------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(5.5, 6.5))
-    ax.scatter(FS.bp_rp, FS.phot_g_mean_mag, s=1, c=C["field"], lw=0, rasterized=True, label="field")
+    ax.scatter(FS.bp_rp, FS.phot_g_mean_mag, s=1, c=C["field"], lw=0, rasterized=True, label="field stars")
     sc = ax.scatter(K.bp_rp[K.p_mem > 0.1], K.phot_g_mean_mag[K.p_mem > 0.1], s=1.5,
                     c=K.p_mem[K.p_mem > 0.1], cmap="Blues", vmin=0, vmax=1, lw=0, rasterized=True)
-    ax.scatter(Lm.bp_rp, Lm.G, s=6, facecolor="none", edgecolor=C["los"], lw=0.6, label="LOS members")
+    has_col = Lm.bp_rp != 0   # the velocity compilation writes 0 when the colour is missing
+    ax.scatter(Lm.bp_rp[has_col], Lm.G[has_col], s=6, facecolor="none", edgecolor=C["los"], lw=0.6, label="members with line-of-sight velocity")
     ax.invert_yaxis()
     ax.set_xlim(-0.2, 2.5)
-    ax.set_xlabel("BP - RP"); ax.set_ylabel("G")
-    ax.set_title(f"{title}: CMD (colour = membership prob.)")
-    fig.colorbar(sc, ax=ax, label="p_mem", shrink=0.7)
+    ax.set_xlabel("colour BP − RP [mag]")
+    ax.set_ylabel("apparent magnitude G [mag]")
+    ax.set_title(f"{title}: colour–magnitude diagram")
+    fig.colorbar(sc, ax=ax, label="membership probability", shrink=0.7)
     ax.legend(markerscale=4, fontsize=8, loc="lower left")
     fig.tight_layout()
     fig.savefig(os.path.join(figd, "cmd.png"))
@@ -348,28 +371,29 @@ def main(name):
     # 4. dispersion profiles ---------------------------------------------------
     fig, axs = plt.subplots(3, 1, figsize=(7.5, 10), sharex=True)
     ax = axs[0]
-    ax.errorbar(prof_l.R, prof_l.s, prof_l.e_s, fmt="o", ms=5, color=C["los"], label="LOS: Baumgardt + Gaia DR4 (ML)")
+    ax.errorbar(prof_l.R, prof_l.s, prof_l.e_s, fmt="o", ms=5, color=C["los"], label="this work: Baumgardt + Gaia DR4 stars")
     if len(prof_lg):
         ax.errorbar(prof_lg.R * 1.03, prof_lg.s, prof_lg.e_s, fmt="s", ms=4, mfc="none", color=C["los"],
-                    alpha=0.7, label="LOS: Gaia-DR4-only stars")
+                    alpha=0.7, label="this work: stars with Gaia DR4 velocities only")
     r = rvdat[rvdat.src == "RV"]
-    ax.errorbar(r.R, r.sig, [r.em, r.ep], fmt="_", ms=8, color=C["ref"], alpha=0.8, label="Baumgardt rv.dat (RV)")
-    ax.set_ylabel(r"$\sigma_{\rm los}$ [km/s]")
+    ax.errorbar(r.R, r.sig, [r.em, r.ep], fmt="_", ms=8, color=C["ref"], alpha=0.8, label="published: Baumgardt catalogue")
+    ax.set_ylabel(r"line of sight  $\sigma_{\rm los}$ [km/s]")
     ax.legend(fontsize=8)
     ax.set_title(f"{title}: velocity-dispersion profiles (D = {p['D']} kpc)")
-    for ax, comp, lab in ((axs[1], "sR", r"$\sigma_{{\rm pm},R}$"), (axs[2], "sT", r"$\sigma_{{\rm pm},T}$")):
+    for ax, comp, lab in ((axs[1], "sR", r"radial on sky  $\sigma_R$"),
+                         (axs[2], "sT", r"tangential on sky  $\sigma_T$")):
         eb_split(ax, prof_g, comp + "_kms", "e_" + comp + "_kms", fmt="o", ms=5,
-                 color=C["gaia"], label="Gaia DR4 (G<19; hollow: <150 members)")
+                 color=C["gaia"], label="this work: Gaia DR4, G < 19 (open: < 150 members)")
         ax.errorbar(prof_h.R, prof_h[comp + "_kms"], prof_h["e_" + comp + "_kms"], fmt="D", ms=4,
-                    color=C["hst"], label=f"HST HACKS (F606W<{mlim:g})")
+                    color=C["hst"], label=f"this work: HST, F606W < {mlim:g}")
         if has_cf and len(prof_c):
             ax.errorbar(prof_c.R, prof_c[comp + "_kms"], prof_c["e_" + comp + "_kms"], fmt="^", ms=5,
                         color=C["crowded"], label="Gaia DR4 crowded field")
         ax.errorbar(vd.R, vd[comp] * kv, vd["e" + comp] * kv, fmt="_", color=C["ref"], alpha=0.8,
-                    label="Libralato+22 vdisp.txt")
+                    label="published: HST, Libralato et al. 2022")
         v = rvdat[rvdat.src == "VB21"]
         ax.errorbar(v.R, v.sig, [v.em, v.ep], fmt="x", ms=4, color=C["ref"], alpha=0.6,
-                    label="rv.dat VB21 (Gaia EDR3, 1D)")
+                    label="published: Gaia EDR3, Vasiliev & Baumgardt 2021 (R and T averaged)")
         ax.set_ylabel(lab + " [km/s]")
         ax.legend(fontsize=8)
     for ax in axs:
@@ -378,7 +402,7 @@ def main(name):
         ax.set_ylim(bottom=0)
     axs[-1].set_xlabel("projected radius R [arcmin]")
     sec = axs[0].secondary_xaxis("top", functions=(lambda x: x * p["pc_per_arcmin"], lambda x: x / p["pc_per_arcmin"]))
-    sec.set_xlabel("R [pc]")
+    sec.set_xlabel("projected radius R [pc]")
     fig.tight_layout()
     fig.savefig(os.path.join(figd, "dispersion_profiles.png"))
     plt.close(fig)
@@ -386,68 +410,70 @@ def main(name):
     # 5. anisotropy proxy -------------------------------------------------------
     fig, ax = plt.subplots(figsize=(7.5, 4.5))
     ax.axhline(1, color="#444444", lw=1)
-    eb_split(ax, prof_g, "ratio", "e_ratio", fmt="o", ms=5, color=C["gaia"], label="Gaia DR4 (hollow: <150 members)")
-    ax.errorbar(prof_h.R, prof_h.ratio, prof_h.e_ratio, fmt="D", ms=4, color=C["hst"], label=f"HST (F606W<{mlim:g})")
+    eb_split(ax, prof_g, "ratio", "e_ratio", fmt="o", ms=5, color=C["gaia"], label="this work: Gaia DR4 (open: < 150 members)")
+    ax.errorbar(prof_h.R, prof_h.ratio, prof_h.e_ratio, fmt="D", ms=4, color=C["hst"], label=f"this work: HST, F606W < {mlim:g}")
     ax.errorbar(prof_hf.R * 1.02, prof_hf.ratio, prof_hf.e_ratio, fmt="D", ms=4, mfc="none", color=C["hst"],
-                alpha=0.7, label=f"HST ({mlim:g}<F606W<{mlim + 2:g})")
+                alpha=0.7, label=f"this work: HST, {mlim:g} < F606W < {mlim + 2:g}")
     if has_cf and len(prof_c):
         ax.errorbar(prof_c.R, prof_c.ratio, prof_c.e_ratio, fmt="^", ms=5, color=C["crowded"],
                     label="Gaia DR4 crowded field")
     rv_ = vd.sT / vd.sR
     erv = rv_ * np.hypot(vd.esT / vd.sT, vd.esR / vd.sR)
-    ax.errorbar(vd.R, rv_, erv, fmt="_", color=C["ref"], alpha=0.8, label="Libralato+22 vdisp.txt")
+    ax.errorbar(vd.R, rv_, erv, fmt="_", color=C["ref"], alpha=0.8, label="published: HST, Libralato et al. 2022")
     ax.set_xscale("log")
     scale_lines(ax, p)
     ax.set_ylim(0.5, 1.4)
     ax.set_xlabel("projected radius R [arcmin]")
-    ax.set_ylabel(r"$\sigma_{{\rm pm},T}/\sigma_{{\rm pm},R}$")
-    ax.set_title(f"{title}: anisotropy proxy (<1: radial bias, >1: tangential)")
+    ax.set_ylabel(r"$\sigma_T/\sigma_R$  (> 1 tangential, < 1 radial)")
+    ax.set_title(f"{title}: anisotropy of the proper motions (rotation removed)")
     ax.legend(fontsize=8, ncol=2, loc="lower left")
     fig.tight_layout()
     fig.savefig(os.path.join(figd, "anisotropy_proxy.png"))
     plt.close(fig)
 
     # 6. rotation -----------------------------------------------------------------
-    fig, axs = plt.subplots(1, 2, figsize=(12, 4.6))
+    fig, axs = plt.subplots(1, 2, figsize=(12, 5.2))
     ax = axs[0]
     ax.axhline(0, color="#444444", lw=1)
     eb_split(ax, prof_g, "mT_kms", "e_mT_kms", fmt="o", ms=5, color=C["gaia"],
-             label=r"Gaia DR4 mean $v_T$ (plane of sky)")
+             label=r"Gaia DR4: mean tangential velocity $v_T$")
     ax.errorbar(prof_g.R * 1.03, prof_g.mR_kms, prof_g.e_mR_kms, fmt="o", ms=4, mfc="none",
-                color=C["gaia"], alpha=0.6, label=r"Gaia DR4 mean $v_R$ (should be ~0)")
+                color=C["gaia"], alpha=0.6, label=r"Gaia DR4: mean radial velocity $v_R$ (test: should be 0)")
     if has_cf and len(prof_c):
         ax.errorbar(prof_c.R, prof_c.mT_kms, prof_c.e_mT_kms, fmt="^", ms=5, color=C["crowded"],
-                    label=r"crowded field mean $v_T$")
+                    label=r"Gaia DR4 crowded field: mean $v_T$")
     if len(rot):
         ax.errorbar(rot.R, rot.A, rot.e_A, fmt="s", ms=6, color=C["los"],
-                    label=r"LOS rotation amplitude $A$ (sinusoid fit)")
+                    label=r"line of sight: rotation amplitude $A$")
     ax.set_xscale("log")
     scale_lines(ax, p)
     ax.set_xlabel("projected radius R [arcmin]")
-    ax.set_ylabel("km/s")
-    ax.set_title(r"rotation: $v_T>0$ = counter-clockwise in (x=E, y=N)")
-    ax.legend(fontsize=8)
+    ax.set_ylabel("mean velocity, or amplitude $A$ [km/s]")
+    ax.set_title(f"{title}: rotation ($v_T>0$: from east towards north)")
+    ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2)
     ax = axs[1]
-    ax.scatter(Lm.PA, Lm.v_rel, s=3, c=C["field"], lw=0, label="LOS members", rasterized=True)
+    ax.scatter(Lm.PA, Lm.v_rel, s=3, c=C["field"], lw=0, label="member stars", rasterized=True)
     pb = np.arange(0, 361, 30)
     mids, mv, ev_ = [], [], []
     for a, b in zip(pb[:-1], pb[1:]):
         s = Lm[(Lm.PA >= a) & (Lm.PA < b)]
         if len(s) > 10:
             f = g.fit_los_bin(s.v_rel.values, s.ev.values, v_out=0.0, s_out=40.0)
-            mids.append(0.5 * (a + b)); mv.append(f["mu"]); ev_.append(f["e_mu"])
-    ax.errorbar(mids, mv, ev_, fmt="o", color=C["los"], ms=6, label="ML mean per 30° sector")
+            mids.append(0.5 * (a + b))
+            mv.append(f["mu"])
+            ev_.append(f["e_mu"])
+    ax.errorbar(mids, mv, ev_, fmt="o", color=C["los"], ms=6, label="mean in 30° sectors")
     pa = np.linspace(0, 360, 361)
     ax.plot(pa, fall["v0"] + fall["A"] * np.sin(np.deg2rad(pa - fall["PA0"])), color=C["los"],
-            label=f"fit: A={fall['A']:.2f}±{fall['e_A']:.2f} km/s, PA0={fall['PA0']:.0f}°")
+            label=f"fitted sinusoid: A = {fall['A']:.2f} ± {fall['e_A']:.2f} km/s")
     ax.plot(pa, fraw["v0"] + fraw["A"] * np.sin(np.deg2rad(pa - fraw["PA0"])), color=C["alt"], ls="--",
-            label=f"no perspective corr.: A={fraw['A']:.2f}")
+            label=f"without perspective correction: A = {fraw['A']:.2f} km/s")
     ax.set_ylim(-4 * fall["s"], 4 * fall["s"])
     ax.set_xlim(0, 360)
-    ax.set_xlabel("position angle PA [deg, N through E]")
-    ax.set_ylabel(r"$v_{\rm los} - v_{\rm sys,persp}$ [km/s]")
-    ax.set_title("LOS velocity vs position angle (all radii)")
-    ax.legend(fontsize=8, loc="lower right")
+    ax.set_xlabel("position angle [deg, from north through east]")
+    ax.set_ylabel(r"line-of-sight velocity relative to the cluster [km/s]")
+    ax.set_title("rotation along the line of sight (all radii)")
+    ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2)
     fig.tight_layout()
     fig.savefig(os.path.join(figd, "rotation.png"))
     plt.close(fig)
@@ -457,9 +483,9 @@ def main(name):
     e = np.logspace(np.log10(0.1), np.log10(K.R.max()), 30)
     area = np.pi * (e[1:] ** 2 - e[:-1] ** 2)
     Rm = np.sqrt(e[1:] * e[:-1])
-    for d, col, lab, wcol in ((K, C["gaia"], "Gaia DR4 G<19, Σ p_mem", "p_mem"),
-                              (Hb, C["hst"], "HST F606W<19 (quality sample)", None),
-                              (Lm, C["los"], "LOS members", None)) + (((CFk, C["crowded"], "crowded field, Σ p_mem", "p_mem"),) if has_cf else ()):
+    for d, col, lab, wcol in ((K, C["gaia"], "Gaia DR4, G < 19 (sum of membership probabilities)", "p_mem"),
+                              (Hb, C["hst"], f"HST, F606W < {mlim:g} (quality sample)", None),
+                              (Lm, C["los"], "members with line-of-sight velocity", None)) + (((CFk, C["crowded"], "Gaia DR4 crowded field (sum of probabilities)", "p_mem"),) if has_cf else ()):
         w = d[wcol].values if wcol else np.ones(len(d))
         n, _ = np.histogram(d.R.values, e, weights=w)
         n2, _ = np.histogram(d.R.values, e, weights=w ** 2)
@@ -467,12 +493,13 @@ def main(name):
         ax.errorbar(Rm[ok], n[ok] / area[ok], np.sqrt(n2[ok]) / area[ok], fmt="o-", ms=3, color=col, label=lab)
     # field level: sum over all non-member kinematic stars per area
     fl = (1 - K.p_mem).sum() / (np.pi * K.R.max() ** 2)
-    ax.axhline(fl, color=C["field"], ls=":", label="field density (G<19, plx+quality cuts)")
-    ax.set_xscale("log"); ax.set_yscale("log")
+    ax.axhline(fl, color=C["field"], ls=":", label="field stars, same Gaia cuts (mean over the cone)")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
     scale_lines(ax, p)
     ax.set_xlabel("projected radius R [arcmin]")
     ax.set_ylabel(r"members per arcmin$^2$")
-    ax.set_title(f"{title}: member surface density (NOT completeness-corrected)")
+    ax.set_title(f"{title}: member surface density (not corrected for missed stars)")
     ax.legend(fontsize=8, loc="lower left")
     fig.tight_layout()
     fig.savefig(os.path.join(figd, "surface_density.png"))
@@ -487,13 +514,14 @@ def main(name):
         hx = pd.DataFrame(columns=["h_pass_q", "p_mem", "phot_g_mean_mag", "pass_astrom", "dpmra",
                                    "pmra_error", "h_pmra_error", "R"])
     hx = hx[hx.h_pass_q.astype(bool) & (hx.p_mem > 0.9) & (hx.phot_g_mean_mag < 19)]
-    fig, axs = plt.subplots(1, 3, figsize=(15, 4.5))
+    fig, axs = plt.subplots(1, 3, figsize=(17, 4.8))
     ax = axs[0]
     ax.errorbar(gx.grvs_mag, gx.dv, gx.edv, fmt="o", ms=2, color=C["los"], alpha=0.5, lw=0.5)
     ax.axhline(0, color="#444444", lw=1)
     ax.set_ylim(-15, 15)
-    ax.set_xlabel("G_RVS"); ax.set_ylabel(r"$v_{\rm DR4} - v_{\rm Baumgardt}$ [km/s]")
-    ax.set_title("LOS zero point (members, non-binaries)")
+    ax.set_xlabel(r"magnitude $G_{\rm RVS}$ [mag]")
+    ax.set_ylabel(r"$v_{\rm los}$: Gaia DR4 $-$ Baumgardt [km/s]")
+    ax.set_title(f"{title}: line-of-sight zero point", fontsize=11)
     ax = axs[1]
     for sel, lab, col in ((hx.pass_astrom.astype(bool), "Gaia passes quality cuts", C["gaia"]),
                           (~hx.pass_astrom.astype(bool), "Gaia fails quality cuts", C["alt"])):
@@ -504,11 +532,13 @@ def main(name):
         for a, b in zip(eb[:-1], eb[1:]):
             zz = z[(s.R >= a) & (s.R < b)]
             if len(zz) > 15:
-                Rm_.append(0.5 * (a + b)); zs.append(1.4826 * np.median(np.abs(zz - np.median(zz))))
+                Rm_.append(0.5 * (a + b))
+                zs.append(1.4826 * np.median(np.abs(zz - np.median(zz))))
         ax.plot(Rm_, zs, "o-", color=col, label=lab)
     ax.axhline(1, color="#444444", lw=1)
-    ax.set_xlabel("R [arcmin]"); ax.set_ylabel("robust std of normalised PM difference")
-    ax.set_title("Gaia DR4 vs HST: error-scale test (RA comp.)")
+    ax.set_xlabel("projected radius R [arcmin]")
+    ax.set_ylabel("scatter of (Gaia − HST) / quoted error")
+    ax.set_title("proper-motion errors, Gaia against HST (1 = correct)", fontsize=11)
     ax.legend(fontsize=8)
     ax = axs[2]
     redges = [p["rhl_arcmin"] * f for f in (1, 2, 4, 8)]
@@ -520,11 +550,14 @@ def main(name):
                 continue
             f = g.fit_pm_bin(s.muR.values, s.muT.values, s.cRR.values, s.cRT.values, s.cTT.values, logLf=s.logLf.values)
             sig = np.sqrt(0.5 * (f["sR"] ** 2 + f["sT"] ** 2)) * kv
-            xs.append(0.5 * (g0 + g1)); ys.append(sig); es.append(0.5 * np.hypot(f["e_sR"], f["e_sT"]) * kv)
-        ax.errorbar(xs, ys, es, fmt=mk + "-", color=C["gaia"], label=f"R = {a:.1f}-{b:.1f}'")
-    ax.set_xlabel("G (bin centre)"); ax.set_ylabel(r"$\sigma_{\rm pm}$ (1D) [km/s]")
-    ax.set_title("Gaia: dispersion vs magnitude (flat if errors OK)")
-    ax.legend(fontsize=8)
+            xs.append(0.5 * (g0 + g1))
+            ys.append(sig)
+            es.append(0.5 * np.hypot(f["e_sR"], f["e_sT"]) * kv)
+        ax.errorbar(xs, ys, es, fmt=mk + "-", color=C["gaia"], label=f"R = {a:.1f}–{b:.1f} arcmin")
+    ax.set_xlabel("magnitude G, centre of bin [mag]")
+    ax.set_ylabel(r"proper-motion dispersion, one component [km/s]")
+    ax.set_title("Gaia dispersion by magnitude (flat if errors are correct)", fontsize=11)
+    ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=3)
     fig.tight_layout()
     fig.savefig(os.path.join(figd, "diagnostics.png"))
     plt.close(fig)

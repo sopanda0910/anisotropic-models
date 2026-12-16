@@ -26,6 +26,7 @@ RESULTS = []
 
 
 def check(name, err, tol):
+    """Record one test and print PASS or FAIL: it passes if err is finite and within tol."""
     ok = bool(np.isfinite(err) and err < tol)
     RESULTS.append((name, err, tol, ok))
     print(f"{'PASS' if ok else 'FAIL'}  {name:62s} max rel err = {err:.2e} (tol {tol:.0e})", flush=True)
@@ -115,7 +116,7 @@ for beta, fref in [(0.0, f_hernquist_iso), (0.5, f1_hernquist_beta_half), (-0.5,
 # ------------------------------------------------------------------ Figure 3.7 reproduction
 R = np.geomspace(0.01, 10, 40)
 rg = np.geomspace(1e-4, 1e4, 300)
-fig, ax = plt.subplots(figsize=(5, 4))
+fig, ax = plt.subplots(figsize=(5.8, 4.4))
 sig_center = {}
 for beta, f1, ls in [(0.5, f1_hernquist_beta_half, "-"), (0.0, f_hernquist_iso, "--"),
                      (-0.5, f1_hernquist_beta_mhalf_ours, ":")]:
@@ -123,16 +124,20 @@ for beta, f1, ls in [(0.5, f1_hernquist_beta_half, "-"), (0.0, f_hernquist_iso, 
     p = project(rg, m["rho"], m["rho_sr2"], np.full_like(rg, beta), R)
     ax.semilogx(R, p["sig_los"], ls, label=fr"$\beta={beta:+.1f}$")
     sig_center[beta] = p["sig_los"][0]
-ax.set_xlabel("R/a"); ax.set_ylabel(r"$\sigma_{\rm los}/(GM/a)^{1/2}$"); ax.set_ylim(0, 0.5)
-ax.set_title("Reproduction of Binney Fig 3.7"); ax.legend()
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "fig3.7_hernquist_sigma_los.png"), dpi=150)
+ax.set_xlabel("projected radius $R/a$ ($a$: Hernquist scale radius)")
+ax.set_ylabel(r"line-of-sight dispersion $\sigma_{\rm los}/(GM/a)^{1/2}$")
+ax.set_ylim(0, 0.5)
+ax.set_title(r"Hernquist models of constant $\beta$ (cf. Binney Fig. 3.7)")
+ax.legend()
+fig.tight_layout()
+fig.savefig(os.path.join(FIG, "fig3.7_hernquist_sigma_los.png"), dpi=150)
 # values read off Binney Fig 3.7 at R/a = 0.01: ~0.445, ~0.25, ~0.185
 for beta, ref in [(0.5, 0.445), (0.0, 0.25), (-0.5, 0.185)]:
     check(f"T6 Fig 3.7 sigma_los(R=0.01a), beta={beta:+.1f} vs read-off {ref}",
           abs(sig_center[beta] / ref - 1), 5e-2)
 
 # ------------------------------------------------------------------ Cuddeford-Louis Plummer (Fig 3.11)
-fig, ax = plt.subplots(figsize=(5, 4))
+fig, ax = plt.subplots(figsize=(5.8, 4.4))
 rb = np.linspace(0.05, 10, 60)
 beta10 = {}
 for alpha, ls in [(0.0, "-"), (1.0, ":"), (-1.0, "--")]:
@@ -144,8 +149,12 @@ for alpha, ls in [(0.0, "-"), (1.0, ":"), (-1.0, "--")]:
     beta10[alpha] = m["beta"][-1]
     if np.min(f1.values) < 0:
         print(f"WARN  alpha={alpha}: f1 has negative values (min {np.min(f1.values):.2e})")
-ax.set_xlabel("r/b"); ax.set_ylabel(r"$\beta$"); ax.set_title("Reproduction of Binney Fig 3.11 (lower)")
-ax.legend(); fig.tight_layout(); fig.savefig(os.path.join(FIG, "fig3.11_cuddeford_louis_beta.png"), dpi=150)
+ax.set_xlabel("radius in space $r/b$ ($b$: Plummer scale radius)")
+ax.set_ylabel(r"anisotropy $\beta$  (> 0 radial, < 0 tangential)")
+ax.set_title("Cuddeford–Louis Plummer models (cf. Binney Fig. 3.11)")
+ax.legend()
+fig.tight_layout()
+fig.savefig(os.path.join(FIG, "fig3.11_cuddeford_louis_beta.png"), dpi=150)
 # Read off Fig 3.11: +0.53 (alpha=1), -0.32 (alpha=-1) at r = 10b. The figure's caption
 # defines its plotted quantity as beta' = 1 - <vt^2>/<vt^2/2 + vr^2> = beta/(2 - beta), NOT the
 # standard beta = 1 - sigma_t^2/(2 sigma_r^2). Compare like with like (see THEORY §7.4 note).

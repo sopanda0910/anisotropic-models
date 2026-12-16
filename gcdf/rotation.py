@@ -41,6 +41,7 @@ _GL = {}
 
 
 def _gl01(n):
+    """Cached Gauss-Legendre nodes and weights on [0, 1]."""
     if n not in _GL:
         x, w = np.polynomial.legendre.leggauss(n)
         _GL[n] = (0.5 * (x + 1), 0.5 * w)
@@ -70,6 +71,7 @@ class RotatingDF:
         self._G_grid = self._G_direct(a)
 
     def x(self, L, Lz):
+        """Argument of the rotation function R: L_z/L0 in "Lz" mode, L_z/L in "direction" mode."""
         if self.mode == "Lz":
             return Lz / self.L0
         return np.where(L > 0, Lz / np.maximum(L, 1e-300), 0.0)
@@ -78,11 +80,13 @@ class RotatingDF:
         return self.f_even(E, L) * (1 + self.kappa * self.R(self.x(L, Lz)))
 
     def _G_direct(self, a, n=512):
+        """G(a) = int_0^{2 pi} sin(psi) R(a sin psi) dpsi with n points; gives the mean streaming."""
         psi = (np.arange(n) + 0.5) * 2 * np.pi / n
         a = np.atleast_1d(a)
         return np.sum(np.sin(psi)[None, :] * self.R(a[:, None] * np.sin(psi)[None, :]), 1) * 2 * np.pi / n
 
     def G(self, a):
+        """G(a) interpolated in a table (G is odd in a)."""
         a = np.asarray(a, float)
         sgn = np.sign(a)
         return sgn * np.interp(np.abs(a), self._a_grid, self._G_grid)

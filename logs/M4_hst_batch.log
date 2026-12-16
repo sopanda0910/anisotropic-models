@@ -1,0 +1,89 @@
+40 to do, 0 misses so far
+hst155 16001: gain 0.0 (SE 0.0) at mu 0.0 a 0.0' | extended -0.0 [0.005, 4.0] BH -2.7 0.005 | BH 95% limit 0.0031 | s_hst 1.27->1.27 v0 4.79->4.79 d 1.790->1.790 | count chi2 7->7 | 79 fits 30+240 s
+[1/40, 5 min, 0 misses]
+hstrise 17001: gain 2.5 (SE 1.7) at mu 0.005 a 0.0' | extended 1.6 [0.005, 0.25] BH 2.5 0.005 | BH 95% limit 0.0110 | s_hst 1.25->1.14 v0 4.88->4.84 d 1.780->1.775 | count chi2 9->8 | 162 fits 38+349 s
+[2/40, 7 min, 0 misses]
+hst155 16000: gain 1.4 (SE 1.3) at mu 0.005 a 0.25' | extended 1.4 [0.005, 0.25] BH 1.3 0.005 | BH 95% limit 0.0080 | s_hst 1.36->1.27 v0 4.71->4.67 d 1.759->1.755 | count chi2 13->13 | 163 fits 28+365 s
+[3/40, 7 min, 0 misses]
+hstrise 17000: gain 5.2 (SE 2.6) at mu 0.01 a 0.25' | extended 5.2 [0.01, 0.25] BH 4.4 0.01 | BH 95% limit 0.0109 | s_hst 1.45->1.28 v0 4.90->4.84 d 1.781->1.778 | count chi2 12->12 | 198 fits 60+383 s
+[4/40, 8 min, 0 misses]
+hst155 16002: gain 0.3 (SE 0.5) at mu 0.07 a 4.0' | extended 0.3 [0.07, 4.0] BH -2.4 0.005 | BH 95% limit 0.0041 | s_hst 1.32->1.34 v0 4.83->4.66 d 1.771->1.769 | count chi2 6->6 | 130 fits 83+221 s
+[5/40, 10 min, 0 misses]
+hst155 16003: gain 1.9 (SE 1.5) at mu 0.01 a 1.0' | extended 1.9 [0.01, 1.0] BH 1.5 0.005 | BH 95% limit 0.0069 | s_hst 1.33->1.23 v0 4.74->4.69 d 1.774->1.773 | count chi2 4->4 | 112 fits 27+197 s
+[6/40, 11 min, 0 misses]
+hstrise 17002: gain 2.3 (SE 1.7) at mu 0.005 a 0.0' | extended 1.3 [0.005, 0.25] BH 2.3 0.005 | BH 95% limit 0.0127 | s_hst 1.27->1.15 v0 4.87->4.84 d 1.787->1.785 | count chi2 6->5 | 188 fits 72+274 s
+[7/40, 13 min, 0 misses]
+hst155 16004: gain 0.0 (SE 0.0) at mu 0.0 a 0.0' | extended -0.0 [0.005, 4.0] BH -2.7 0.005 | BH 95% limit 0.0031 | s_hst 1.32->1.32 v0 4.73->4.73 d 1.747->1.747 | count chi2 5->5 | 82 fits 38+133 s
+[8/40, 13 min, 0 misses]
+hstrise 17003: gain 2.9 (SE 1.5) at mu 0.005 a 0.0' | extended 2.8 [0.01, 0.25] BH 2.9 0.005 | BH 95% limit 0.0106 | s_hst 1.42->1.34 v0 4.81->4.78 d 1.774->1.772 | count chi2 17->17 | 225 fits 91+305 s
+[9/40, 14 min, 0 misses]
+hst155 16005: gain 0.2 (SE 0.7) at mu 0.005 a 1.0' | extended 0.2 [0.005, 1.0] BH -2.9 0.005 | BH 95% limit 0.0025 | s_hst 1.26->1.21 v0 4.79->4.77 d 1.785->1.783 | count chi2 5->5 | 75 fits 33+120 s
+[10/40, 15 min, 0 misses]
+hstrise 17004: gain 2.0 (SE 1.6) at mu 0.005 a 0.0' | extended 1.6 [0.005, 0.25] BH 2.0 0.005 | BH 95% limit 0.0092 | s_hst 1.34->1.23 v0 4.86->4.83 d 1.788->1.786 | count chi2 8->8 | 155 fits 40+229 s
+[11/40, 15 min, 0 misses]
+hst155 16006: gain 0.2 (SE 0.7) at mu 0.005 a 1.0' | extended 0.2 [0.005, 1.0] BH -1.5 0.005 | BH 95% limit 0.0043 | s_hst 1.37->1.32 v0 4.77->4.74 d 1.749->1.747 | count chi2 8->8 | 92 fits 38+136 s
+[12/40, 17 min, 0 misses]
+hstrise 17005: gain 5.6 (SE 3.6) at mu 0.01 a 0.0' | extended 3.8 [0.01, 0.25] BH 5.6 0.01 | BH 95% limit 0.0130 | s_hst 1.33->1.10 v0 4.82->4.74 d 1.768->1.761 | count chi2 6->5 | 182 fits 64+243 s
+[13/40, 18 min, 0 misses]
+hst155 16007: gain 1.8 (SE 1.5) at mu 0.01 a 1.0' | extended 1.8 [0.01, 1.0] BH 1.7 0.005 | BH 95% limit 0.0086 | s_hst 1.26->1.16 v0 4.85->4.79 d 1.767->1.763 | count chi2 9->8 | 140 fits 31+209 s
+[14/40, 19 min, 0 misses]
+hstrise 17006: gain 7.9 (SE 3.6) at mu 0.01 a 0.0' | extended 5.3 [0.01, 0.25] BH 7.9 0.01 | BH 95% limit 0.0134 | s_hst 1.40->1.18 v0 4.86->4.79 d 1.775->1.771 | count chi2 12->12 | 199 fits 30+281 s
+[15/40, 20 min, 0 misses]
+hst155 16008: gain 0.4 (SE 0.6) at mu 0.01 a 2.0' | extended 0.4 [0.01, 2.0] BH -0.0 0.005 | BH 95% limit 0.0066 | s_hst 1.34->1.29 v0 4.92->4.88 d 1.811->1.811 | count chi2 6->6 | 133 fits 40+195 s
+[16/40, 22 min, 0 misses]
+hstrise 17007: gain 2.1 (SE 1.9) at mu 0.005 a 0.0' | extended 0.6 [0.005, 0.25] BH 2.1 0.005 | BH 95% limit 0.0112 | s_hst 1.43->1.31 v0 4.86->4.83 d 1.782->1.780 | count chi2 15->15 | 200 fits 54+264 s
+[17/40, 23 min, 0 misses]
+hst155 16009: gain 0.3 (SE 1.1) at mu 0.005 a 0.5' | extended 0.3 [0.005, 0.5] BH 0.0 0.005 | BH 95% limit 0.0063 | s_hst 1.33->1.25 v0 4.86->4.84 d 1.801->1.800 | count chi2 7->7 | 136 fits 48+174 s
+[18/40, 24 min, 0 misses]
+hstrise 17008: gain 7.2 (SE 3.6) at mu 0.01 a 0.0' | extended 6.5 [0.01, 0.25] BH 7.2 0.01 | BH 95% limit 0.0133 | s_hst 1.40->1.17 v0 4.77->4.69 d 1.756->1.747 | count chi2 8->7 | 232 fits 48+277 s
+[19/40, 25 min, 0 misses]
+hst155 16010: gain 0.6 (SE 1.0) at mu 0.005 a 0.5' | extended 0.6 [0.005, 0.5] BH -0.6 0.005 | BH 95% limit 0.0062 | s_hst 1.52->1.44 v0 4.82->4.79 d 1.773->1.773 | count chi2 11->11 | 155 fits 92+163 s
+[20/40, 27 min, 0 misses]
+hst155 16011: gain 0.0 (SE 0.0) at mu 0.0 a 0.0' | extended -0.1 [0.005, 2.0] BH -1.8 0.005 | BH 95% limit 0.0042 | s_hst 1.18->1.18 v0 4.78->4.78 d 1.754->1.754 | count chi2 7->7 | 101 fits 34+112 s
+[21/40, 27 min, 0 misses]
+hstrise 17010: gain 6.5 (SE 3.2) at mu 0.01 a 0.0' | extended 5.6 [0.01, 0.25] BH 6.5 0.01 | BH 95% limit 0.0125 | s_hst 1.46->1.25 v0 4.82->4.75 d 1.788->1.783 | count chi2 4->3 | 159 fits 32+168 s
+[22/40, 28 min, 0 misses]
+hstrise 17009: gain 13.8 (SE 6.8) at mu 0.01 a 0.0' | extended 5.0 [0.01, 0.25] BH 13.8 0.01 | BH 95% limit 0.0161 | s_hst 1.53->1.30 v0 4.83->4.77 d 1.791->1.791 | count chi2 12->12 | 290 fits 41+295 s
+[23/40, 28 min, 0 misses]
+hst155 16012: gain 0.3 (SE 0.7) at mu 0.005 a 1.0' | extended 0.3 [0.005, 1.0] BH -0.0 0.005 | BH 95% limit 0.0064 | s_hst 1.27->1.21 v0 4.86->4.84 d 1.806->1.809 | count chi2 12->12 | 107 fits 19+128 s
+[24/40, 30 min, 0 misses]
+hstrise 17011: gain 4.8 (SE 2.6) at mu 0.01 a 0.25' | extended 4.8 [0.01, 0.25] BH 3.5 0.005 | BH 95% limit 0.0099 | s_hst 1.43->1.26 v0 4.85->4.80 d 1.781->1.778 | count chi2 10->10 | 171 fits 37+167 s
+[25/40, 31 min, 0 misses]
+hst155 16013: gain 0.7 (SE 1.1) at mu 0.005 a 0.5' | extended 0.7 [0.005, 0.5] BH 0.5 0.005 | BH 95% limit 0.0077 | s_hst 1.36->1.28 v0 4.84->4.81 d 1.775->1.772 | count chi2 4->4 | 160 fits 30+168 s
+[26/40, 31 min, 0 misses]
+hstrise 17012: gain 3.3 (SE 3.8) at mu 0.01 a 0.0' | extended 1.9 [0.01, 0.25] BH 3.3 0.01 | BH 95% limit 0.0142 | s_hst 1.47->1.25 v0 4.93->4.85 d 1.808->1.802 | count chi2 10->10 | 211 fits 46+210 s
+[27/40, 32 min, 0 misses]
+hst155 16014: gain 1.7 (SE 1.7) at mu 0.005 a 0.0' | extended 1.3 [0.005, 0.25] BH 1.7 0.005 | BH 95% limit 0.0086 | s_hst 1.36->1.25 v0 4.86->4.83 d 1.798->1.796 | count chi2 13->13 | 126 fits 42+140 s
+[28/40, 34 min, 0 misses]
+hstrise 17013: gain 3.2 (SE 4.0) at mu 0.01 a 0.0' | extended 2.2 [0.01, 0.25] BH 3.2 0.01 | BH 95% limit 0.0113 | s_hst 1.49->1.23 v0 4.81->4.74 d 1.760->1.754 | count chi2 15->15 | 225 fits 27+210 s
+[29/40, 34 min, 0 misses]
+hstrise 17014: gain 8.8 (SE 3.7) at mu 0.01 a 0.0' | extended 6.8 [0.01, 0.25] BH 8.8 0.01 | BH 95% limit 0.0137 | s_hst 1.38->1.16 v0 4.84->4.77 d 1.758->1.754 | count chi2 15->15 | 193 fits 38+193 s
+[30/40, 35 min, 0 misses]
+hst155 16015: gain 0.7 (SE 1.0) at mu 0.005 a 0.5' | extended 0.7 [0.005, 0.5] BH -0.2 0.005 | BH 95% limit 0.0060 | s_hst 1.44->1.35 v0 4.82->4.79 d 1.776->1.773 | count chi2 15->14 | 166 fits 64+155 s
+[31/40, 36 min, 0 misses]
+hst155 16016: gain 0.2 (SE 0.7) at mu 0.005 a 1.0' | extended 0.2 [0.005, 1.0] BH -0.7 0.005 | BH 95% limit 0.0057 | s_hst 1.24->1.20 v0 4.86->4.83 d 1.775->1.774 | count chi2 7->7 | 101 fits 35+112 s
+[32/40, 36 min, 0 misses]
+hst155 16017: gain 0.0 (SE 0.0) at mu 0.0 a 0.0' | extended -0.1 [0.005, 2.0] BH -1.5 0.005 | BH 95% limit 0.0048 | s_hst 1.42->1.42 v0 4.83->4.83 d 1.806->1.806 | count chi2 8->8 | 98 fits 31+106 s
+[33/40, 38 min, 0 misses]
+hstrise 17015: gain 4.6 (SE 3.9) at mu 0.01 a 0.0' | extended 2.8 [0.01, 0.25] BH 4.6 0.01 | BH 95% limit 0.0132 | s_hst 1.54->1.30 v0 4.86->4.80 d 1.786->1.787 | count chi2 11->10 | 225 fits 69+218 s
+[34/40, 38 min, 0 misses]
+hstrise 17016: gain 6.2 (SE 3.6) at mu 0.01 a 0.0' | extended 5.6 [0.01, 0.25] BH 6.2 0.01 | BH 95% limit 0.0138 | s_hst 1.42->1.19 v0 4.80->4.75 d 1.781->1.782 | count chi2 11->11 | 225 fits 28+216 s
+[35/40, 39 min, 0 misses]
+hstrise 17017: gain 7.2 (SE 5.9) at mu 0.01 a 0.0' | extended 2.1 [0.01, 0.25] BH 7.2 0.01 | BH 95% limit 0.0142 | s_hst 1.40->1.17 v0 4.89->4.82 d 1.793->1.791 | count chi2 12->11 | 241 fits 35+234 s
+[36/40, 41 min, 0 misses]
+hst155 16018: gain 1.3 (SE 1.7) at mu 0.005 a 0.0' | extended 1.1 [0.005, 0.25] BH 1.3 0.005 | BH 95% limit 0.0104 | s_hst 1.32->1.19 v0 4.84->4.80 d 1.788->1.786 | count chi2 4->4 | 179 fits 37+180 s
+[37/40, 42 min, 0 misses]
+hst155 16019: gain 0.0 (SE 0.7) at mu 0.005 a 1.0' | extended 0.0 [0.005, 1.0] BH -0.9 0.005 | BH 95% limit 0.0054 | s_hst 1.27->1.23 v0 4.79->4.77 d 1.789->1.790 | count chi2 7->7 | 138 fits 30+144 s
+[38/40, 42 min, 0 misses]
+hstrise 17018: gain 7.5 (SE 3.2) at mu 0.01 a 0.0' | extended 6.6 [0.01, 0.25] BH 7.5 0.01 | BH 95% limit 0.0134 | s_hst 1.39->1.18 v0 4.87->4.82 d 1.780->1.782 | count chi2 4->4 | 205 fits 50+186 s
+[39/40, 42 min, 0 misses]
+hstrise 17019: gain 5.6 (SE 3.9) at mu 0.01 a 0.0' | extended 3.7 [0.01, 0.25] BH 5.6 0.01 | BH 95% limit 0.0144 | s_hst 1.46->1.24 v0 4.78->4.70 d 1.776->1.769 | count chi2 6->6 | 222 fits 38+150 s
+[40/40, 44 min, 0 misses]
+hst155: n 20, gain >= M4 (21.2): 0, p = 0.048; gains median 0.3, max 1.9; above G95 0.698: 6
+   s_hst without mass 1.33 (1.18-1.52), M4 1.53; innermost HST ring without mass 1.015 +- 0.019, M4 1.077
+   best (mu, a): [(0.005, 0.25), (0.0, 0.0), (0.07, 4.0), (0.01, 1.0), (0.0, 0.0), (0.005, 1.0), (0.005, 1.0), (0.01, 1.0), (0.01, 2.0), (0.005, 0.5), (0.005, 0.5), (0.0, 0.0), (0.005, 1.0), (0.005, 0.5), (0.005, 0.0), (0.005, 0.5), (0.005, 1.0), (0.0, 0.0), (0.005, 0.0), (0.005, 1.0)]
+   not converged: 0; mean time 211 s
+hstrise: n 20, gain >= M4 (21.2): 0, p = 0.048; gains median 5.4, max 13.8; above G95 0.698: 20
+   s_hst without mass 1.41 (1.25-1.54), M4 1.53; innermost HST ring without mass 1.088 +- 0.017, M4 1.077
+   best (mu, a): [(0.01, 0.25), (0.005, 0.0), (0.005, 0.0), (0.005, 0.0), (0.005, 0.0), (0.01, 0.0), (0.01, 0.0), (0.005, 0.0), (0.01, 0.0), (0.01, 0.0), (0.01, 0.0), (0.01, 0.25), (0.01, 0.0), (0.01, 0.0), (0.01, 0.0), (0.01, 0.0), (0.01, 0.0), (0.01, 0.0), (0.01, 0.0), (0.01, 0.0)]
+   not converged: 0; mean time 290 s

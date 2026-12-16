@@ -1,0 +1,192 @@
+King {'W0': 4.5, 'g': 2.25}: lnL -200284.665, stored -200284.665
+Multi-mass {'W0': 3.5, 'g': 2.5, 'delta': 0.2}: lnL -200293.358, stored -200293.358
+          model     errors   set  group        n       R  sig_model    lam  e_lam   lnTR  e_lnTR    gain
+56         King     fitted   hst   ring    534.0   0.350      0.526  1.090  0.024 -0.009   0.046   8.042
+57         King     fitted   hst   ring    533.0   0.630      0.524  1.065  0.024 -0.043   0.046   4.746
+58         King     fitted   hst   ring    533.0   0.873      0.522  1.045  0.023  0.076   0.047   3.577
+59         King     fitted   hst   ring    533.0   1.090      0.520  1.003  0.023 -0.016   0.047   0.069
+60         King     fitted   hst   ring    533.0   1.322      0.518  0.992  0.022  0.041   0.047   0.418
+61         King     fitted   hst   ring    534.0   1.633      0.513  1.001  0.023 -0.058   0.047   0.739
+62         King     fitted   hst    all   3200.0   0.979      0.521  1.035  0.009 -0.002   0.019   7.139
+63         King     fitted   hst  mass2    256.0   0.954      0.521  1.094  0.035 -0.055   0.067   4.528
+64         King     fitted   hst  mass3   1411.0   1.022      0.520  1.033  0.014  0.037   0.029   3.816
+65         King     fitted   hst  mass4   1533.0   0.948      0.521  1.025  0.013 -0.028   0.028   2.327
+66         King     fitted  gaia   ring   1179.0   2.499      0.500  1.009  0.010  0.006   0.021   0.632
+67         King     fitted  gaia   ring   1629.0   3.459      0.481  1.022  0.011  0.072   0.024   5.439
+68         King     fitted  gaia   ring   2109.0   4.835      0.452  0.991  0.010  0.036   0.021   0.557
+69         King     fitted  gaia   ring   2399.0   6.728      0.414  0.971  0.009  0.059   0.019   9.275
+70         King     fitted  gaia   ring   2478.0   9.372      0.369  0.971  0.009  0.052   0.019   8.406
+71         King     fitted  gaia   ring   2525.0  13.243      0.319  0.974  0.011  0.111   0.024  11.808
+72         King     fitted  gaia   ring   2833.0  18.621      0.269  0.967  0.016  0.099   0.035   6.837
+73         King     fitted  gaia   ring   4205.0  26.387      0.220  1.031  0.024  0.041   0.052   1.113
+74         King     fitted  gaia   ring   7355.0  37.054      0.175  1.223  0.045  0.303   0.083  16.048
+75         King     fitted  gaia   ring  13238.0  51.953      0.132  1.966  0.111 -0.397   0.119  27.683
+76         King     fitted  gaia    all  39950.0  31.690      0.273  0.990  0.004  0.062   0.008  25.046
+77         King     fitted  gaia  mass2  10245.0  37.348      0.236  0.993  0.012  0.094   0.026   6.646
+78         King     fitted  gaia  mass3  19929.0  33.127      0.265  0.996  0.006  0.061   0.013  10.684
+79         King     fitted  gaia  mass4   9776.0  17.049      0.321  0.985  0.006  0.058   0.012   9.189
+80         King     fitted   los   ring    373.0   1.162      4.486  1.055  0.032    NaN     NaN   1.972
+81         King     fitted   los   ring    372.0   2.220      4.359  0.957  0.032    NaN     NaN   0.692
+82         King     fitted   los   ring    373.0   3.029      4.227  0.966  0.034    NaN     NaN   0.431
+83         King     fitted   los   ring    372.0   3.965      4.063  1.009  0.036    NaN     NaN   0.030
+84         King     fitted   los   ring    373.0   5.039      3.867  1.030  0.034    NaN     NaN   0.440
+85         King     fitted   los   ring    372.0   6.228      3.651  0.973  0.033    NaN     NaN   0.327
+86         King     fitted   los   ring    373.0   7.901      3.391  0.955  0.033    NaN     NaN   0.848
+87         King     fitted   los   ring    373.0  10.535      2.893  0.957  0.041    NaN     NaN   0.512
+88         King     fitted   los    all   2981.0   4.448      3.899  0.992  0.014    NaN     NaN   0.152
+89         King     fitted   los  mass4   2960.0   4.459      3.897  0.992  0.014    NaN     NaN   0.159
+90         King  reference   hst   ring    534.0   0.350      0.526  1.132  0.022  0.000   0.042  22.552
+91         King  reference   hst   ring    533.0   0.630      0.524  1.109  0.022 -0.034   0.042  15.588
+92         King  reference   hst   ring    533.0   0.873      0.522  1.088  0.022  0.067   0.043  11.526
+93         King  reference   hst   ring    533.0   1.090      0.520  1.046  0.021 -0.015   0.043   2.616
+94         King  reference   hst   ring    533.0   1.322      0.518  1.033  0.021  0.036   0.043   1.708
+95         King  reference   hst   ring    534.0   1.633      0.513  1.046  0.021 -0.058   0.042   3.664
+96         King  reference   hst    all   3200.0   0.979      0.521  1.078  0.009 -0.000   0.017  45.882
+97         King  reference   hst  mass2    256.0   0.954      0.521  1.135  0.033 -0.051   0.061  11.174
+98         King  reference   hst  mass3   1411.0   1.022      0.520  1.077  0.013  0.034   0.026  20.378
+99         King  reference   hst  mass4   1533.0   0.948      0.521  1.069  0.013 -0.022   0.025  17.673
+100        King  reference  gaia   ring   1179.0   2.499      0.500  1.018  0.010  0.009   0.021   3.017
+101        King  reference  gaia   ring   1629.0   3.459      0.481  1.038  0.011  0.080   0.022   9.684
+102        King  reference  gaia   ring   2109.0   4.835      0.452  1.015  0.010 -0.004   0.020   1.034
+103        King  reference  gaia   ring   2399.0   6.728      0.414  0.975  0.009  0.058   0.019   7.564
+104        King  reference  gaia   ring   2478.0   9.372      0.369  0.973  0.009  0.052   0.019   7.712
+105        King  reference  gaia   ring   2525.0  13.243      0.319  0.975  0.011  0.111   0.024  11.791
+106        King  reference  gaia   ring   2833.0  18.621      0.269  0.965  0.016  0.098   0.035   7.096
+107        King  reference  gaia   ring   4205.0  26.387      0.220  1.028  0.025  0.043   0.053   0.937
+108        King  reference  gaia   ring   7355.0  37.054      0.175  1.218  0.046  0.304   0.084  15.327
+109        King  reference  gaia   ring  13238.0  51.953      0.132  1.962  0.111 -0.400   0.119  26.869
+110        King  reference  gaia    all  39950.0  31.690      0.273  0.995  0.004  0.061   0.008  25.018
+111        King  reference  gaia  mass2  10245.0  37.348      0.236  1.012  0.012  0.091   0.025   7.443
+112        King  reference  gaia  mass3  19929.0  33.127      0.265  1.006  0.006  0.061   0.013  11.436
+113        King  reference  gaia  mass4   9776.0  17.049      0.321  0.985  0.005  0.061   0.011  11.542
+114        King  reference   los   ring    373.0   1.162      4.486  1.137  0.030    NaN     NaN   4.063
+115        King  reference   los   ring    372.0   2.220      4.359  0.945  0.018    NaN     NaN   2.011
+116        King  reference   los   ring    373.0   3.029      4.227  0.959  0.021    NaN     NaN   1.645
+117        King  reference   los   ring    372.0   3.965      4.063  1.027  0.032    NaN     NaN   0.292
+118        King  reference   los   ring    373.0   5.039      3.867  1.066  0.035    NaN     NaN   2.541
+119        King  reference   los   ring    372.0   6.228      3.651  0.991  0.026    NaN     NaN   0.078
+120        King  reference   los   ring    373.0   7.901      3.391  0.982  0.029    NaN     NaN   0.198
+121        King  reference   los   ring    373.0  10.535      2.893  0.990  0.038    NaN     NaN   0.037
+122        King  reference   los    all   2981.0   4.448      3.899  1.042  0.012    NaN     NaN   1.770
+123        King  reference   los  mass4   2960.0   4.459      3.897  1.041  0.012    NaN     NaN   1.542
+180  Multi-mass     fitted   hst   ring    534.0   0.350      0.517  1.097  0.025 -0.011   0.047   8.995
+181  Multi-mass     fitted   hst   ring    533.0   0.630      0.516  1.072  0.024 -0.045   0.047   5.388
+182  Multi-mass     fitted   hst   ring    533.0   0.873      0.515  1.051  0.024  0.078   0.048   4.034
+183  Multi-mass     fitted   hst   ring    533.0   1.090      0.513  1.008  0.023 -0.016   0.048   0.112
+184  Multi-mass     fitted   hst   ring    533.0   1.322      0.511  0.996  0.023  0.042   0.048   0.377
+185  Multi-mass     fitted   hst   ring    534.0   1.633      0.507  1.002  0.023 -0.058   0.049   0.710
+186  Multi-mass     fitted   hst    all   3200.0   0.979      0.513  1.040  0.010 -0.002   0.020   8.879
+187  Multi-mass     fitted   hst  mass2    256.0   0.954      0.518  1.089  0.035 -0.055   0.068   3.994
+188  Multi-mass     fitted   hst  mass3   1411.0   1.022      0.514  1.036  0.015  0.038   0.030   4.157
+189  Multi-mass     fitted   hst  mass4   1533.0   0.948      0.512  1.033  0.014 -0.029   0.028   3.623
+190  Multi-mass     fitted  gaia   ring   1179.0   2.499      0.495  1.012  0.011  0.003   0.022   0.824
+191  Multi-mass     fitted  gaia   ring   1629.0   3.459      0.478  1.025  0.011  0.079   0.022   6.569
+192  Multi-mass     fitted  gaia   ring   2109.0   4.835      0.452  1.004  0.009  0.003   0.019   0.121
+193  Multi-mass     fitted  gaia   ring   2399.0   6.728      0.416  0.968  0.009  0.061   0.020   8.693
+194  Multi-mass     fitted  gaia   ring   2478.0   9.372      0.372  0.964  0.009  0.055   0.019   9.341
+195  Multi-mass     fitted  gaia   ring   2525.0  13.243      0.323  0.974  0.010  0.092   0.023  13.114
+196  Multi-mass     fitted  gaia   ring   2833.0  18.621      0.273  0.961  0.015  0.110   0.032   7.973
+197  Multi-mass     fitted  gaia   ring   4205.0  26.387      0.226  1.015  0.021  0.033   0.047   0.506
+198  Multi-mass     fitted  gaia   ring   7355.0  37.054      0.182  1.189  0.043  0.291   0.081  15.828
+199  Multi-mass     fitted  gaia   ring  13238.0  51.953      0.142  1.793  0.102 -0.314   0.119  23.533
+200  Multi-mass     fitted  gaia    all  39950.0  31.690      0.276  0.987  0.004  0.060   0.008  22.573
+201  Multi-mass     fitted  gaia  mass2  10245.0  37.348      0.241  0.993  0.012  0.092   0.025   6.722
+202  Multi-mass     fitted  gaia  mass3  19929.0  33.127      0.269  0.994  0.006  0.060   0.013  10.727
+203  Multi-mass     fitted  gaia  mass4   9776.0  17.049      0.322  0.981  0.006  0.059   0.012   7.170
+204  Multi-mass     fitted   los   ring    373.0   1.162      4.425  1.065  0.035    NaN     NaN   2.690
+205  Multi-mass     fitted   los   ring    372.0   2.220      4.317  0.967  0.035    NaN     NaN   0.371
+206  Multi-mass     fitted   los   ring    373.0   3.029      4.201  0.972  0.036    NaN     NaN   0.239
+207  Multi-mass     fitted   los   ring    372.0   3.965      4.053  1.011  0.035    NaN     NaN   0.049
+208  Multi-mass     fitted   los   ring    373.0   5.039      3.873  1.026  0.035    NaN     NaN   0.312
+209  Multi-mass     fitted   los   ring    372.0   6.228      3.669  0.967  0.033    NaN     NaN   0.467
+210  Multi-mass     fitted   los   ring    373.0   7.901      3.418  0.946  0.033    NaN     NaN   1.177
+211  Multi-mass     fitted   los   ring    373.0  10.535      2.930  0.945  0.041    NaN     NaN   0.808
+212  Multi-mass     fitted   los    all   2981.0   4.448      3.889  0.994  0.014    NaN     NaN   0.081
+213  Multi-mass     fitted   los  mass4   2960.0   4.459      3.887  0.994  0.014    NaN     NaN   0.086
+214  Multi-mass  reference   hst   ring    534.0   0.350      0.517  1.150  0.023 -0.000   0.042  29.021
+215  Multi-mass  reference   hst   ring    533.0   0.630      0.516  1.126  0.022 -0.034   0.042  20.866
+216  Multi-mass  reference   hst   ring    533.0   0.873      0.515  1.104  0.022  0.067   0.043  15.683
+217  Multi-mass  reference   hst   ring    533.0   1.090      0.513  1.061  0.021 -0.015   0.043   4.615
+218  Multi-mass  reference   hst   ring    533.0   1.322      0.511  1.047  0.021  0.036   0.043   3.121
+219  Multi-mass  reference   hst   ring    534.0   1.633      0.507  1.059  0.021 -0.058   0.042   5.285
+220  Multi-mass  reference   hst    all   3200.0   0.979      0.513  1.094  0.009 -0.000   0.017  66.293
+221  Multi-mass  reference   hst  mass2    256.0   0.954      0.518  1.140  0.033 -0.050   0.061  12.301
+222  Multi-mass  reference   hst  mass3   1411.0   1.022      0.514  1.090  0.013  0.034   0.026  28.078
+223  Multi-mass  reference   hst  mass4   1533.0   0.948      0.512  1.089  0.013 -0.022   0.025  28.435
+224  Multi-mass  reference  gaia   ring   1179.0   2.499      0.495  1.022  0.011  0.005   0.023   3.929
+225  Multi-mass  reference  gaia   ring   1629.0   3.459      0.478  1.036  0.010  0.079   0.022  11.021
+226  Multi-mass  reference  gaia   ring   2109.0   4.835      0.452  1.009  0.009 -0.000   0.018   0.668
+227  Multi-mass  reference  gaia   ring   2399.0   6.728      0.416  0.971  0.009  0.060   0.021   7.926
+228  Multi-mass  reference  gaia   ring   2478.0   9.372      0.372  0.962  0.009  0.052   0.019   9.988
+229  Multi-mass  reference  gaia   ring   2525.0  13.243      0.323  0.966  0.011  0.095   0.024  14.012
+230  Multi-mass  reference  gaia   ring   2833.0  18.621      0.273  0.950  0.015  0.113   0.033  10.220
+231  Multi-mass  reference  gaia   ring   4205.0  26.387      0.226  1.001  0.023  0.037   0.050   0.280
+232  Multi-mass  reference  gaia   ring   7355.0  37.054      0.182  1.165  0.044  0.299   0.084  12.554
+233  Multi-mass  reference  gaia   ring  13238.0  51.953      0.142  1.826  0.105 -0.400   0.121  20.334
+234  Multi-mass  reference  gaia    all  39950.0  31.690      0.276  0.990  0.004  0.059   0.008  20.430
+235  Multi-mass  reference  gaia  mass2  10245.0  37.348      0.241  1.003  0.012  0.091   0.025   6.795
+236  Multi-mass  reference  gaia  mass3  19929.0  33.127      0.269  1.001  0.006  0.061   0.013  10.681
+237  Multi-mass  reference  gaia  mass4   9776.0  17.049      0.322  0.980  0.005  0.063   0.011   8.468
+238  Multi-mass  reference   los   ring    373.0   1.162      4.425  1.142  0.027    NaN     NaN   5.704
+239  Multi-mass  reference   los   ring    372.0   2.220      4.317  0.944  0.019    NaN     NaN   1.382
+240  Multi-mass  reference   los   ring    373.0   3.029      4.201  0.953  0.021    NaN     NaN   1.439
+241  Multi-mass  reference   los   ring    372.0   3.965      4.053  1.027  0.030    NaN     NaN   0.335
+242  Multi-mass  reference   los   ring    373.0   5.039      3.873  1.066  0.034    NaN     NaN   1.990
+243  Multi-mass  reference   los   ring    372.0   6.228      3.669  0.976  0.027    NaN     NaN   0.371
+244  Multi-mass  reference   los   ring    373.0   7.901      3.418  0.969  0.031    NaN     NaN   0.317
+245  Multi-mass  reference   los   ring    373.0  10.535      2.930  0.978  0.047    NaN     NaN   0.042
+246  Multi-mass  reference   los    all   2981.0   4.448      3.889  1.042  0.011    NaN     NaN   3.831
+247  Multi-mass  reference   los  mass4   2960.0   4.459      3.887  1.042  0.011    NaN     NaN   3.630
+chi2 King        fitted    gaia lam = 1:   139.6 / 10 rings;  T/R as in the model:   83.0
+chi2 King        fitted    hst  lam = 1:    25.8 / 6 rings;  T/R as in the model:    5.9
+chi2 King        fitted    los  lam = 1:    10.3 / 8 rings
+chi2 King        reference gaia lam = 1:   145.2 / 10 rings;  T/R as in the model:   83.3
+chi2 King        reference hst  lam = 1:    88.6 / 6 rings;  T/R as in the model:    5.9
+chi2 King        reference los  lam = 1:    39.6 / 8 rings
+chi2 Multi-mass  fitted    gaia lam = 1:   130.7 / 10 rings;  T/R as in the model:   78.7
+chi2 Multi-mass  fitted    hst  lam = 1:    29.2 / 6 rings;  T/R as in the model:    5.9
+chi2 Multi-mass  fitted    los  lam = 1:    10.9 / 8 rings
+chi2 Multi-mass  reference gaia lam = 1:   142.1 / 10 rings;  T/R as in the model:   80.0
+chi2 Multi-mass  reference hst  lam = 1:   120.1 / 6 rings;  T/R as in the model:    5.8
+chi2 Multi-mass  reference los  lam = 1:    47.6 / 8 rings
+wrote C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data\interim\NGC6121_residuals_v3.csv
+          model     R        n  n_cluster  n_field  pull
+3          King   2.3    775.0      683.0     11.8   3.0
+7          King   3.0   1046.0     1044.0     24.1  -0.7
+11         King   3.8   1262.0     1370.6     43.6  -4.0
+15         King   4.8   1518.0     1555.7     75.9  -2.8
+19         King   6.1   1684.0     1635.7    133.5  -2.0
+23         King   7.8   1768.0     1496.7    220.9   1.2
+27         King   9.9   1741.0     1273.6    369.7   2.4
+31         King  12.6   1774.0      992.7    607.2   4.4
+35         King  16.0   1907.0      716.8    987.8   4.9
+39         King  20.3   2153.0      476.0   1592.9   1.8
+43         King  25.9   3018.0      288.3   2571.8   3.0
+47         King  32.9   4408.0      156.2   4161.9   1.4
+51         King  41.8   6704.0       71.1   6713.1  -1.0
+55         King  53.2  10192.0       24.3  10650.9  -4.7
+127  Multi-mass   2.3    775.0      655.3     11.8   4.2
+131  Multi-mass   3.0   1046.0     1023.1     24.1  -0.0
+135  Multi-mass   3.8   1262.0     1372.9     43.6  -4.1
+139  Multi-mass   4.8   1518.0     1584.8     75.9  -3.5
+143  Multi-mass   6.1   1684.0     1678.7    133.5  -3.0
+147  Multi-mass   7.8   1768.0     1530.6    220.9   0.4
+151  Multi-mass   9.9   1741.0     1285.3    369.6   2.1
+155  Multi-mass  12.6   1774.0      982.6    607.1   4.6
+159  Multi-mass  16.0   1907.0      694.8    987.7   5.5
+163  Multi-mass  20.3   2153.0      453.8   1592.8   2.4
+167  Multi-mass  25.9   3018.0      273.4   2571.6   3.2
+171  Multi-mass  32.9   4408.0      150.4   4161.6   1.5
+175  Multi-mass  41.8   6704.0       72.3   6712.7  -1.0
+179  Multi-mass  53.2  10192.0       28.2  10650.3  -4.7
+chi2 of the counts (14 rings):
+ model       group 
+King        all       125.2
+            gaia@2     33.5
+            gaia@3     81.0
+            gaia@4     48.3
+Multi-mass  all       152.9
+            gaia@2     31.0
+            gaia@3     88.0
+            gaia@4     64.1
+wrote C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\figures\fitstar\NGC6121_residuals_v3.png

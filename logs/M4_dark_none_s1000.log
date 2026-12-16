@@ -1,0 +1,10 @@
+none 1000: gain 0.0 (SE 0.0) at mu 0.0 a 0.0' | extended -0.0 [0.005, 4.0] BH -3.0 0.005 | BH 95% limit 0.0029 | s_hst 1.14->1.14 v0 4.71->4.71 d 1.758->1.758 | count chi2 10->10 | 120 fits 36+468 s
+none 1001: gain 0.0 (SE 0.0) at mu 0.0 a 0.0' | extended -0.1 [0.005, 4.0] BH -4.9 0.005 | BH 95% limit 0.0017 | s_hst 1.15->1.15 v0 4.75->4.75 d 1.769->1.769 | count chi2 4->4 | 118 fits 43+463 s
+none 1002: gain 0.0 (SE 0.1) at mu 0.01 a 4.0' | extended 0.0 [0.01, 4.0] BH -1.0 0.005 | BH 95% limit 0.0052 | s_hst 1.14->1.13 v0 4.92->4.89 d 1.818->1.817 | count chi2 8->8 | 156 fits 40+653 s
+none 1003: gain 0.2 (SE 0.5) at mu 0.04 a 4.0' | extended 0.2 [0.04, 4.0] BH -2.8 0.005 | BH 95% limit 0.0027 | s_hst 1.19->1.19 v0 4.75->4.64 d 1.772->1.771 | count chi2 5->5 | 146 fits 53+577 s
+none 1004: gain 1.4 (SE 1.9) at mu 0.005 a 0.0' | extended 0.8 [0.005, 0.25] BH 1.4 0.005 | BH 95% limit 0.0068 | s_hst 1.09->0.99 v0 4.81->4.77 d 1.799->1.797 | count chi2 9->9 | 124 fits 33+440 s
+none 1005: gain 0.7 (SE 1.3) at mu 0.02 a 2.0' | extended 0.7 [0.02, 2.0] BH -1.1 0.005 | BH 95% limit 0.0043 | s_hst 1.13->1.06 v0 4.78->4.70 d 1.802->1.798 | count chi2 4->4 | 161 fits 60+529 s
+none 1006: gain 0.0 (SE 0.0) at mu 0.0 a 0.0' | extended -0.0 [0.005, 4.0] BH -2.0 0.005 | BH 95% limit 0.0041 | s_hst 1.06->1.06 v0 4.81->4.81 d 1.792->1.792 | count chi2 9->9 | 132 fits 42+478 s
+none 1007: gain 0.2 (SE 0.8) at mu 0.005 a 1.0' | extended 0.2 [0.005, 1.0] BH -1.4 0.005 | BH 95% limit 0.0045 | s_hst 1.12->1.08 v0 4.77->4.74 d 1.776->1.772 | count chi2 12->12 | 144 fits 41+430 s
+none 1008: gain 0.0 (SE 0.0) at mu 0.0 a 0.0' | extended -0.0 [0.005, 4.0] BH -2.0 0.005 | BH 95% limit 0.0038 | s_hst 1.18->1.18 v0 4.78->4.78 d 1.770->1.770 | count chi2 8->8 | 122 fits 100+332 s
+none 1009: gain 0.0 (SE 0.0) at mu 0.0 a 0.0' | extended -0.0 [0.005, 4.0] BH -4.2 0.005 | BH 95% limit 0.0022 | s_hst 1.08->1.08 v0 4.90->4.90 d 1.796->1.796 | count chi2 14->14 | 157 fits 53+390 s

@@ -26,6 +26,7 @@ RES = []
 
 
 def check(name, val, tol):
+    """Record one test and print PASS or FAIL: it passes if val is finite and within tol."""
     ok = bool(np.isfinite(val) and val <= tol)
     RES.append(ok)
     print(f"[{'PASS' if ok else 'FAIL'}] {name}: {val:.3g} (tol {tol:g})", flush=True)
@@ -86,5 +87,17 @@ T = vdf_table(M, R=np.geomspace(0.05, 0.8 * m.r_t, 8), n=34, keep3=False)
 P = M.project(T.R)
 check("M6 VDF table vs projected sigma_los^2 (Mode I, BH + CL)",
       np.max(np.abs(T.mom["sz2"] / P["sig_los"] ** 2 - 1)), 0.02)
+
+# M7: cored cluster (M4's best King shape): the cusp stays small and the BH RAISES the dispersion everywhere inside
+mc = solve_mode2(f1_lowered_isothermal(2.25), h_isotropic(), 4.5)
+rc = density_from_mode2(mc)
+C0 = build_mode1(rc, mc.r_t)
+Rc = np.array([0.03, 0.1, 0.2, 0.3, 0.5])
+for mu in (0.002, 0.01):
+    Cb = build_mode1(rc, mc.r_t, M_bh=mu * C0.M_star)
+    check(f"M7 cored, BH mu={mu}: sigma_los above no BH at 0.03-0.5 r0 (min ratio - 1 > 0)",
+          -float(np.min(Cb.project(Rc)["sig_los"] / C0.project(Rc)["sig_los"] - 1)), 0.0)
+    check(f"M7 cored, BH mu={mu}: cusp mass < 1.5 M_bh", Cb.M_cusp / Cb.M_bh, 1.5)
+    check(f"M7 cored, BH mu={mu}: f1 >= 0", max(-Cb.g_neg, 0.0), 1e-6)
 
 print(f"\n{sum(RES)}/{len(RES)} passed ({time.time() - t0:.0f} s)")

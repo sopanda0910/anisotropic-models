@@ -20,7 +20,9 @@ for quantitative work.
 import numpy as np
 
 MS_EDGES = (0.1, 0.3, 0.5, 0.65, 0.75)
-WD_EDGES = (0.5, 0.65, 0.8, 1.4)
+# 0.45: below the lightest white dwarf, 0.109 m_TO + 0.394 = 0.487 for m_TO = 0.85 (an edge at
+# 0.5 used to drop those from progenitors of 0.85-0.97 Msun, ~3% of the cluster mass)
+WD_EDGES = (0.45, 0.65, 0.8, 1.4)
 
 
 def present_day_mf(a_low=0.5, a_high=1.5, m_TO=0.85, f_NS=0.05, f_BH=0.0, ms_edges=MS_EDGES,
@@ -101,3 +103,50 @@ def tracer_masses(name, m_TO=0.85):
     except (FileNotFoundError, ValueError):
         out["los"] = m_TO
     return out
+
+
+# ---------------------------------------------------------------------------------------------
+# Per-star masses for the multi-mass per-star likelihood (THEORY §14.4)
+# E(B-V) from Harris (1996, 2010 edition). A_band = R_band E(B-V); R_G ~ 2.74 (Casagrande &
+# VandenBerg 2018, typical cool stars), R_F606W ~ 2.8. M4's dust has an anomalous R_V ~ 3.8
+# and differential reddening; this matters at the 0.1 mag level, i.e. ~0.01 Msun here.
+EBV = {"NGC104": 0.04, "NGC288": 0.03, "NGC2808": 0.22, "NGC3201": 0.24, "NGC6121": 0.35,
+       "NGC6397": 0.18, "NGC6752": 0.04, "NGC7078": 0.10, "NGC5139": 0.12}
+R_BAND = {"G": 2.74, "F606W": 2.8}
+SET_BAND = {"gaia": "G", "los": "G", "hst": "F606W"}
+
+
+def ms_edges(m_TO=0.85, ms_edges_=MS_EDGES):
+    """Edges of the main-sequence mass bins of present_day_mf (the MS components come first,
+    in this order)."""
+    return np.array(list(ms_edges_) + [m_TO])
+
+
+def star_masses(data, name, m_TO=0.85, M_TO=4.0, slope=0.085, ebv=None):
+    """Mass of each star of each dataset (dict set name -> array) from its apparent magnitude:
+    absolute magnitude M = mag - DM - A_band, then mass_from_absmag (m_TO above the turn-off,
+    so giants and subgiants get m_TO). Stars without a magnitude (some LOS stars) get m_TO,
+    as LOS samples are dominated by giants. Placeholder for isochrone masses with a binary
+    prior (§14.4)."""
+    p = data.params
+    dm = 5 * np.log10(p["D"] * 100)
+    if ebv is None:
+        key = p["name"].replace("_", "").replace(" ", "")
+        if key not in EBV:
+            raise KeyError(f"no E(B-V) for {p['name']}: pass ebv=")
+        ebv = EBV[key]
+    out = {}
+    for key, s in data.sets.items():
+        parent = s.get("parent", key)
+        band = SET_BAND[parent]
+        mag = np.asarray(s["mag"], float)
+        m = mass_from_absmag(mag - dm - R_BAND[band] * ebv, m_TO, M_TO, slope)
+        out[key] = np.where(np.isfinite(mag), m, m_TO)
+    return out
+
+
+def ms_component(m, m_TO=0.85, ms_edges_=MS_EDGES):
+    """Index of the main-sequence component (bin of present_day_mf) containing mass m; stars
+    at m_TO (giants, turn-off) go to the top MS bin."""
+    e = ms_edges(m_TO, ms_edges_)
+    return np.clip(np.searchsorted(e, np.asarray(m, float), side="right") - 1, 0, len(e) - 2)

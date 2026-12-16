@@ -1,0 +1,32 @@
+PASS  O1 rigid rotator: closed-form f_even vs numerical orientation average  err = 2.97e-06 (tol 2e-03)
+PASS  O2 rigid rotator: rho<v_phi> from H vs brute-force velocity grid       err = 5.48e-05 (tol 1e-02)
+PASS  O3 rigid rotator: <v_phi>/(omega R) -> 1 near the centre (r = 0.05 r0) err = 1.01e-04 (tol 2e-02)
+INFO  O3 <v_phi>/(omega R) at r = [0.05, 0.1, 0.2]: [0.9999, 0.9999, 1.0]
+INFO  O4 ShapeCurves with rotation: 0s
+PASS  O4 frame: rotation axis maps to (0, sin i, cos i)                      err = 0.00e+00 (tol 1e-12)
+PASS  O4 MC vs ShapeCurves: sig_R (rel., 8 annuli, N=400000)                 err = 1.11e-02 (tol 2e-02)
+PASS  O4 MC vs ShapeCurves: sig_T (rel., 8 annuli, N=400000)                 err = 1.20e-02 (tol 2e-02)
+PASS  O4 MC vs ShapeCurves: sig_los (rel., 8 annuli, N=400000)               err = 1.42e-02 (tol 2e-02)
+PASS  O4 MC vs ShapeCurves: |vT| (abs., in units of sigma)                   err = 6.22e-03 (tol 2e-02)
+PASS  O4 MC vs ShapeCurves: |A_los| (abs., in units of sigma)                err = 3.63e-02 (tol 4e-02)
+INFO  O4 R=0.32 n=13381: sig_R MC +0.885 / model 0.893, sig_T MC +0.880 / model 0.869, vT MC +0.209 / model 0.203, sig_los MC +0.887 / model 0.893, A_los MC +0.157 / model 0.159
+INFO  O4 R=0.47 n=26564: sig_R MC +0.895 / model 0.885, sig_T MC +0.847 / model 0.843, vT MC +0.264 / model 0.268, sig_los MC +0.882 / model 0.885, A_los MC +0.192 / model 0.205
+INFO  O4 R=0.71 n=46490: sig_R MC +0.873 / model 0.867, sig_T MC +0.807 / model 0.802, vT MC +0.327 / model 0.328, sig_los MC +0.871 / model 0.867, A_los MC +0.246 / model 0.244
+INFO  O4 R=1.05 n=68046: sig_R MC +0.835 / model 0.835, sig_T MC +0.750 / model 0.749, vT MC +0.369 / model 0.370, sig_los MC +0.839 / model 0.835, A_los MC +0.274 / model 0.268
+INFO  O4 R=1.55 n=79885: sig_R MC +0.778 / model 0.778, sig_T MC +0.682 / model 0.678, vT MC +0.382 / model 0.381, sig_los MC +0.784 / model 0.778, A_los MC +0.281 / model 0.270
+INFO  O4 R=2.30 n=74054: sig_R MC +0.691 / model 0.693, sig_T MC +0.593 / model 0.590, vT MC +0.363 / model 0.363, sig_los MC +0.698 / model 0.693, A_los MC +0.249 / model 0.253
+INFO  O4 R=3.41 n=51937: sig_R MC +0.578 / model 0.581, sig_T MC +0.488 / model 0.485, vT MC +0.319 / model 0.319, sig_los MC +0.582 / model 0.581, A_los MC +0.224 / model 0.219
+INFO  O4 R=4.97 n=24081: sig_R MC +0.450 / model 0.451, sig_T MC +0.371 / model 0.370, vT MC +0.255 / model 0.257, sig_los MC +0.444 / model 0.451, A_los MC +0.158 / model 0.175
+PASS  O5 fit_scales recovers r0                                              err = 2.94e-05 (tol 1e-03)
+PASS  O5 fit_scales recovers v0                                              err = 2.20e-04 (tol 1e-03)
+PASS  O5 fit_scales recovers d (PM vs LOS)                                   err = 3.88e-04 (tol 2e-03)
+PASS  O6 orientation-average table (L1=inf) vs closed-form rigid rotator     err = 5.55e-03 (tol 1e-02)
+PASS  O7 axisym moments (rho, <vr2>, <vth2>, <vph2>, <vph>) vs brute force   err = 4.41e-05 (tol 1e-03)
+PASS  O8 axisym vs spherical projection, kappa family: sig_R (R < 0.5 r_t)   err = 2.61e-03 (tol 1e-02)
+PASS  O8 axisym vs spherical projection, kappa family: sig_T (R < 0.5 r_t)   err = 5.48e-03 (tol 1e-02)
+PASS  O8 axisym vs spherical projection, kappa family: sig_los (R < 0.5 r_t) err = 2.61e-03 (tol 1e-02)
+PASS  O8 axisym vs spherical projection, kappa family: vT (R < 0.5 r_t)      err = 3.45e-03 (tol 1e-02)
+PASS  O8 axisym vs spherical projection, kappa family: A_los (R < 0.5 r_t)   err = 3.23e-03 (tol 1e-02)
+PASS  O8 kappa family is round: max |ellipticity|                            err = 5.55e-15 (tol 1e-03)
+
+20 passed, 0 failed

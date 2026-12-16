@@ -1,0 +1,11 @@
+hstrise 9401: gain 9.0 (SE 3.5) at mu 0.01 a 0.0' | extended 6.4 [0.01, 0.25] BH 9.0 0.01 | BH 95% limit 0.0146 | s_hst 1.52->1.29 v0 4.80->4.73 d 1.792->1.788 | count chi2 4->3 | 307 fits 16+200 s
+time 217 s, 307 fits, 0.7 s per fit
+profile: [(0.0, 6.39, (0.01, 0.25)), (0.0025, 7.1, (0.01, 0.25)), (0.005, 7.7, (0.005, 0.25)), (0.0075, 8.47, (0.005, 0.25)), (0.01, 8.95, (0.005, 4.0)), (0.0125, 8.8, (0.04, 4.0)), (0.015, 7.34, (0.07, 4.0)), (0.0175, 4.19, (0.07, 4.0))]
+(1) dips (mass, fall, rise): none
+(2) mb 0.0: profile 6.39, all 26 extended masses 6.41 at (0.01, 0.25), missed 0.02
+(2) mb 0.005: profile 7.70, all 26 extended masses 7.71 at (0.005, 0.25), missed 0.01
+(2) mb 0.01: profile 8.95, all 26 extended masses 8.95 at (0.005, 4.0), missed -0.01
+(2) mb 0.015: profile 7.34, all 26 extended masses 7.35 at (0.07, 4.0), missed 0.01
+(2) largest miss of the hill climb 0.02 (396 extra fits)
+(3) converged: True True
+(4) best [0.01, 0.0], best BH [0.01, 0.0] gain 8.95, 95% limit 0.0146, truth ()

@@ -33,6 +33,11 @@ ORIG = {g.canonical_name(n) for n in g.SURVEY}
 
 
 def main():
+    """Repeat the anisotropy against Roche-filling test on the extended sample.
+
+    Writes filling_check.csv and the correlations for the original, new and combined samples, and draws
+    f_aniso_vs_filling_ext.png.
+    """
     s = pd.read_csv(os.path.join(OUT, "survey_table.csv"))
     pop = pd.read_csv(os.path.join(g.ROOT, "figures", "population", "population_table.csv"))
     df = s.merge(pop[["name", "rh_rJ_peri", "rh_rt", "logNrelax", "r_peri", "logM", "ecc"]], on="name", how="left").copy()
@@ -65,27 +70,34 @@ def main():
     print(df[cols].round(3).to_string())
     print(json.dumps(res, indent=1))
 
-    fig, ax = plt.subplots(figsize=(7.5, 5))
+    fig, ax = plt.subplots(figsize=(8.5, 6))
     for smp, mk in (("original15", "o"), ("new", "D")):
         for slow, fc in ((True, None), (False, "none")):
             d = df[(df["sample"] == smp) & (df.slow == slow)]
             col = "#257de0" if smp == "original15" else "#ec4647"
             ax.errorbar(d.rh_rJ_peri, d.tmean, yerr=d.et13, fmt=mk, ms=6, color=col,
                         mfc=col if slow else "none", ecolor="#bbbbbb", lw=0.8,
-                        label=f"{'original 15' if smp == 'original15' else 'new'}, "
-                              f"{'slow (v/σ<0.3)' if slow else 'rotator (v/σ≥0.3)'}")
+                        label=f"{'first sample' if smp == 'original15' else 'new clusters'}, "
+                              f"{'slow rotators (v/σ < 0.3)' if slow else 'rotators (v/σ ≥ 0.3)'}")
     for _, r in df.iterrows():
-        ax.annotate(r["display"].split(" (")[0], (r.rh_rJ_peri, r.tmean), xytext=(3, 3),
-                    textcoords="offset points", fontsize=6.5)
+        name = r["display"].split(" (")[0]
+        # labels go to the upper right of the point, except where they would cover each other
+        dx, dy, ha = {"M2": (5, -11, "left"), "NGC 6352": (-4, -13, "right"), "M107": (6, -9, "left"),
+                      "M10": (-6, 2, "right"), "ω Cen": (-6, 4, "right"), "NGC 288": (-6, -10, "right"),
+                      "M92": (-6, -3, "right"), "M12": (5, -10, "left")}.get(name, (4, 4, "left"))
+        ax.annotate(name, (r.rh_rJ_peri, r.tmean), xytext=(dx, dy), ha=ha, textcoords="offset points", fontsize=7.5)
     ax.axhline(1, c="k", lw=0.6)
     ax.set_xscale("log")
-    ax.set_xlabel("Roche filling r_h,m / r_J(pericentre)")
-    ax.set_ylabel("mean t = √(σ_T²+⟨v_T⟩²)/σ_R at 1–8 r_h  (<1 radial, >1 tangential)")
-    a, b = res.get("original15_slow:rh_rJ_peri", {}), res.get("all_slow:rh_rJ_peri", {})
-    ax.set_title(f"slow rotators: ρ = {a.get('rho', np.nan):+.2f} (p = {a.get('p', np.nan):.3f}, N = {a.get('N', 0)}) "
-                 f"original → {b.get('rho', np.nan):+.2f} (p = {b.get('p', np.nan):.3f}, N = {b.get('N', 0)}) all",
-                 fontsize=9)
-    ax.legend(fontsize=7, loc="upper left")
+    ticks = [0.05, 0.07, 0.1, 0.15, 0.2, 0.3]
+    ax.set_xticks(ticks, [f"{t:g}" for t in ticks])
+    ax.set_xticks([], minor=True)
+    ax.set_xlabel(r"tidal filling: half-mass radius / Jacobi radius at pericentre, $r_{h,m}/r_J$")
+    ax.set_ylabel(r"mean $\sqrt{\sigma_T^2+\langle v_T\rangle^2}\,/\,\sigma_R$ at 1–8 $r_h$   (< 1 radial, > 1 tangential)")
+    q = [res.get(f"{k}:rh_rJ_peri", {}) for k in ("original15_slow", "new_slow", "all_slow")]
+    ax.set_title("Rank correlation of anisotropy with tidal filling, slow rotators only\n" + "; ".join(
+        f"{lab} {r.get('rho', np.nan):+.2f} (p = {r.get('p', np.nan):.3f}, N = {r.get('N', 0)})"
+        for lab, r in zip(("first sample", "new", "all"), q)), fontsize=8.5)
+    ax.legend(fontsize=8, loc="lower right")
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "f_aniso_vs_filling_ext.png"), dpi=150)
     plt.close(fig)

@@ -17,6 +17,7 @@ _GL = {}
 
 
 def _gl(n):
+    """Cached Gauss-Legendre nodes and weights on [0, 1]."""
     if n not in _GL:
         x, w = np.polynomial.legendre.leggauss(n)
         _GL[n] = (0.5 * (x + 1), 0.5 * w)  # nodes/weights on [0, 1]

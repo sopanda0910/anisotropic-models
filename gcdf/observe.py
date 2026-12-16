@@ -97,6 +97,7 @@ class ShapeCurves:
         self.r_t = model.r_t
 
     def _init_axisym(self, model, rot, incl_deg, R, n_pa, nz, table):
+        """Observable curves of a rotating model seen at inclination incl_deg (degrees; 90 = edge-on)."""
         R = np.geomspace(model.r[1] * 10, model.r_t * 0.9, 60) if R is None else np.asarray(R, float)
         self.R, self.incl_deg = R, incl_deg
         tab = table if table is not None else AxisymTable(model, rot)
@@ -166,6 +167,7 @@ def load_profiles(name, r_max_frac_rt=0.5, include_faint=False):
     out = {"params": par, "sets": []}
 
     def add(fname, R, cols, key, unit, label, tracer):
+        """Append one binned profile from data/interim, if the file exists and has finite points inside r_cut."""
         path = os.path.join(INTERIM, fname)
         if not os.path.exists(path):
             return

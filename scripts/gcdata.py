@@ -396,13 +396,16 @@ def xd_component_loglik(u, S, rbin, cell, fit):
 # Maximum-likelihood moments in a bin
 # ---------------------------------------------------------------------------
 def _num_hessian(f, x, h=1e-3):
+    """Matrix of second derivatives of f at x by central differences of step h."""
     n = len(x)
     H = np.zeros((n, n))
     f0 = f(x)
     for i in range(n):
         for j in range(i, n):
-            ei = np.zeros(n); ei[i] = h
-            ej = np.zeros(n); ej[j] = h
+            ei = np.zeros(n)
+            ei[i] = h
+            ej = np.zeros(n)
+            ej[j] = h
             if i == j:
                 H[i, i] = (f(x + ei) - 2 * f0 + f(x - ei)) / h ** 2
             else:
@@ -412,12 +415,19 @@ def _num_hessian(f, x, h=1e-3):
 
 
 def _fit(nll, x0, fix_first_fallback=False):
+    """Minimise a negative log-likelihood and return the solution with its covariance matrix.
+
+    Nelder-Mead finds the minimum, BFGS polishes it, and the inverse Hessian gives the covariance. With
+    fix_first_fallback, if the Hessian cannot be inverted because the first parameter (the mixture
+    fraction) ran to its limit, the other errors are computed with that parameter held fixed.
+    """
     r = optimize.minimize(nll, x0, method="Nelder-Mead",
                           options=dict(maxiter=20000, maxfev=20000, xatol=1e-6, fatol=1e-6))
     r = optimize.minimize(nll, r.x, method="BFGS")
     x = r.x
 
     def _cov(f, xx):
+        """Inverse Hessian of f at xx; raises LinAlgError if it is not a valid covariance."""
         H = _num_hessian(f, xx)
         c = np.linalg.inv(H)
         if not np.all(np.isfinite(c)) or np.any(np.diag(c) < 0):
@@ -445,19 +455,23 @@ def fit_pm_bin(muR, muT, cRR, cRT, cTT, logLf=None, eta0=0.95, fix_mean=False, s
     use_mix = logLf is not None
 
     def unpack(t):
+        """Fit parameters -> (member fraction, mean v_R, mean v_T, sigma_R, sigma_T)."""
         i = 0
         if use_mix:
-            eta = 1 / (1 + np.exp(-t[0])); i = 1
+            eta = 1 / (1 + np.exp(-t[0]))
+            i = 1
         else:
             eta = 1.0
         if fix_mean:
             mR = mT = 0.0
         else:
-            mR, mT = t[i], t[i + 1]; i += 2
+            mR, mT = t[i], t[i + 1]
+            i += 2
         sR, sT = np.exp(t[i]), np.exp(t[i + 1])
         return eta, mR, mT, sR, sT
 
     def nll(t):
+        """-ln L: Gaussian cluster, convolved with each star's error ellipse, plus the field density."""
         eta, mR, mT, sR, sT = unpack(t)
         lc = logN2(muR - mR, muT - mT, cRR + sR * sR, cRT, cTT + sT * sT)
         if use_mix:
@@ -498,16 +512,19 @@ def fit_los_bin(v, ev, v_out=None, s_out=None, eta0=0.97, fixed_mean=None):
     use_mix = v_out is not None
 
     def unpack(t):
+        """Fit parameters -> (member fraction, mean velocity, dispersion)."""
         i = 0
         eta = 1 / (1 + np.exp(-t[0])) if use_mix else 1.0
         i = 1 if use_mix else 0
         if fixed_mean is None:
-            mu = t[i]; i += 1
+            mu = t[i]
+            i += 1
         else:
             mu = fixed_mean
         return eta, mu, np.exp(t[i])
 
     def nll(t):
+        """-ln L: Gaussian cluster plus a broad Gaussian background, both convolved with each star's error."""
         eta, mu, s = unpack(t)
         var = s * s + ev * ev
         lc = -0.5 * np.log(2 * np.pi * var) - 0.5 * (v - mu) ** 2 / var
@@ -528,7 +545,8 @@ def fit_los_bin(v, ev, v_out=None, s_out=None, eta0=0.97, fixed_mean=None):
     i = 1 if use_mix else 0
     out = dict(n=len(v), eta=eta, mu=mu, s=s)
     if fixed_mean is None:
-        out["e_mu"] = np.sqrt(cov[i, i]); i += 1
+        out["e_mu"] = np.sqrt(cov[i, i])
+        i += 1
     out["e_s"] = s * np.sqrt(cov[i, i])
     return out
 
@@ -540,11 +558,13 @@ def fit_los_rotation(v, ev, pa_deg, v_out=None, s_out=None, eta0=0.97):
     use_mix = v_out is not None
 
     def model(t):
+        """Mean velocity at each star's position angle (constant + sinusoid) and the dispersion."""
         i = 1 if use_mix else 0
         v0, a1, a2, ls = t[i:i + 4]
         return v0 + a1 * np.sin(pa) + a2 * np.cos(pa), np.exp(ls)
 
     def nll(t):
+        """-ln L of the sinusoid + dispersion, with the broad background if a mixture is used."""
         mu, s = model(t)
         var = s * s + ev * ev
         lc = -0.5 * np.log(2 * np.pi * var) - 0.5 * (v - mu) ** 2 / var
