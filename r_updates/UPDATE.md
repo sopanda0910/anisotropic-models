@@ -1,6 +1,6 @@
 # Black holes and dark matter in globular clusters with f(E, L) models: progress update
 
-16 December 2026. Test cluster: M4 (NGC 6121). Data: Gaia DR4, HST proper motions, line-of-sight velocities.
+16 December 2026; §8.6 and the summary added 17 December. Test cluster: M4 (NGC 6121). Data: Gaia DR4, HST proper motions, line-of-sight velocities.
 
 **Contents**
 
@@ -27,12 +27,16 @@ I followed your scheme on M4: take ρ(r) from star counts, hold it fixed, vary t
 | Question | Answer so far | Status |
 |---|---|---|
 | Which f are acceptable for M4? | Isotropic inside, tangentially biased outside: σ_T/σ_R rises from 1.00 in the core to about 1.14 at 12–20′ (3–4 r_h). Radial bias is strongly disfavoured. | Firm, given the assumptions in §10 |
-| Upper limit on a black hole | No detection. ln L falls below the usual 95% threshold at 0.8–0.9% of the stellar mass (about 600–700 M☉). | **Not yet a valid limit.** The same method gave 0.83% for a fake cluster containing a 1% black hole (§8.4) |
-| Upper limit on dark matter at large r | None for M4. In an early, optimistic pseudo-data test, a halo holding about 10–25% of the stellar mass inside r_t would be noticed. | Not started on real data |
+| Upper limit on a black hole | Jeans models (§8.6): 95% limit 1.63% of M_* (profile), 1.51% (MCMC); M_• = 790 ± 220 M☉, < 1150 M☉. About 1% of extra central mass is preferred, but a remnant cluster fits as well. | **Calibrated**: 33/33 fake clusters have limits above the truth. Models checked for f ≥ 0 |
+| Upper limit on dark matter at large r | Dark mass inside 15′ (7.8 pc) < 0.12 M_* ≈ 9 × 10³ M☉ (95%). The apparent halo signal at larger radii comes from tidally heated stars beyond the pericentric Jacobi radius (≈ 22′) (§8.6). | **Calibrated** inside 15′ (16/16 fakes). No limit beyond 15′ without a tidal model |
 | Where is the centre? | Held at the catalogue position. | Not yet varied |
-| Mass segregation | Multi-mass models are built and fitted, but not combined with the central-mass test. | Open |
+| Mass segregation | Ordinary segregation cannot fake the central mass; stellar BHs (1–2% of the mass) give a much more extended excess (§8.6). | Done in equilibrium multimass models; a compact BH subsystem remains possible |
 
-The main lesson is that **the core density matters more than anything else I tried**. My earlier models extrapolated ρ(r) inward from Gaia counts at R > 2′ and made the core too shallow. That alone produced a spurious signal of a central dark mass of about 2%. With HST counts in the core, most of it disappeared (§8.1, §8.3). The remaining error in ρ(r) is also what makes the current limit unreliable.
+The main lesson is that **the core density matters more than anything else I tried**. My earlier models extrapolated ρ(r) inward from Gaia counts at R > 2′ and made the core too shallow. That alone produced a spurious signal of a central dark mass of about 2%. With HST counts in the core, most of it disappeared (§8.1, §8.3). The remaining error in ρ(r) made the DF limit of §8.4 unreliable.
+
+The Jeans models of §8.6 (added 17 December) let ρ(r) move within the counts. They are fast enough to calibrate every limit on 16–33 fake clusters, and the limits in the table come from them. Two lessons from §8.6:
+- **The black-hole limit is calibrated.** It holds in every fake cluster tried.
+- **Beyond about 15′ the tide dominates.** M4's tidal heating at pericentre, not dark matter, sets the outer kinematics, so the dark-matter limit can only be stated inside 15′.
 
 ---
 
@@ -264,6 +268,64 @@ These fits came before the density correction, so their numbers will change.
 - **Unbound stars.** Adding the tail improved ln L by 81. None of 16 fake clusters without unbound stars gained more than 8. In fake clusters that contain them, leaving them out gives a false tidal edge 2–3 times too far out. This matters for any dark-matter limit, because unbound stars also keep σ high at large r.
 - **Mass segregation.** Multi-mass models with s_j ∝ m_j^(−δ) did not beat single-mass models in M4: the best δ = 0.2 model was 9 worse in ln L. This is not evidence that M4 is unsegregated, because the mass function and remnants were assumed, the models were isotropic, and only Gaia counts were used.
 
+### 8.6 Jeans models with calibrated limits (added 17 December)
+
+You suggested Vitral et al. (2022, MNRAS; arXiv:2202.01599). Following it, I moved the mass question to spherical Jeans models fitted star by star. Each model takes 0.4 ms, so a full profile in the BH mass takes 5–10 minutes and a large set of fake clusters is affordable. The DF models remain the check that a Jeans solution has an f ≥ 0. THEORY §24 has the details.
+
+- **Tracer density.** ν(r) is the counts-based density of §8.1, times a smooth correction exp Σ c_k B_k(ln r) with 8 B-spline terms, each with a N(0, 1) prior. So ρ(r) varies within what the counts allow, as §8.4 showed it must.
+- **Anisotropy.** β(r) = (β₀ + β∞ y)/(1 + y), with y = (r/r_a)^n (Baes & van Hese 2007).
+- **Mass.** Mass follows light, plus a point mass μM_*, plus a dark Plummer sphere μ_d M_* of scale a_d.
+- **Cusp.** With a BH, ν carries a stellar cusp of free slope γ_c joined at k·GM_•/σ₀², as you suggested.
+- **Data.** The same data as before. Distance D has the catalogue prior; M_* is free.
+- **Necessary conditions.** Every model must satisfy β ≤ γ/2 (An & Evans 2006), and γ ≥ β + ½ where the BH dominates.
+- **f ≥ 0 check.** I checked the best models with the exact DF (CL anisotropy fitted to the Jeans β). With γ_c = 0.55, which the fit first chose, f < 0. A scan gave f ≥ 0 only for γ_c ≥ 0.75, so that is now the lower bound. The new best models have f ≥ 0. Inside 12′ the DF reproduces the Jeans β to 0.03–0.06 and the shapes of the dispersion profiles to 2–3.5%.
+
+![Calibration of the black-hole limit](figures/jeans_calibration.png)
+
+*Figure 12. Purpose: to show that the BH limit can now be trusted. Left: best fit (circles) and 95% upper limit (triangles) against the true BH mass for 33 fake clusters with M4's density, anisotropy, errors and field. Bars mark the true masses; the dotted line is M4's limit. Right: how much a BH improves ln L, by true mass; the dotted line is M4.*
+
+**Black hole.**
+
+- **Calibration on fake clusters.** Every one of 33 fake clusters (11 each at 0, 0.5 and 1%) has its limit above the true mass. Mean biases are below 0.1%. Fakes without a BH gain 0–1.3 in ln L from one.
+- **M4.** Best 1.25% of M_*, 95% limit 1.63%, gain 7.1. Keeping only stars inside 15′ gives the same: 1.25%, 1.61%.
+- **MCMC.** With flat priors: μ = 1.03% (+0.28/−0.29), 95% upper limit 1.51%. With M_* = 7.6 × 10⁴ M☉ that is **790 ± 220 M☉, below 1150 M☉ at 95%**, and γ_c = 1.07 (0.83–1.40).
+
+**Black hole or remnants?** The data need about 1% of M_* of extra central mass but cannot say what it is (Figure 13a).
+
+- Fake clusters with no BH, but 1.2% of M_* in a remnant cluster of scale 0.1′ or 0.5′, are fitted as a BH of up to 1.5%.
+- An extended dark mass fits those fakes better, but only by 0–3 in ln L.
+- M4 prefers 2% of M_* at 0.24′ (0.13 pc) over the BH by 1.3. With one extra parameter, that is no preference.
+- Vitral et al. reached the same conclusion for NGC 6397.
+
+![Dark-mass tests](figures/jeans_dark_tests.png)
+
+*Figure 13. Purpose: to show what the data can and cannot say about dark mass. (a) Fake clusters with a remnant cluster and no BH: gain from a BH (x) against the extra gain from an extended mass (y); the star is M4, and the dotted line is where one extra parameter pays for itself. (b) M4: ln L against the dark mass inside 15′, for Plummer scales 10′, 30′ and 100′, with all stars (dashed) and with only stars inside 15′ (solid). (c) Fake clusters cut at 15′: best fit and 95% limit against the true dark mass inside 15′; the dotted line is M4's limit.*
+
+**Dark matter at large radius.**
+
+- **What all the stars seem to show.** With all stars, M4 seems to want a halo of about 80% of M_* at scale 30′ (a gain of 19, almost all from the Gaia proper motions). No fake cluster without dark matter gains more than 1.2. I do not believe it is dark matter.
+- **Where it comes from (Figure 14).** Binned Gaia dispersions flatten beyond about 15′, and the no-dark-matter model falls below them at 20–28′.
+- **Not the errors.** Stars with errors above and below the median give the same dispersions in every bin.
+- **The tide.** M4's pericentre is 0.62 kpc. With a flat rotation curve, its Jacobi radius there is about 12 pc ≈ 22′, against about 100′ at apocentre (Baumgardt's r_t). The stars at 20–40′ are therefore tidally heated or unbound, as in §8.5. A steady spherical model can imitate their larger σ only with extra mass.
+- **Test.** Keeping only stars inside 15′ (about 0.7 r_J at pericentre, 2 r_h) removes the signal: the gains drop to 0.5 at a 10′ scale and 2.9 at 30′.
+- **Limit.** The data inside 15′ constrain the dark mass inside 15′. Both scales give the same limit: **less than 0.12 M_* (about 9 × 10³ M☉) inside 7.8 pc, at 95%**.
+- **Calibration.** 16 fake clusters were cut the same way (11 without dark matter, 5 with 0.12 M_* inside 15′). All 16 limits lie above the truth (Figure 13c).
+- **No limit on an outer halo.** A halo mostly outside 15′ cannot be constrained without modelling the tide. Uncut fakes with 30% at 30′ were covered only 3 times in 5.
+
+![Outer dispersions](figures/jeans_outer_dispersion.png)
+
+*Figure 14. Purpose: to locate the apparent dark-matter signal. Gaia proper-motion dispersions, radial (top) and tangential (bottom), against projected radius. Points are fitted in radial bins without a dispersion model: all stars (black), and stars with smaller (blue) and larger (orange) errors. Curves are Jeans fits without dark matter (solid) and with the preferred halo (dashed). Left: M4. Right: a fake cluster without dark matter, for comparison.*
+
+**Mass segregation.** The Jeans fit assumes that mass follows the tracer stars (0.5–0.9 M☉, near the turn-off). In multimass King models (δ = ½, W₀ = 5–8, white dwarfs and 5% of neutron stars retained) I measured how much more mass lies inside r than that assumption gives (Figure 15).
+
+- **No stellar BHs.** There is no excess: at most +0.07% inside 0.05 r_h, and negative further out. The turn-off tracers are more concentrated than the total mass, so ordinary segregation works *against* a false BH.
+- **Stellar BHs holding 1–2% of the mass.** The excess is spread over about 0.3 r_h (≈ 2′): +0.2–0.3% inside 0.05 r_h and +0.4–0.6% inside 0.1 r_h. That is far less concentrated than M4's point-like 1.25%.
+- **What is not excluded.** A compact dark subsystem of stellar BHs or neutron stars, decoupled from the stars as in N-body models, is not described by these models. It is the extended-mass alternative of Figure 13a, which the data cannot tell from a single BH.
+
+![Mass segregation](figures/segregation_excess.png)
+
+*Figure 15. Purpose: to test whether mass segregation can produce M4's central mass. Mass inside r beyond the mass-follows-light prediction, in % of the total, against r over the 3D half-mass radius (3.95 pc = 7.3′ for M4), for multimass King models with W₀ = 6 (solid) and 7 (dashed). Colours give the mass fraction in stellar BHs. Grey band: M4's central mass from the Jeans fit. Dotted line: the scale of M4's best extended dark mass.*
+
 ---
 
 ## 9. Results I have withdrawn
@@ -289,11 +351,16 @@ You may have heard some of these.
 
 **Next steps, in order**
 
-1. Fit ρ(r), anisotropy, velocity scale, distance and BH mass together, from several starting points. Repeat the three fake clusters, then run enough of them to measure how often the limit holds.
-2. Let the centre vary within its uncertainty.
-3. Add mass segregation to the fixed-density models, so that dark remnants compete with the BH.
-4. Use the same machinery for a dark halo at large r, with unbound stars included.
-5. Repeat on a second cluster. The models were developed on M4, so M4 cannot confirm them independently.
+*Done 17 December (§8.6):*
+- Joint fit of ρ(r), anisotropy, scales, distance and BH, with limits calibrated on 33 fakes.
+- An extended dark mass competing with the BH.
+- A dark halo, limited to inside 15′.
+- The size of the excess central mass that mass segregation can produce.
+
+*Still to do:*
+1. Let the centre vary within its uncertainty.
+2. Model the tidally heated stars beyond about 15′, for example with the unbound-star DFs of §8.5, so that a halo at larger radii can be tested.
+3. Repeat on a second cluster (NGC 6397 would allow a direct comparison with Vitral et al.). The models were developed on M4, so M4 cannot confirm them independently.
 
 **Questions for you**
 
@@ -538,5 +605,10 @@ The first two tests used the old density.
 | [figures/](figures/) | All figures in this document |
 | [test_results/](test_results/) | Validation output, M4 fits and fake-cluster logs |
 | [check_textbook_equations.py](check_textbook_equations.py) | Stand-alone check for §11 (numpy and scipy only) |
+
+The Jeans work of §8.6 is in the repository as:
+- `gcdf/jeans.py` (model), `gcdf/jeanslike.py` (likelihood), `scripts/jeans_fit.py` (profiles and MCMC) and `tests/validate_jeans.py` (24 tests against Plummer, Osipkov–Merritt and the DF models);
+- `scripts/jeans_df_check.py` (the f ≥ 0 check), `scripts/jeans_outer_diag.py` (Figure 14), `scripts/jeans_cut.py` (the 15′ cut) and `scripts/segregation_excess.py` (Figure 15);
+- `scripts/jeans_calib_summary.py` and `scripts/jeans_dark_summary.py` (Figures 12 and 13).
 
 In the repository, `theory/THEORY.md` has the full theory notes, `PLAN.md` the dated log including failed attempts, and `docs/` the data and survey reports.

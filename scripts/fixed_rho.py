@@ -29,6 +29,7 @@ sys.path[:0] = [ROOT, os.path.join(ROOT, "scripts")]
 from gcdf import likelihood as LK  # noqa: E402
 from gcdf.escapers import _rho  # noqa: E402
 from gcdf.darkcore import Base, DarkCore  # noqa: E402
+from gcdf.flexcore import surface_excess  # noqa: E402
 from gcdf.fastfix import fit_one, FastEscaper  # noqa: E402
 from gcdf.freeform import FreeForm, Fit  # noqa: E402
 from freeform_run import load  # noqa: E402
@@ -94,21 +95,29 @@ class Counts:
         self.x = np.geomspace(0.004, 61, 500)
         self.xi = np.geomspace(self.pos["Rmin"], self.pos["Rmax"], 600)
 
-    def shape(self, q):
-        """Surface density of the model q as a function of R [arcmin], normalised to 1 at the centre."""
+    def shape(self, q, base=None, model=None):
+        """Surface density of the model q as a function of R [arcmin], normalised to 1 at the centre.
+
+        base, model (optional, THEORY §23): the gcdf.flexcore.ShapedBase built on the same q and the DarkCore of the
+        velocity model. The counts then see the same density as the velocities: the core correction m(r) and, with
+        a black hole, its cusp. Without them this is the escaper model alone, as before.
+        """
         e = FastEscaper(q[0], q[1], np.exp(q[3]), np.exp(q[4]))
         r0 = np.exp(q[2])
         s = surface(e, np.minimum(self.x / r0, e.r_edge * 0.99999))
+        if base is not None or model is not None:
+            s = s + surface_excess(base, self.x / r0, model)
         s[self.x / r0 >= e.r_edge] = 1e-300
         s = np.maximum(s / s[0], 1e-300)
         return lambda R: np.exp(np.interp(np.log(np.maximum(R, 0.004)), np.log(self.x), np.log(s)))
 
-    def lnl(self, q, full=False):
+    def lnl(self, q, full=False, base=None, model=None):
         """ln L of the Gaia and HST counts for density q. Number of stars and field density are maximised over.
 
         full=True returns (Gaia ln L, HST ln L, normalisation of the cluster profile, field density, shape function).
+        base, model: as in shape(), to include the core correction and the black-hole cusp.
         """
-        s = self.shape(q)
+        s = self.shape(q, base, model)
         # G: expected Gaia stars per unit normalisation, with completeness
         G = np.trapezoid(
             2 * np.pi * self.xi**2 * LK._completeness_at(self.pos, self.xi) * s(self.xi), np.log(self.xi)

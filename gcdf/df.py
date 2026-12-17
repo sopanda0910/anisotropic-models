@@ -15,6 +15,7 @@ Anisotropy factors h(E, L) (THEORY sections in brackets):
   h_beta_of_E(beta_fn)                L^(-2 beta(eps))  naive idea, diagnostic only    [§7.1-7.3]
   h_michie(ra)                        exp(-L^2 / (2 ra^2))   (sigma = 1)               [§8]
   h_cuddeford_louis(ra, alpha)        [1 + L^2/(2 ra^2 eps)]^(-alpha(eps))           [§7.4]
+  h_two_radius(ra, alpha, r_in, beta_in)  CL with a central zone of anisotropy beta_in  [§23]
   h_circularity(A_fn, pot)            1 + A(eps) sin(2 pi c)/c * Tr(E,Lc)/Tr(E,cLc)  [§9]
   Osipkov-Merritt is not of product form: use DF_OM (f = f1(Q), Q = E + L^2/(2 ra^2)). [§8]
 
@@ -162,6 +163,31 @@ def h_cuddeford_louis(ra, alpha, E_max=0.0):
     def h(E, L):
         eps = np.maximum(E_max - np.asarray(E, float), 1e-300)
         return np.power(1.0 + L * L / (2 * ra * ra * eps), -afn(eps))
+    return h
+
+
+def h_two_radius(ra, alpha, r_in=np.inf, beta_in=0.0, E_max=0.0, E_off=0.0):
+    """Cuddeford-Louis factor with a separately adjustable central region (THEORY §23):
+
+         h = [1 + x_in]^(-beta_in) * [1 + x_a]^(-(alpha - beta_in)),
+         x_in = L^2 / (2 r_in^2 (eps + E_off)),   x_a = L^2 / (2 ra^2 (eps + E_off)),   eps = E_max - E.
+
+    With r_in < ra the anisotropy has three zones:
+        r << r_in          isotropic (needed in a flat core: f = L^(-2 beta) g(E) forces rho ~ r^(-2 beta));
+        r_in << r << ra    beta ~ beta_in   (the central anisotropy that can mimic or hide a black hole);
+        r >> ra            beta ~ alpha     (the outer anisotropy, as in plain Cuddeford-Louis).
+    r_in = inf or beta_in = 0 gives back h_cuddeford_louis(ra, alpha). r_in -> 0 gives Cuddeford's (1991)
+    L^(-2 beta_in) form at the centre, which is allowed only inside a cusp (An & Evans 2006: gamma >= 2 beta_0)."""
+    if not (np.isfinite(r_in) and beta_in != 0):
+        beta_in = 0.0  # no central zone
+
+    def h(E, L):
+        e = np.maximum(E_max - np.asarray(E, float), 0.0) + E_off
+        e = np.maximum(e, 1e-300)
+        out = np.power(1.0 + L * L / (2 * ra * ra * e), -(alpha - beta_in)) if np.isfinite(ra) else 1.0
+        if np.isfinite(r_in) and beta_in != 0:
+            out = out * np.power(1.0 + L * L / (2 * r_in * r_in * e), -beta_in)
+        return out
     return h
 
 

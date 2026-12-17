@@ -1,0 +1,14 @@
+dark_0.3_30.0_20223: loaded in 0.3 s; truth {'bh': 0.0, 'mu_d': 0.3, 'a_d': 30.0, 'seed': 20223, 's_hst_true': 1.0731807092911567, 'ra': 3.0, 'alpha': -2.0}
+  mu_d = 0.0000: lnL -158267.09  starts [ 0.   -0.01 -0.   -0.  ]  beta0 +0.00 beta_inf -0.40 xa 10.6' D 1.793 M 7.62e+04  gdsai +0.001  17 s
+  mu_d = 0.0200: lnL -158266.92  starts [ 0.   -0.   -0.02 -0.   -0.  ]  beta0 +0.00 beta_inf -0.40 xa 10.5' D 1.793 M 7.61e+04  gdsai +0.001  20 s
+  mu_d = 0.0500: lnL -158266.70  starts [ 0.   -0.   -0.   -0.01 -0.  ]  beta0 +0.00 beta_inf -0.38 xa 10.2' D 1.794 M 7.59e+04  gdsai +0.001  21 s
+  mu_d = 0.1000: lnL -158266.47  starts [-0.01 -0.   -0.   -0.17  0.  ]  beta0 +0.00 beta_inf -0.37 xa 9.9' D 1.794 M 7.55e+04  gdsai +0.001  17 s
+  mu_d = 0.1500: lnL -158266.39  starts [-0.02 -0.02 -0.04 -0.    0.  ]  beta0 +0.00 beta_inf -0.35 xa 9.5' D 1.795 M 7.52e+04  gdsai +0.001  21 s
+  mu_d = 0.2000: lnL -158266.45  starts [-0.  0. -0. -0. -0.]  beta0 +0.00 beta_inf -0.33 xa 9.1' D 1.795 M 7.48e+04  gdsai +0.001  30 s
+  mu_d = 0.3000: lnL -158266.93  starts [-0.01  0.   -0.01 -0.   -0.  ]  beta0 +0.00 beta_inf -0.30 xa 8.4' D 1.797 M 7.42e+04  gdsai +0.001  23 s
+  mu_d = 0.4000: lnL -158267.86  starts [-0.   -0.   -0.   -0.01  0.  ]  beta0 +0.00 beta_inf -0.27 xa 7.7' D 1.798 M 7.35e+04  gdsai +0.001  29 s
+  mu_d = 0.6000: lnL -158270.85  starts [-0. -0. -0. -0.  0.]  beta0 +0.00 beta_inf -0.22 xa 6.5' D 1.800 M 7.23e+04  gdsai +0.001  26 s
+  mu_d = 0.8000: lnL -158275.07  starts [-0. -0. -0.  0. -0.]  beta0 +0.00 beta_inf -0.19 xa 5.5' D 1.801 M 7.11e+04  gdsai +0.000  35 s
+  mu_d = 1.0000: lnL -158280.29  starts [ 0.   -1.41 -0.   -0.   -0.01]  beta0 +0.00 beta_inf -0.16 xa 4.9' D 1.803 M 7e+04  gdsai +0.000  31 s
+  mu_d = 1.5000: lnL -158296.67  starts [-0.   -0.    0.   -1.33 -0.01]  beta0 -0.02 beta_inf -0.13 xa 4.3' D 1.807 M 6.74e+04  gdsai +0.000  30 s
+mu_d: best 0.15, 95% upper limit 0.3873; truth {'bh': 0.0, 'mu_d': 0.3, 'a_d': 30.0, 'seed': 20223, 's_hst_true': 1.0731807092911567, 'ra': 3.0, 'alpha': -2.0}; total 300 s

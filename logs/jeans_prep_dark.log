@@ -1,0 +1,17 @@
+mask: 523 of 39950 Gaia stars cut
+setup 10 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.012_0.1_20201.npz  stars {'hst': 3200, 'gaia': 39023, 'los': 2981, 'hst_count': 3463}  at 20 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.012_0.5_20211.npz  stars {'hst': 3200, 'gaia': 39527, 'los': 2981, 'hst_count': 3463}  at 30 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.3_30.0_20221.npz  stars {'hst': 3200, 'gaia': 39350, 'los': 2981, 'hst_count': 3463}  at 39 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.012_0.1_20202.npz  stars {'hst': 3200, 'gaia': 39615, 'los': 2981, 'hst_count': 3463}  at 48 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.012_0.5_20212.npz  stars {'hst': 3200, 'gaia': 39493, 'los': 2981, 'hst_count': 3463}  at 57 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.3_30.0_20222.npz  stars {'hst': 3200, 'gaia': 39310, 'los': 2981, 'hst_count': 3463}  at 66 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.012_0.1_20203.npz  stars {'hst': 3200, 'gaia': 39545, 'los': 2981, 'hst_count': 3463}  at 75 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.012_0.5_20213.npz  stars {'hst': 3200, 'gaia': 39446, 'los': 2981, 'hst_count': 3463}  at 83 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.3_30.0_20223.npz  stars {'hst': 3200, 'gaia': 39822, 'los': 2981, 'hst_count': 3463}  at 92 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.012_0.1_20204.npz  stars {'hst': 3200, 'gaia': 39519, 'los': 2981, 'hst_count': 3463}  at 101 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.012_0.5_20214.npz  stars {'hst': 3200, 'gaia': 39443, 'los': 2981, 'hst_count': 3463}  at 111 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.3_30.0_20224.npz  stars {'hst': 3200, 'gaia': 39375, 'los': 2981, 'hst_count': 3463}  at 120 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.012_0.1_20205.npz  stars {'hst': 3200, 'gaia': 39339, 'los': 2981, 'hst_count': 3463}  at 128 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.012_0.5_20215.npz  stars {'hst': 3200, 'gaia': 38896, 'los': 2981, 'hst_count': 3463}  at 137 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.3_30.0_20225.npz  stars {'hst': 3200, 'gaia': 39462, 'los': 2981, 'hst_count': 3463}  at 146 s

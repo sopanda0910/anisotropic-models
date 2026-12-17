@@ -1,0 +1,8 @@
+mask: 523 of 39950 Gaia stars cut
+setup and counts-only density 126 s; q0 [ 8.025  0.926 -0.096 -1.695 -0.941]
+
+P5 Newton maximisation: curvature matrix once, then mu = 1e-5 from two starts and mu = 1% from the best
+   curvature matrix 155 s (105 models built so far); diagonal [-4.1  -1.96 -2.68 -0.07 -0.25 -1.73 -1.47 -1.41 -1.28  0.    0.01 -0.06
+ -2.22 -8.17]
+   eigenvalues [-14.75  -5.16  -2.38  -1.74  -0.71  -0.38  -0.35  -0.25  -0.15  -0.
+   0.     0.09   0.13   0.25]

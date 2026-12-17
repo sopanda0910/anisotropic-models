@@ -48,13 +48,15 @@ class Setup:
         self.ref = form(self.base, self.r0, RA, AL)
         self.fitted = X.profile(self.ref, d, self.best, self.P)
 
-    def draw(self, mu, seed):
-        """fake cluster: (data, HST count radii). The true HST error scale scatters by its own uncertainty, the analysis keeps the measured value"""
+    def draw(self, mu, seed, parts=()):
+        """fake cluster: (data, HST count radii). The true HST error scale scatters by its own uncertainty, the analysis keeps the measured value.
+        parts: extra dark components (fraction of the stellar mass, Plummer scale in r0) on top of the black hole mu (added 2026-12-17)"""
         rng = np.random.default_rng(seed + 10**6)
-        ff = form(self.base, self.r0, RA, AL, mu) if mu else self.ref
+        allp = (((mu, 0.0),) if mu else ()) + tuple(parts)
+        ff = CLForm(self.base, allp, RA * RH / self.r0, AL) if allp else self.ref
         T = ff.table(np.ones(1))
         d, b = self.data, dict(self.best)
-        v, F, f, y, _ = X.profile(ff, d, b, self.P) if mu else self.fitted
+        v, F, f, y, _ = X.profile(ff, d, b, self.P) if allp else self.fitted
         b.update(v0=float(np.exp(y[0])), d=float(np.exp(y[1])))
         e = dict(LK.DEFAULT_ERR, **{k: w for k, w in b.items() if k in LK.ERR_KEYS})
         src = type(d)({k: dict(s) for k, s in strip_h(d).sets.items()}, d.params)

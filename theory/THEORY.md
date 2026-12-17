@@ -1393,3 +1393,211 @@ With ε = Φ(r_crit) − E (σ = 1), P(g, ε) the regularised incomplete gamma f
 * **Limits:** with measured coverage. **Pass rates:** with the Clopper–Pearson limit (5 of 5 only shows > 55%).
 * **Several tests:** Holm. **Pre-set or looked at afterwards** is always said. M4 suggested these models, so M4 cannot confirm them independently.
 * All errors are conditional on the error model of the proper motions, a spherical non-rotating steady cluster and one stellar population.
+
+## 23. Freedom where the black hole hides: central anisotropy, cusp slope, core density (2026-12-17)
+
+**Why.** The BH limit of §17 was too tight: a fake cluster with a true 1% BH gave 0.83% (PLAN.md, 2026-12-16). The
+model held fixed three things that the data do not fix and that trade off against a central mass:
+* the core density (one best fit to the counts);
+* the cusp (Bahcall–Wolf 7/4 at one size);
+* the central anisotropy (Cuddeford–Louis is isotropic inside r_a, so radial orbits could never imitate a black hole).
+
+Each is now free. The limit must be the largest M_• that SOME allowed combination still fits.
+Code: `gcdf/clcore.py` (CLForm), `gcdf/df.py` (h_two_radius), `gcdf/darkcore.py`, `gcdf/mode1.py` (_bw_cusp),
+`gcdf/flexcore.py`. Star counts: `scripts/fixed_rho.py` (Counts.shape and Counts.lnl take base and model).
+
+**Central anisotropy.** A second Cuddeford–Louis factor, with x_a = L²/(2 r_a² ε'), x_in = L²/(2 r_in² ε'),
+ε' = ε + E_cut:
+
+  f(E, L) = g(ε) (1 + x_a)^(−(α − β_in)) (1 + x_in)^(−β_in)                                       (T.47)
+
+* β ≈ 0 for r ≪ r_in, β ≈ β_in for r_in ≪ r ≪ r_a, and β → α for r ≫ r_a.
+* r_in = ∞ is the old model; its tables are identical to 3e−13.
+* A pure Cuddeford (1991) L^(−2β₀) centre is the limit r_in → 0. It cannot be used in a flat core, because
+  f = L^(−2β) g(E) forces ρ ∝ r^(−2β) at the centre.
+
+**Cusp.** Around the BH, ρ = ρ_* [1 + (r/r_join)^(−2γ)]^(1/2), with r_join = k G M_•/σ₀².
+* The slope γ and the size k are free; the defaults are 7/4 and 1.
+* With a mass spectrum, the light stars we observe form shallower cusps than 7/4, down to about 3/2 (Bahcall & Wolf 1977).
+* The star counts now see the cusp (Counts.shape), so the HST counts constrain γ and k directly.
+
+**Core density.** The bound density is multiplied by a smooth correction:
+
+  ρ_b → ρ_b m(r),   ln m = c₀ P(x) + Σ_{k≥1} c_k B(x − x_k),   x = ln r                          (T.48)
+
+* B are uniform cubic B-splines between r_lo = 0.1 r₀ and r_hi = 5 r₀, with K = 4 by default.
+* m = e^(c₀) inside r_lo and m = 1 beyond r_hi; m is C² everywhere.
+* The potential and mass follow from Poisson's equation. The unbound tail is re-evaluated in the new potential, as for a dark mass.
+* The c_k are nuisance parameters, fixed jointly by the counts and the velocities.
+
+**What positivity says (tests/validate_flexcore.py, 41/41).**
+* **Isotropic cusp around a point mass.**
+  - f ≥ 0 for every γ from 0.75 to 1.75.
+  - The slope is recovered to 4e−5, and σ_r² r/(G M_•) = 1/(1 + γ) to 0.1% (4/11 for Bahcall–Wolf).
+  - At the same r_join, a shallow cusp holds more stars: 1.8 M_• for γ = 0.75, against 0.6 M_• for 7/4.
+* **Anisotropy inside the cusp: an f ≥ 0 exists only if β_in < γ − ½.**
+  - Derivation: in a Kepler potential, f = L^(−2β) ε^p gives ρ ∝ r^(−(p + 3/2 + β)), and the energy integral converges only for p > −1.
+  - The numerical boundary falls exactly there, over 6 slopes × 5 values of β_in.
+  - So a strongly radial centre needs a steep cusp. Anisotropy and cusp cannot be varied independently, which is why both are free together.
+* **Radial anisotropy just outside a flat core is forbidden.**
+  - r_in = 0.3 r₀ with β_in = 0.3 needs f < 0 for the most bound stars: min/max of g = −3.2. This persists with 120 and 400 energies.
+  - This happens even though γ(r) ≥ 2β(r) holds at every radius.
+  - The radial orbits from outside plunge through the core and over-fill it, so the most bound stars would have to be removed.
+  - With r_in = 1 r₀ the same β_in is allowed.
+  - So in a cored cluster the counts themselves limit how much radial anisotropy can imitate a black hole.
+* **Numerical limit.** For β_in > 0.5 the angle integral is nearly singular, and the inversion residual reaches 30–90% even where theory allows a model. Fits must keep β_in ≤ 0.5.
+* **Velocity tables.** Against the projected intrinsic moments of the same f (two zones, 1% BH, γ = 1.5), they agree to ≤ 4e−4.
+* **Core correction.**
+  - c = 0 changes nothing (exactly).
+  - Poisson's equation holds to 1e−5.
+  - The projected excess agrees with a brute-force line-of-sight sum to 4e−6.
+  - The full model (correction + BH + cusp + both zones) keeps the target surface density to 0.8%.
+* **Direct moments need a split speed integral.** They must split the speed integral at the escape energy, where f has a kink.
+  - Without the split, tangential models appeared to miss ρ by up to 9% at 20 r₀; with it they agree to 6e−4.
+  - The fitting tables were never affected: they sample f in velocity cells.
+
+**Not yet done.** No fit uses this freedom yet. Next comes the joint maximum, at each M_•, over (escaper q, c, γ, k, r_in, β_in, r_a, α, v₀, d), from several starts. It runs first on the three check clusters of 2026-12-16, then on M4.
+
+## 24. Fast Jeans models for the mass question (2026-12-17; `gcdf/jeans.py`, `gcdf/jeanslike.py`)
+
+Why. The distribution-function fit of §23 costs ~0.5 s per model; with ~14 free parameters a single maximisation took
+2-35 min and the black-hole profile hours. Following Vitral et al. (2022, NGC 3201 / NGC 6397), the mass question is
+asked with the spherical Jeans equation; the distribution-function models remain the check that f >= 0 exists.
+
+Model (all radii in arcmin, so D enters only as c = 0.29089 D pc/arcmin and k = 4.7405 D km/s per mas/yr):
+
+    nu(x) = nu_ref(x) exp(sum_k c_k B_k(ln x))                                   (T.49, tracer, c_k ~ N(0,1))
+    beta(x) = (beta_0 + beta_inf (x/x_a)^n) / (1 + (x/x_a)^n)                   (T.50, Baes & van Hese 2007)
+    m(x) = m_*(x) + mu + mu_d x^3/(x^2 + a_d^2)^(3/2)                            (T.51, mass/M*: stars, BH, dark)
+    nu sigma_r^2 = (G M*/c) int_x^edge [f(s)/f(x)] nu m / s^2 ds,  ln f = int 2 beta / x dx      (T.52)
+
+Projected sigma_R^2, sigma_T^2, sigma_los^2 by Binney & Mamon (1982), as fixed matrices on the radial grid (r = R cosh t).
+Mass follows the tracer: one population, no mass segregation (as Vitral et al.).
+
+Likelihood: the terms of §§17-23 (Gaia Poisson positions + proper motions, HST and LOS with per-cell member fractions,
+HST counts), with Gaussian velocity distributions of the Jeans moments. The data see the model only through four
+curves on the projected grid, V = (ln Sigma, ln s_R, ln s_T, ln s_los); dlnL/dV is exact (one pass over the stars),
+and dlnL/dtheta = dlnL/dV . dV/dtheta with dV/dtheta from finite differences of the Jeans model (envelope theorem for
+the profiled nuisance amounts). Physical condition: beta(r) <= gamma(r)/2 at 1e-3 to 30 arcmin (An & Evans 2006;
+Ciotti & Morganti 2010), as a steep penalty.
+
+Accuracy (tests/validate_jeans.py, 19/19): Plummer isotropic and Osipkov-Merritt to < 0.2%; against M4's
+distribution-function model with a 1% black hole, cusp and two anisotropy zones, sigma_r^2 to 0.1% and the projected
+dispersions of its velocity tables to 0.03%. Cost: model 0.4 ms, likelihood 6 ms, likelihood + gradient 23 ms (the
+gradient agrees with brute-force differences to 1e-5), one maximisation 3-4 s, a full profile 4-5 min.
+
+Main approximation: Gaussian velocity distributions. The fakes are drawn from distribution functions (non-Gaussian),
+so they measure its cost.
+
+### 24.1 Stellar cusp around the black hole, and which Jeans solutions have an f >= 0 (2026-12-17)
+
+A flat stellar core around a point mass needs f < 0 (§23: in a Kepler potential f >= 0 needs gamma > beta + 1/2).
+The Jeans model therefore carries the cusp of §23 on the tracer:
+
+    nu -> nu [1 + (x/x_j)^(-2 gc)]^(1/2),   x_j = k mu / s0                          (T.53)
+
+with s0 the central sigma_r^2 of the reference model (per G M*/c, fixed per cluster), so x_j = k G M_bh / sigma_0^2
+grows smoothly from 0 with mu. Free: gc and ln k in [0.5, 8]. Tests (tests/validate_jeans.py J5, 24/24): the slope
+inside x_j/100 equals gc to 2e-4; mu = 1e-7 changes sigma_los^2 by < 2e-5; the isotropic Kepler cusp gives
+sigma_r^2 r / (G M_bh) = 1/(1 + gc) to 6e-5.
+
+Conditions imposed in the fit: beta <= gamma/2 (1e-3 to 30') and, where the black hole holds more mass than the stars
+inside r, gamma >= beta + 1/2. These are necessary, not sufficient. The exact check (scripts/jeans_df_check.py:
+CLForm with the same density, cusp and black hole, two-radius anisotropy fitted to the Jeans beta inside 12') on M4's
+best solution at mu = 1.25% (which had gc at its lower bound 0.55, k = 0.5):
+
+| cusp slope gc | 0.55 | 0.75 | 1.0 | 1.25 | 1.5 | 1.75 |
+|---|---|---|---|---|---|---|
+| min f / max f (k = 0.5, 1, 2) | -0.10, -0.07, -0.04 | +4e-5 to +6e-5 | > 0 | > 0 | > 0 | ~0 (+-3e-4) |
+
+so the family (T.53) on M4's core has f >= 0 only for gc >= 0.75 (isotropic or with the fitted anisotropy alike).
+From then on gc is bounded below by 0.75. With gc in range the exact model reproduces the Jeans beta inside 12' to
+0.03-0.06 and the shapes of the three projected dispersions to 2-3.5%.
+
+Beyond ~12' the exact models' escapers are isotropic and pull beta to 0, while the Jeans beta stays at beta_inf: the
+Jeans model is more free than any f of the escaper family out there. This matters for dark matter at large radius
+(§24.2), not for the black hole.
+
+With the bound gc >= 0.75 the black-hole profile of M4 changes little (best 1.25%, 95% limit 1.63%, gain 7.1 in
+ln L; 1.64% with gc >= 0.55), but beyond mu ~ 1% the fit puts gc and k at their lower bounds: the data prefer the
+weakest cusp that is still physical. The exact check on the new best fits gives min f / max f = +4e-5 at mu = 1.25%
+and 1.5% (f >= 0), and -5e-4 at mu = 0 (gc = 1.75 there; the grid-noise level of the gc = 1.75 row above).
+
+### 24.2 Dark matter at large radius: the tide, not a halo (2026-12-17)
+
+Dark matter enters (T.51) as a Plummer sphere of mass mu_d M* and scale a_d. Profiles at fixed a_d = 10', 30', 100'
+(scripts/jeans_fit.py profile real --which mu_d --ad a; the black hole held at 0):
+
+| scale | all stars: best, 95% limit, gain in ln L | stars inside 15' only: best, 95% limit, gain |
+|---|---|---|
+| 10' | 0.20, 0.33, 5.7 | 0.10, 0.21, 0.5 |
+| 30' | 0.80, 1.07, 18.9 | 0.80, 1.41, 2.9 |
+| 100' | 1.5 (grid end), none, 9.0 | not run |
+
+With all stars, M4 "prefers" a dark mass of ~80% of M* at 30', a gain almost entirely in the Gaia proper motions.
+No fake without dark matter gains more than 1.2. It is not dark matter:
+
+1. **Where.** Model-free dispersions in radial bins (scripts/jeans_outer_diag.py: per bin, the ML (sigma_R, sigma_T)
+   of the Gaia stars given their positions, with the cluster/field amounts of the best fit) decline smoothly and
+   flatten beyond ~15'. The no-dark-matter fit falls below them at 20-28'. A fake's bins follow its model at all R
+   (r_updates/figures/jeans_outer_dispersion.png).
+2. **Not the errors.** The stars with errors below and above the median (0.06 mas/yr) give the same dispersions in
+   every bin, so under-estimated Gaia errors (which would inflate small dispersions most) are excluded.
+3. **The tide.** M4's orbit has pericentre 0.62 kpc (Baumgardt orbits table). For a flat rotation curve of 220 km/s,
+   r_J = (G M R^2 / 2 V^2)^(1/3) is ~12 pc ~ 22' at pericentre and ~55 pc ~ 100' at apocentre (Baumgardt's r_t =
+   54 pc). The stars at 20-40' are outside the pericentric Jacobi radius: tidally heated, potential escapers or
+   unbound. They keep sigma high at large R (Küpper et al. 2010; Claydon et al. 2017), which a steady spherical Jeans
+   model can only imitate with extra mass. The same effect raised ln L by 81 when unbound stars were added to the DF
+   fits (r_updates/UPDATE.md).
+4. **The test.** Keeping only stars inside 15' (~0.7 r_J at pericentre, ~2 r_h; scripts/jeans_cut.py ends the Gaia
+   footprint there and drops the 86 LOS stars outside) removes the signal: gains 0.5 (10') and 2.9 (30'). The black
+   hole does not move (best 1.25%, limit 1.61%, gain 5.2).
+
+What the data inside 15' constrain is the dark mass inside 15', M_d(<15') = mu_d 15^3/(15^2 + a^2)^(3/2): the two
+scales give the same 95% limit, **0.12 M* (10') and 0.13 M* (30')**. Calibration on fakes cut the same way
+(scripts/jeans_queue_r15.sh, scale 10'; panel c of r_updates/figures/jeans_dark_tests.png):
+
+| truth mu_d (inside 15') | n | limit >= truth | best fits | 95% limits | gains in ln L |
+|---|---|---|---|---|---|
+| 0 | 11 | 11 | 0-0.15 | 0.07-0.31 | 0-2.0 |
+| 0.20 (0.115 M*) | 5 | 5 | 0.2-0.3 | 0.32-0.42 | 2.4-5.6 |
+
+M4 cut at 15' (gain 0.5, limit 0.21) looks like the fakes without dark matter. **Result: dark mass inside 15'
+(7.8 pc, ~2 r_h) < 0.12 M* ~ 9e3 Msun at 95%**, calibrated by 16/16 fakes.
+
+Also seen on fakes without the cut (scale 30'): the 11 fakes without dark matter give limits 0.08-0.42 M*, but of 5
+fakes with 0.3 M* only 3 have limits above the truth (best fits 0-0.4). A halo whose mass lies mostly outside 15' is
+degenerate with beta_inf (the Jeans model is freer there than the true f, §24.1), so no limit on such a halo is
+claimed.
+
+### 24.3 Can mass segregation fake the central mass? (2026-12-17)
+
+The Jeans fit assumes mass follows the tracer stars (0.5-0.85 Msun, near the turn-off). In a segregated cluster the
+excess mass inside r over that assumption,
+
+    excess(r) = [M_tot(<r) - M_tot N_tr(<r)/N_tr] / M_tot,
+
+is what the point mass mu can absorb. scripts/segregation_excess.py evaluates it in multimass King models
+(gcdf.multimass, LIMEPY conventions, delta = 1/2; mass function gcdf.massfunction with white dwarfs and 5% of the
+neutron stars retained), W0 = 5-8, with a fraction of the stellar-mass black holes retained:
+
+| stellar BHs retained (of mass) | W0 | excess at 0.05 r_h | 0.1 r_h | 0.2 r_h | 0.5 r_h |
+|---|---|---|---|---|---|
+| none | 5 / 6 / 7 / 8 | -0.04 / -0.17 / -0.10 / +0.07% | -0.25 / -0.96 / -0.80 / -0.47% | -1.4 / -2.9 / -2.1 / -1.7% | -5.3 / -5.8 / -4.6 / -4.4% |
+| 0.1% | 5-8 | +0.02 to +0.05% | -0.1 to -0.3% | -1.1 to -1.7% | -5.0 to -5.6% |
+| 1% | 6, 7 | +0.22% | +0.41% | +0.65% | +0.1% |
+| 2% | 6, 7 | +0.32% | +0.62% | +1.10% | +1.3% |
+
+(r_h = 3D half-mass radius, 3.95 pc = 7.3' for M4; data/interim/segregation_excess.json,
+r_updates/figures/segregation_excess.png.)
+
+* Ordinary segregation (main-sequence stars, white dwarfs, neutron stars) gives no central excess: the turn-off
+  tracers are among the heaviest luminous stars, more concentrated than the total mass, so mass-follows-light puts
+  slightly too much mass at the centre. It works against a false black hole.
+* Stellar black holes holding 1-2% of the mass give a positive excess, but spread over ~0.3 r_h (~2'): only
+  0.2-0.3% inside 0.05 r_h (0.37'). M4's signal is point-like (1.25%; best extended alternative 2% at 0.24' =
+  0.03 r_h). In these equilibrium models a BH population would have to be ~10x more concentrated to imitate it.
+* Not excluded: a compact dark subsystem (stellar BHs or neutron stars decoupled from the stars, as in N-body
+  models after the Spitzer instability), which the multimass King models do not describe. That is the "extended
+  dark mass" alternative, which the data cannot tell from a black hole (§24.2 remnant fakes: 0.1' remnant
+  clusters are fitted as 1-1.5% black holes).

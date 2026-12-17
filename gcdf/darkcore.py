@@ -62,8 +62,12 @@ class DarkCore:
 
     df = _E()
 
-    def __init__(self, base, parts=(), cusp_k=1.0):
+    def __init__(self, base, parts=(), cusp_k=1.0, cusp_gamma=1.75):
+        """cusp_k: the cusp joins the stellar density at cusp_k G M_bh / sigma0^2 (its size);
+        cusp_gamma: its slope, rho ~ r^-gamma inside (7/4 = Bahcall-Wolf). Both free parameters since 2026-12-17.
+        After construction, rho_cusp(r) is the density the cusp adds (zero without a black hole)."""
         b, e = base, base.e
+        self.base = base
         r = b.r
         M, phi = b.M.copy(), -b.psi.copy()
         self.parts = parts = [(mu, a) for mu, a in parts if mu > 0]
@@ -78,11 +82,14 @@ class DarkCore:
         rho = b.bound
         self.M_cusp = 0.0
         self.join_k = 0.0
+        self.cusp_gamma = cusp_gamma
+        self.rho_cusp = lambda x: np.zeros_like(np.asarray(x, float))
         ks = (0.0,) if Mb <= 0 else ((cusp_k,) if cusp_k else 2.0 ** (np.arange(13) / 4))
         for k in ks:
             M1, phi1 = M, phi
             if k:
-                cx = _bw_cusp(b.bound, b.rc, k * Mb / b.sig2, 1.0, q=2.0)
+                cx = _bw_cusp(b.bound, b.rc, k * Mb / b.sig2, 1.0, q=2.0, gamma=cusp_gamma)
+                self.rho_cusp = cx
                 rc = cx(r)
                 lr = np.log(r)
                 f = 4 * np.pi * r**3 * rc

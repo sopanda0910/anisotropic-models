@@ -1,0 +1,5 @@
+W0=6,f_BH=0.1: BH mass 1.01% of total; excess at r/r_h 0.05: +0.22%  0.1: +0.41%  0.2: +0.65%  0.5: +0.17%
+W0=7,f_BH=0.1: BH mass 1.01% of total; excess at r/r_h 0.05: +0.22%  0.1: +0.41%  0.2: +0.64%  0.5: +0.12%
+W0=6,f_BH=0.2: BH mass 2.01% of total; excess at r/r_h 0.05: +0.32%  0.1: +0.62%  0.2: +1.10%  0.5: +1.30%
+W0=7,f_BH=0.2: BH mass 2.01% of total; excess at r/r_h 0.05: +0.32%  0.1: +0.62%  0.2: +1.10%  0.5: +1.27%
+figure r_updates/figures/segregation_excess.png

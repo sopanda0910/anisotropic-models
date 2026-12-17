@@ -1,0 +1,30 @@
+1. Remnant-cluster fakes (truth: no black hole, extended 1.2% of M*)
+   scale  seed   BH-only: best  limit  gain   | extended: best  limit  gain | lnL_ext - lnL_bh
+    0.1'  20201   0.0150 0.0212  10.4   |   0.020 0.031  12.6 |  +2.1
+    0.1'  20202   0.0125 0.0170   4.4   |   0.010 0.018   5.8 |  +1.4
+    0.1'  20203   0.0075 0.0130   1.1   |   0.010 0.046   1.8 |  +0.7
+    0.1'  20204   0.0100 0.0154   4.8   |   0.040 0.057   8.0 |  +3.2
+    0.1'  20205   0.0150 0.0203   5.9   |   0.020 0.029   8.8 |  +2.9
+    0.5'  20211   0.0025 0.0060   1.3   |   0.020 0.065   1.5 |  +0.2
+    0.5'  20212   0.0000 0.0024   0.0   |   0.010 0.097   0.0 |  +0.0
+    0.5'  20213   0.0075 0.0126   3.6   |   0.020 0.044   4.3 |  +0.6
+    0.5'  20214   0.0025 0.0046   0.4   |   0.010 nan   0.3 |  -0.1
+    0.5'  20215   0.0050 0.0095   0.5   |   0.100 nan   2.6 |  +2.1
+   M4:          0.0125 0.0163   7.1   |   0.020 0.027   8.4 |  +1.3
+
+2. Dark matter, Plummer scale 30'
+   11 fakes without dark matter: limits [0.079 0.111 0.112 0.123 0.149 0.178 0.184 0.268 0.275 0.305 0.42 ]; gains [0.  0.  0.  0.  0.  0.  0.  0.1 0.1 0.2 1.2]
+   5 fakes with 30% dark matter: best [0.02, 0.4, 0.15, 0.2, 0.0], limits [0.235, 0.727, 0.387, 0.43, 0.117], covered 3/5
+
+3. M4 dark matter limits (fraction of the stellar mass; in brackets the dark mass inside 15')
+   scale  10', all stars: best 0.200, 95% upper limit 0.328 [0.189], gain 5.7
+   scale  10', R < 15'  : best 0.100, 95% upper limit 0.210 [0.121], gain 0.5
+   scale  30', all stars: best 0.800, 95% upper limit 1.065 [0.095], gain 18.9
+   scale  30', R < 15'  : best 0.800, 95% upper limit 1.407 [0.126], gain 2.9
+   scale 100', all stars: best 1.500, 95% upper limit nan [nan], gain 9.0
+   black hole with R < 15': best 0.0125, limit 0.0161, gain 5.2
+
+4. Calibration inside 15' (scale 10')
+   truth 0.00: n 11, covered 11/11, best [0.02, 0.0, 0.1, 0.1, 0.05, 0.02, 0.0, 0.1, 0.15, 0.02, 0.0], limits [0.14, 0.075, 0.228, 0.241, 0.203, 0.165, 0.071, 0.247, 0.312, 0.15, 0.107], gains [0.0, 0.0, 0.7, 0.9, 0.4, 0.1, 0.0, 0.6, 2.0, 0.0, 0.0]
+   truth 0.20: n 5, covered 5/5, best [0.2, 0.3, 0.2, 0.2, 0.3], limits [0.321, 0.422, 0.323, 0.358, 0.418], gains [2.4, 5.6, 2.6, 3.8, 5.6]
+figure r_updates/figures/jeans_dark_tests.png

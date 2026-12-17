@@ -1166,3 +1166,120 @@ the stored tables were older than the code. They replace the numbers of the two 
 * Rotating families: 27 of 276 fits improve, all in "CL tangential + tanh" and "King + tanh"; in the old table their
   scale radius was stuck at the same value whatever the inclination. Best CL tangential 4561 -> 3247. The best fits
   of the other families, and the order of the families, are unchanged (King + tanh 1024, differential + CL radial 1114).
+
+### 2026-12-17 — Free cusp, central anisotropy and flexible core density built and tested (no fits)
+User asked for these after the BH limit failed (2026-12-16). Theory and results: THEORY.md §23. Code:
+* gcdf/df.py h_two_radius, gcdf/clcore.py CLForm(r_in, beta_in, cusp_k, cusp_gamma, plus f() and moments());
+* gcdf/darkcore.py and gcdf/mode1.py (cusp slope gamma);
+* gcdf/flexcore.py (core correction, projection);
+* scripts/fixed_rho.py Counts.shape and Counts.lnl (base, model).
+
+With the new options off, the tables equal the old code to 3e-13.
+Tests: tests/validate_flexcore.py 41/41 (31 s); tests/validate_mode1.py still 53/53.
+
+Findings:
+* Anisotropy inside the cusp is allowed only if beta_in < gamma - 1/2; the boundary sits exactly where theory puts it.
+* Radial anisotropy near a flat core is forbidden by f >= 0 (r_in 0.3 r0, beta_in 0.3), but allowed from r_in = 1 r0.
+* Keep beta_in <= 0.5: beyond that the inversion is unreliable.
+
+Next, needing approval and a pre-flight: the joint fit over density, cusp and anisotropy at each BH mass, on the three check clusters, then M4.
+
+### 2026-12-17 — Fast Jeans fit replaces the distribution-function joint fit for the mass question
+After the user asked why progress was slow (the joint DF fit needed hours per profile and its optimiser kept failing
+the pre-flight; the P5 rerun was stopped), and pointed to Vitral et al. 2022, the mass question moved to Jeans models
+(THEORY §24). Code: scripts/jeans_prep.py (per-star arrays cached in data/interim/jeans_<tag>.npz, 18 s for M4 and the
+three fakes), gcdf/jeans.py, gcdf/jeanslike.py, scripts/jeans_fit.py (profile, timing, mcmc). Tests:
+tests/validate_jeans.py 19/19. Speed: one maximisation 3.4 s (was 52 s with numerical gradients, ~35 min with the
+DF joint fit). Starts agree to <= 0.02 in ln L at almost every mass.
+
+Black-hole profiles (extended dark mass held at 0), logs/jeans_profile_mu_*.log:
+
+| data | truth | best | 95% limit | lnL(best) - lnL(0) |
+|---|---|---|---|---|
+| fake 20001 | 0 | 0.5% | 0.87% | 1.4 |
+| fake 20002 | 0.5% | 1.0% | 1.38% | 5.0 |
+| fake 20003 | 1% | 1.0-1.25% | 1.56% | 12.9 |
+| M4 | ? | 1.25% | 1.70% | 7.5 |
+
+M4 extended dark mass (black hole held at 0): best 2% of M* (scale free), limit 2.7%, lnL 8.4 above none,
+0.9 above the best black hole. M4 fit: beta_0 ~ 0, beta_inf ~ -0.5 (tangential outside ~11'), D = 1.80-1.81 kpc,
+M* = 7.6e4 Msun.
+
+All three limits lie above the truth, but in 2 of 3 fakes the best value is ~0.5% too high; with three fakes the
+coverage and this bias are not measured. M4's 1.25% must not be read as a detection before a calibration batch.
+Next (needs approval): ~30 fakes (0, 0.5, 1%) for coverage and bias; MCMC on M4; then the DF check of f >= 0 for
+the allowed models.
+
+### 2026-12-17 — Calibration batch of the Jeans black-hole limit: 33 fakes, all limits above the truth
+30 new fakes (seeds 20101-20130, 10 each at 0, 0.5, 1% of the stars; scripts/jeans_calib.sh, ~35 min) plus the
+three earlier ones. Summary: scripts/jeans_calib_summary.py -> data/interim/jeans_calibration.json,
+r_updates/figures/jeans_calibration.png.
+
+| truth | n | limit >= truth | mean best - truth (sd) | mean 95% limit | median lnL gain over mu=0 |
+|---|---|---|---|---|---|
+| 0 | 11 | 11 | +0.14% (0.17%) | 0.56% | 0.0 |
+| 0.5% | 11 | 11 | +0.18% (0.36%) | 1.12% | 3.9 |
+| 1% | 11 | 11 | +0.16% (0.20%) | 1.70% | 10.7 |
+
+* Coverage 33/33 (expected 95% +- 4%): the limit is valid here and somewhat conservative.
+* Best values ~0.15% high on average (the Gaussian velocity distributions and the grid step of 0.25% both contribute).
+* Gain lnL(best) - lnL(0) in the 11 no-black-hole fakes: 0 to 1.3. M4: 7.5. So M4 needs extra central mass beyond
+  what this model gives without it; whether it is a black hole or remnants is not decided (the extended dark
+  mass fits M4 as well, THEORY §24). Not calibrated yet: fakes with an extended dark mass, and fakes with mass
+  segregation (the most likely non-black-hole source of such a signal).
+
+### 2026-12-17 — MCMC of M4 (Jeans, black hole only)
+scripts/jeans_fit.py mcmc real --steps 5000 (48 walkers, flat priors, burn-in 1667; now checkpointed to
+data/interim/jeans_real_mu_mcmc.h5 and resumable; the first attempt was lost at step 4000 when the laptop restarted).
+Results: data/interim/jeans_real_mu_mcmc.json, logs/jeans_mcmc_real_mu.log. Acceptance 0.24; autocorrelation times
+200-250 steps, so the kept 3333 steps are ~13 tau (~600 independent samples): fine for medians and 95% quantiles,
+marginal for the tau estimate itself (emcee suggests 50 tau).
+
+| quantity | median and 68% interval |
+|---|---|
+| black hole mu | 1.26% (+0.34 / -0.31); 95% upper 1.82%; 2.5% quantile 0.66% |
+| M* | 7.6e4 Msun (+-3.6%) -> M_bh ~ 960 +- 250 Msun, 95% upper ~1390 Msun |
+| D | 1.804 +- 0.012 kpc |
+| beta_0 (centre) | -0.03 (+0.03 / -0.04) |
+| beta_inf (outside) | -0.71 (+0.22 / -0.68) |
+| x_a | 16' (11'-40') |
+
+Agrees with the profile (best 1.25%, 95% limit 1.70%; the MCMC limit is higher as expected with a flat prior).
+The interval excludes zero, but this says extra central mass, not a black hole: an extended dark component fits
+as well, and the calibration has no fakes with mass segregation yet.
+
+### 2026-12-17 — Whole plan run (user: "Run all of this, go through the entire research plan"): cusp fixed, f >= 0, dark matter, segregation
+**Cusp and f >= 0.** The exact DF check (scripts/jeans_df_check.py) showed f < 0 for the fitted cusp slope gc = 0.55;
+a scan gave f >= 0 only for gc >= 0.75 (THEORY §24.1), so gc is now bounded below by 0.75. The black-hole profiles
+were rerun (real + 33 fakes; gc >= 0.55 outputs archived in data/interim/jeans_v2/, first round in jeans_v1/).
+* Calibration: coverage 33/33; mean best - truth +0.09%, +0.09%, -0.02% at truth 0, 0.5, 1%; no-BH fakes gain 0-1.3.
+* M4: best 1.25%, 95% limit 1.63%, gain 7.1 (gc and k at their lower bounds beyond mu ~ 1%: weakest physical cusp).
+* DF check on the new fits: min/max f = +4e-5 at mu = 1.25% and 1.5% (f >= 0).
+* MCMC (5000 steps, 48 walkers, acceptance 0.19, tau 230-310; logs/jeans_mcmc_real_v3.log): mu = 1.03% (+0.28/-0.29),
+  95% upper 1.51%, 2.5% quantile 0.40%; M* = 7.6e4 Msun -> M_bh ~ 790 +- 220 Msun, 95% upper ~1150 Msun;
+  D = 1.805 kpc; gc = 1.07 (0.83-1.40). The median is below the profile best because cusp freedom adds volume at
+  smaller mu.
+
+**Black hole or remnants?** Fakes with no black hole but 1.2% of M* in a concentrated remnant cluster (scale 0.1' or
+0.5', 5 each) are fitted as a black hole of up to 1.5%; the extended fit is better by 0-3.2. M4: extended 2% at
+0.24' (0.13 pc) beats the black hole by 1.3 (AIC difference 0.6 for one extra parameter): not distinguishable.
+
+**Dark matter at large radius (THEORY §24.2).** With all stars M4 "prefers" ~80% of M* at scale 30' (gain 18.9, from
+Gaia PMs). Diagnosed (scripts/jeans_outer_diag.py, r_updates/figures/jeans_outer_dispersion.png): the binned Gaia
+dispersions flatten beyond ~15'; the small- and large-error halves agree (not the errors); M4's Jacobi radius at
+pericentre (0.62 kpc) is ~22', so stars at 20-40' are tidally heated/unbound. Keeping stars inside 15'
+(scripts/jeans_cut.py) removes the signal (gains 0.5, 2.9) and leaves the black hole unchanged (1.25%, limit 1.61%).
+Limit: dark mass inside 15' < 0.12 M* (~9e3 Msun) at 95%, same for scales 10' and 30'; calibrated on 16 fakes cut at
+15' (11 without, 5 with 20% at 10'): 16/16 covered. A halo mostly beyond 15' is not constrained (uncut fakes with 30%
+at 30': 3/5 covered). Summary: scripts/jeans_dark_summary.py -> r_updates/figures/jeans_dark_tests.png.
+
+**Mass segregation (THEORY §24.3; scripts/segregation_excess.py, r_updates/figures/segregation_excess.png).**
+Multimass King models (gcdf.multimass, delta = 1/2, W0 = 5-8; LIMEPY itself fails with the installed numpy):
+without stellar BHs the excess central mass over mass-follows-light is <= +0.07% at 0.05 r_h and negative further
+out (the turn-off tracers are more concentrated than the total mass): ordinary segregation cannot fake the signal.
+With 1-2% of the mass in stellar BHs: +0.2-0.3% at 0.05 r_h, +0.4-0.6% at 0.1 r_h, spread over ~0.3 r_h: too
+extended for M4's point-like 1.25%. A compact, decoupled BH/NS subsystem (not in these models) remains possible and
+is the extended-mass alternative the data cannot exclude.
+
+Next (not run): vary the centre; model the tidally heated stars beyond 15' to test a halo at larger radii; repeat
+on a second cluster (NGC 6397, for comparison with Vitral et al.).

@@ -1,0 +1,7 @@
+mask: 523 of 39950 Gaia stars cut
+setup 9 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.2_10.0_20301.npz  stars {'hst': 3200, 'gaia': 39192, 'los': 2981, 'hst_count': 3463}  at 17 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.2_10.0_20302.npz  stars {'hst': 3200, 'gaia': 39128, 'los': 2981, 'hst_count': 3463}  at 25 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.2_10.0_20303.npz  stars {'hst': 3200, 'gaia': 39432, 'los': 2981, 'hst_count': 3463}  at 33 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.2_10.0_20304.npz  stars {'hst': 3200, 'gaia': 39357, 'los': 2981, 'hst_count': 3463}  at 40 s
+saved C:\Users\ompan\Documents\Stellar Dynamics\Projects\Anisotropic Models\data/interim/jeans_dark_0.2_10.0_20305.npz  stars {'hst': 3200, 'gaia': 39529, 'los': 2981, 'hst_count': 3463}  at 48 s

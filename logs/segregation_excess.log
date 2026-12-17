@@ -1,0 +1,13 @@
+W0=5,f_BH=0: BH mass 0.00% of total; excess at r/r_h 0.05: -0.04%  0.1: -0.25%  0.2: -1.38%  0.5: -5.28%
+W0=6,f_BH=0: BH mass 0.00% of total; excess at r/r_h 0.05: -0.17%  0.1: -0.96%  0.2: -2.86%  0.5: -5.80%
+W0=7,f_BH=0: BH mass 0.00% of total; excess at r/r_h 0.05: -0.10%  0.1: -0.80%  0.2: -2.14%  0.5: -4.59%
+W0=8,f_BH=0: BH mass 0.00% of total; excess at r/r_h 0.05: +0.07%  0.1: -0.47%  0.2: -1.71%  0.5: -4.41%
+W0=5,f_BH=0.005: BH mass 0.05% of total; excess at r/r_h 0.05: -0.00%  0.1: -0.20%  0.2: -1.29%  0.5: -5.14%
+W0=6,f_BH=0.005: BH mass 0.05% of total; excess at r/r_h 0.05: -0.10%  0.1: -0.79%  0.2: -2.66%  0.5: -5.78%
+W0=7,f_BH=0.005: BH mass 0.05% of total; excess at r/r_h 0.05: -0.06%  0.1: -0.62%  0.2: -2.41%  0.5: -5.91%
+W0=8,f_BH=0.005: BH mass 0.05% of total; excess at r/r_h 0.05: -0.04%  0.1: -0.55%  0.2: -2.32%  0.5: -6.32%
+W0=5,f_BH=0.01: BH mass 0.10% of total; excess at r/r_h 0.05: +0.04%  0.1: -0.13%  0.2: -1.17%  0.5: -4.96%
+W0=6,f_BH=0.01: BH mass 0.10% of total; excess at r/r_h 0.05: +0.02%  0.1: -0.29%  0.2: -1.67%  0.5: -5.51%
+W0=7,f_BH=0.01: BH mass 0.10% of total; excess at r/r_h 0.05: +0.05%  0.1: -0.11%  0.2: -1.10%  0.5: -5.23%
+W0=8,f_BH=0.01: BH mass 0.10% of total; excess at r/r_h 0.05: +0.05%  0.1: -0.11%  0.2: -1.12%  0.5: -5.55%
+figure r_updates/figures/segregation_excess.png

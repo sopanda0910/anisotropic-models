@@ -245,18 +245,23 @@ def _sigma0_sq(rho_star, pot, r_t):
     return float(np.trapezoid(rho * pot.mass(r) / r, np.log(r)) / rho[0])
 
 
-def _bw_cusp(rho_star, r_t, r_infl, cusp_norm, q=4.0):
+def _bw_cusp(rho_star, r_t, r_infl, cusp_norm, q=4.0, gamma=1.75):
     """Bahcall-Wolf cusp on the fixed density (Binney §8.2, eq. 8.38b with the 8.40
     normalisation: rho_0 = rho_* at r_0 = r_infl), applied as a factor on rho_*:
-        rho = rho_*(r) [1 + (c (r/r_infl)^(-7/4))^q]^(1/q),   c = cusp_norm.
-    Inside r_infl (where rho_* is ~ its central value) this is c rho_c (r/r_infl)^(-7/4); outside,
-    the excess falls as rho_* (r/r_infl)^(-7q/4), so the added stellar mass is a few M_bh and
-    rho = rho_* wherever the star counts can see it. Returns the excess rho - rho_*."""
+        rho = rho_*(r) [1 + (c (r/r_infl)^(-gamma))^q]^(1/q),   c = cusp_norm.
+    Inside r_infl (where rho_* is ~ its central value) this is c rho_c (r/r_infl)^(-gamma); outside,
+    the excess falls as rho_* (r/r_infl)^(-gamma q), so the added stellar mass is a few M_bh and
+    rho = rho_* wherever the star counts can see it. Returns the excess rho - rho_*.
+
+    gamma = 7/4 is the single-mass Bahcall-Wolf slope. With a mass spectrum the lighter stars (our
+    tracers) form shallower cusps, down to about 3/2 (Bahcall & Wolf 1977), so the slope is a free
+    parameter of the black-hole models (THEORY §23). An isotropic f >= 0 around a point mass needs
+    gamma > 1/2 (Tremaine et al. 1994)."""
     rs = rho_star_safe(rho_star, r_t, zero_out=True)
 
     def rho_x(r):
         r = np.asarray(r, float)
-        y = cusp_norm * (np.maximum(r, 1e-300) / r_infl) ** -1.75
+        y = cusp_norm * (np.maximum(r, 1e-300) / r_infl) ** -gamma
         fac = np.where(y > 1, y * (1.0 + y ** -q) ** (1.0 / q), (1.0 + y ** q) ** (1.0 / q))
         return rs(r) * (fac - 1.0)
     return rho_x

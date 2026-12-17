@@ -1,0 +1,18 @@
+real: loaded in 0.1 s; truth {}
+  step 500: acceptance 0.29, mu median 0.0131 95% 0.0192  217 s
+  step 1000: acceptance 0.27, mu median 0.0132 95% 0.0192  431 s
+  step 1500: acceptance 0.26, mu median 0.0130 95% 0.0186  604 s
+  step 2000: acceptance 0.26, mu median 0.0123 95% 0.0182  767 s
+  step 2500: acceptance 0.25, mu median 0.0124 95% 0.0182  932 s
+  step 3000: acceptance 0.25, mu median 0.0122 95% 0.0181  1113 s
+  step 3500: acceptance 0.25, mu median 0.0124 95% 0.0181  1349 s
+  step 4000: acceptance 0.25, mu median 0.0124 95% 0.0180  1553 s
+  step 4500: acceptance 0.25, mu median 0.0125 95% 0.0180  1727 s
+  step 5000: acceptance 0.24, mu median 0.0126 95% 0.0182  1897 s
+The chain is shorter than 50 times the integrated autocorrelation time for 16 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 67;
+tau: [221.6074062  221.01176904 215.12687959 252.37999664 253.34732619
+ 236.61615486 215.41716173 235.23276515 202.64655376 220.77311005
+ 220.66792236 203.37841069 196.87318281 221.86711597 227.14197396
+ 222.2155732 ]
+mu: {'q2.5': 0.006572425353596353, 'q16': 0.00947588952424822, 'q50': 0.012587936176149624, 'q84': 0.015954763716384088, 'q95': 0.01823518173332341, 'q97.5': 0.019300289689106395}; acceptance 0.24; max autocorrelation 253 steps; truth {}; total 1898 s

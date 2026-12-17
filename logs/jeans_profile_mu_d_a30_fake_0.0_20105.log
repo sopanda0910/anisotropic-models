@@ -1,0 +1,14 @@
+fake_0.0_20105: loaded in 0.3 s; truth {'bh': 0.0, 'seed': 20105, 's_hst_true': 1.025827751473182, 'ra': 3.0, 'alpha': -2.0}
+  mu_d = 0.0000: lnL -156212.15  starts [-0. -0.  0. -0.]  beta0 +0.00 beta_inf -0.37 xa 7.5' D 1.842 M 8.22e+04  gdsai +0.001  18 s
+  mu_d = 0.0200: lnL -156212.19  starts [-0. -0.  0. -0. -0.]  beta0 +0.00 beta_inf -0.37 xa 7.5' D 1.842 M 8.21e+04  gdsai +0.001  26 s
+  mu_d = 0.0500: lnL -156212.31  starts [-0.   -0.   -0.   -0.01  0.  ]  beta0 +0.00 beta_inf -0.36 xa 7.4' D 1.843 M 8.18e+04  gdsai +0.001  25 s
+  mu_d = 0.1000: lnL -156212.65  starts [-0. -0.  0. -0. -0.]  beta0 +0.00 beta_inf -0.35 xa 7.2' D 1.843 M 8.14e+04  gdsai +0.001  27 s
+  mu_d = 0.1500: lnL -156213.14  starts [-0.   -0.01 -0.    0.   -0.  ]  beta0 +0.00 beta_inf -0.34 xa 7.0' D 1.844 M 8.1e+04  gdsai +0.001  22 s
+  mu_d = 0.2000: lnL -156213.78  starts [-0.   -0.01 -0.   -0.    0.  ]  beta0 +0.00 beta_inf -0.34 xa 6.9' D 1.844 M 8.06e+04  gdsai +0.001  26 s
+  mu_d = 0.3000: lnL -156215.46  starts [-0.   -0.   -0.01 -0.    0.  ]  beta0 +0.00 beta_inf -0.32 xa 6.5' D 1.845 M 7.98e+04  gdsai +0.001  31 s
+  mu_d = 0.4000: lnL -156217.62  starts [-0.    0.   -0.   -0.01 -0.  ]  beta0 +0.00 beta_inf -0.30 xa 6.2' D 1.846 M 7.9e+04  gdsai +0.001  27 s
+  mu_d = 0.6000: lnL -156223.10  starts [-0. -0.  0. -0. -0.]  beta0 +0.00 beta_inf -0.28 xa 5.5' D 1.848 M 7.76e+04  gdsai +0.001  23 s
+  mu_d = 0.8000: lnL -156229.84  starts [-0. -0. -0.  0. -0.]  beta0 +0.00 beta_inf -0.25 xa 4.9' D 1.849 M 7.62e+04  gdsai +0.001  21 s
+  mu_d = 1.0000: lnL -156237.54  starts [-0.   -4.38 -0.   -4.38  0.  ]  beta0 +0.00 beta_inf -0.23 xa 4.3' D 1.851 M 7.49e+04  gdsai +0.001  26 s
+  mu_d = 1.5000: lnL -156258.01  starts [-1.63 -1.64 -1.63  0.   -1.63]  beta0 -0.16 beta_inf +0.38 xa 25.6' D 1.846 M 7.11e+04  gdsai +0.000  35 s
+mu_d: best 0.0, 95% upper limit 0.1785; truth {'bh': 0.0, 'seed': 20105, 's_hst_true': 1.025827751473182, 'ra': 3.0, 'alpha': -2.0}; total 309 s

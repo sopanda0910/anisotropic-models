@@ -1,0 +1,38 @@
+mask: 523 of 39950 Gaia stars cut
+setup and counts-only density 208 s; q0 [ 8.025  0.926 -0.096 -1.695 -0.941]
+
+P1 determinism: J at the start three times
+   [-158368.9431 -158368.9431 -158368.9431]  spread 0.0000; 0.4 s per evaluation
+
+P2 J along each parameter at mu = 1%: steps of 0.1, 0.2, 0.3 scaled units; second differences show noise
+   W0       dJ [ 1.099  0.731  0.299 -0.434 -0.854 -1.335]  slope -4.001 curv -1.847 scatter 0.0280
+   g        dJ [-0.079 -0.004 -0.023 -0.036 -0.073 -0.136]  slope -0.115 curv -2.138 scatter 0.0120
+   lnr0     dJ [ 0.957  0.663  0.351 -0.369 -0.751 -1.158]  slope -3.532 curv -2.263 scatter 0.0038
+   c0       dJ [ 1.183  0.804  0.411 -0.404 -0.832 -1.274]  slope -4.092 curv -1.130 scatter 0.0032
+   c1       dJ [ 0.397  0.268  0.137 -0.122 -0.263 -0.405]  slope -1.332 curv -0.201 scatter 0.0034
+   c2       dJ [ 1.002  0.687  0.357 -0.353 -0.717 -1.124]  slope -3.534 curv -1.483 scatter 0.0059
+   c3       dJ [ 3.524  2.429  1.253 -1.292 -2.646 -4.09 ]  slope -12.692 curv -6.473 scatter 0.0072
+   alpha    dJ [ 0.083  0.069  0.041 -0.055 -0.124 -0.206]  slope -0.483 curv -1.367 scatter 0.0000
+   beta_in  dJ [ 0.109  0.085  0.048 -0.061 -0.134 -0.22 ]  slope -0.547 curv -1.229 scatter 0.0001
+   lnr_in   dJ [0. 0. 0. 0. 0. 0.]  slope +0.000 curv +0.000 scatter 0.0000
+   gamma    dJ [ 0.171  0.125  0.068 -0.061 -0.147 -0.245]  slope -0.686 curv -0.934 scatter 0.0039
+   lnk      dJ [ 1.495  1.022  0.524 -0.524 -1.081 -1.631]  slope -5.226 curv -1.624 scatter 0.0051
+   lnv0     dJ [ 2.432  1.643  0.833 -0.855 -1.733 -2.633]  slope -8.441 curv -2.237 scatter 0.0000
+   lnd      dJ [-5.057 -3.287 -1.602  1.518  2.953  4.306]  slope +15.604 curv -8.354 scatter 0.0004
+
+P3 continuity in the black-hole mass (default cusp)
+   mu 0e+00: J - J(0) = +0.0000  (velocities -157788.41, HST -580.53, penalty 0.00, density mismatch 0.0031, min/max f 5.3e-05)
+   mu 1e-05: J - J(0) = -0.1779  (velocities -157788.48, HST -580.64, penalty 0.00, density mismatch 0.0032, min/max f -1.3e-01)
+   mu 1e-04: J - J(0) = -0.1925  (velocities -157788.59, HST -580.54, penalty 0.00, density mismatch 0.0037, min/max f -6.6e-02)
+   mu 1e-03: J - J(0) = +2.8359  (velocities -157786.43, HST -579.68, penalty 0.00, density mismatch 0.0077, min/max f -1.4e-02)
+   mu 3e-03: J - J(0) = +8.1067  (velocities -157784.40, HST -576.44, penalty 0.00, density mismatch 0.0029, min/max f -5.0e-03)
+   mu 5e-03: J - J(0) = +16.7561  (velocities -157783.11, HST -569.07, penalty 0.00, density mismatch 0.0029, min/max f 1.5e-06)
+   mu 1e-02: J - J(0) = +2.4709  (velocities -157800.75, HST -565.73, penalty 0.00, density mismatch 0.0029, min/max f 1.3e-06)
+
+P4 scans at mu = 1%
+   gamma: 0.60:-52.26 0.70:-35.99 0.81:-25.61 0.91:-18.50 1.02:-13.23 1.12:-9.26 1.23:-6.15 1.33:-3.65 1.44:-1.75 1.54:-0.40 1.65:+0.23 1.75:+0.00   (* = penalised, no f >= 0)
+   beta_in: -0.50:-154.24 -0.40:-101.02 -0.30:-59.68 -0.20:-27.59 -0.10:-6.58 0.00:+0.00 0.10:-12.42 0.20:-49.89 0.30:-120.18 0.40:-233.12 0.50:-400.85   (* = penalised, no f >= 0)
+
+P5 full maximisation at mu = 0 from the default start and the alternative start
+   default: J -158366.519 (start -158368.943), 780 evaluations, 12 iterations, 2084 s
+      theta {'W0': np.float64(8.028), 'g': np.float64(0.928), 'lnr0': np.float64(-0.103), 'c0': np.float64(0.069), 'c1': np.float64(0.014), 'c2': np.float64(-0.16), 'c3': np.float64(0.147), 'alpha': np.float64(-2.181), 'beta_in': np.float64(0.01), 'lnr_in': np.float64(0.006), 'gamma': np.float64(1.75), 'lnk': np.float64(0.0), 'lnv0': np.float64(1.593), 'lnd': np.float64(0.606)}

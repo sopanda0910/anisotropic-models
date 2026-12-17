@@ -1,0 +1,14 @@
+dark_0.3_30.0_20222: loaded in 0.3 s; truth {'bh': 0.0, 'mu_d': 0.3, 'a_d': 30.0, 'seed': 20222, 's_hst_true': 0.9928114088167452, 'ra': 3.0, 'alpha': -2.0}
+  mu_d = 0.0000: lnL -156638.13  starts [-0.  0. -0. -0.]  beta0 +0.00 beta_inf -0.24 xa 4.5' D 1.807 M 7.69e+04  gdsai +0.001  27 s
+  mu_d = 0.0200: lnL -156637.53  starts [-0.  0. -0. -0. -0.]  beta0 +0.00 beta_inf -0.24 xa 4.5' D 1.808 M 7.67e+04  gdsai +0.001  31 s
+  mu_d = 0.0500: lnL -156636.70  starts [-0.   -0.   -0.01 -0.    0.  ]  beta0 +0.00 beta_inf -0.24 xa 4.5' D 1.808 M 7.65e+04  gdsai +0.001  29 s
+  mu_d = 0.1000: lnL -156635.46  starts [-0.    0.   -0.   -0.01 -0.  ]  beta0 +0.00 beta_inf -0.23 xa 4.4' D 1.809 M 7.62e+04  gdsai +0.001  31 s
+  mu_d = 0.1500: lnL -156634.42  starts [-0.   -0.   -0.01 -0.    0.  ]  beta0 +0.00 beta_inf -0.23 xa 4.4' D 1.810 M 7.59e+04  gdsai +0.001  31 s
+  mu_d = 0.2000: lnL -156633.56  starts [ 0.   -0.01 -0.   -0.   -0.  ]  beta0 +0.00 beta_inf -0.23 xa 4.3' D 1.810 M 7.55e+04  gdsai +0.001  27 s
+  mu_d = 0.3000: lnL -156632.32  starts [-0. -0. -0. -0.  0.]  beta0 +0.00 beta_inf -0.22 xa 4.2' D 1.812 M 7.49e+04  gdsai +0.000  36 s
+  mu_d = 0.4000: lnL -156631.66  starts [ 0.   -0.   -4.62 -0.   -0.  ]  beta0 +0.00 beta_inf -0.21 xa 4.1' D 1.813 M 7.43e+04  gdsai +0.000  27 s
+  mu_d = 0.6000: lnL -156631.85  starts [-0.  -0.  -2.1 -2.1  0. ]  beta0 +0.00 beta_inf -0.20 xa 3.8' D 1.815 M 7.31e+04  gdsai +0.000  25 s
+  mu_d = 0.8000: lnL -156633.68  starts [-0. -0.  0. -0. -0.]  beta0 -0.00 beta_inf -0.19 xa 3.7' D 1.818 M 7.19e+04  gdsai +0.000  28 s
+  mu_d = 1.0000: lnL -156633.98  starts [-2.82 -0.   -0.    0.   -2.82]  beta0 -0.16 beta_inf +0.39 xa 25.4' D 1.812 M 6.98e+04  gdsai -0.058  24 s
+  mu_d = 1.5000: lnL -156640.05  starts [-0. -0. -0. -0.  0.]  beta0 -0.17 beta_inf +0.45 xa 24.0' D 1.817 M 6.73e+04  gdsai -0.002  14 s
+mu_d: best 0.4, 95% upper limit 0.7272; truth {'bh': 0.0, 'mu_d': 0.3, 'a_d': 30.0, 'seed': 20222, 's_hst_true': 0.9928114088167452, 'ra': 3.0, 'alpha': -2.0}; total 331 s
