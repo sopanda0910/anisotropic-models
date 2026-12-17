@@ -288,7 +288,23 @@ You suggested Vitral et al. (2022, MNRAS; arXiv:2202.01599). Following it, I mov
 
 - **Calibration on fake clusters.** Every one of 33 fake clusters (11 each at 0, 0.5 and 1%) has its limit above the true mass. Mean biases are below 0.1%. Fakes without a BH gain 0–1.3 in ln L from one.
 - **M4.** Best 1.25% of M_*, 95% limit 1.63%, gain 7.1. Keeping only stars inside 15′ gives the same: 1.25%, 1.61%.
-- **MCMC.** With flat priors: μ = 1.03% (+0.28/−0.29), 95% upper limit 1.51%. With M_* = 7.6 × 10⁴ M☉ that is **790 ± 220 M☉, below 1150 M☉ at 95%**, and γ_c = 1.07 (0.83–1.40).
+- **MCMC.** With flat priors: μ = 1.03% (+0.28/−0.29), 95% upper limit 1.51%. With M_* = 7.6 × 10⁴ M☉ that is **790 ± 220 M☉, below 1150 M☉ at 95%**, and γ_c = 1.07 (0.83–1.40). The full posterior is in the table below.
+
+| Parameter | Median and 68% interval |
+|---|---|
+| BH mass μ | 1.03% (0.74–1.31%) of M_*; 95% upper 1.51%; 2.5% quantile 0.40% |
+| BH mass | ≈ 790 (570–1000) M☉; 95% upper ≈ 1150 M☉ |
+| M_* | 7.6 × 10⁴ M☉ (7.35–7.9 × 10⁴) |
+| D | 1.805 kpc (1.78–1.83; prior 1.85 ± 0.037) |
+| β₀ (centre) | 0.00 (−0.05 to +0.07) |
+| β∞ (outside) | −0.79 (−1.44 to −0.52) |
+| anisotropy radius | 17′ (11–42′) |
+| cusp slope γ_c | 1.07 (0.83–1.40) |
+| cusp radius k, in GM_•/σ₀² | 0.85 (0.59–1.38) |
+
+The run used emcee with 48 walkers and 5000 steps, keeping the last 3333. Acceptance was 0.19 and autocorrelation times 230–310 steps, so the kept chain is 11–14 autocorrelation times: enough for medians and the 95% quantile, while a longer chain would firm up the tails.
+
+The MCMC median lies below the profile's best (1.25%) because the cusp parameters have more room at smaller μ. Before the stellar cusp was added, the MCMC gave 1.26% (+0.34/−0.31) with a 95% limit of 1.82%.
 
 **Black hole or remnants?** The data need about 1% of M_* of extra central mass but cannot say what it is (Figure 13a).
 
