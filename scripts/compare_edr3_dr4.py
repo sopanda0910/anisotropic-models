@@ -372,7 +372,7 @@ def figures(p, P, Ps, prof_full, vb, dR_, dG_, dD_):
         ax.set_ylabel(lab)
         deco(ax)
     axs[0].legend(fontsize=8)
-    axs[0].set_title("47 Tuc: proper-motion dispersions of the same stars in Gaia DR3 and DR4")
+    axs[0].set_title("47 Tuc: proper-motion dispersions of the same stars in Gaia DR3 and DR4", fontsize=10)
     ax = axs[2]
     ax.errorbar(P.R / dx, P.ratio_dr3, P.e_ratio_dr3, fmt="o", ms=5, color=C["dr3"], label="DR3, matched stars")
     ax.errorbar(P.R * dx, P.ratio_dr4, P.e_ratio_dr4, fmt="o", ms=5, color=C["dr4"], label="DR4, matched stars")

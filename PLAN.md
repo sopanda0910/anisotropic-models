@@ -1156,3 +1156,13 @@ Logs M4_fixed_rho_{check,errors,joint}.log (truthtest: printed only, numbers bel
   at 1% goes 0, −2.7, −5.2, −2.0, −1.0: a valley, so a second solution near the truth was not searched. In M4 the predicted gains are wrong (10.2 against 3.4 at 0.75%).
 * 20003 is also an unlucky draw: counts alone put the true rho 5.8 in ln L below the best (p about 4% for 5 parameters).
 * So M4's 0.85% (or 0.91%) is NOT a 95% limit yet. Needed: full joint maximum over rho, alpha, v0, d from several starts, then the same three clusters, then the full set.
+
+### 2026-12-16 — 47 Tuc profile checks rerun with the current code
+
+Rerun of `scripts/multimass_check.py` and `scripts/rotation_anisotropy_check.py` (NGC104) to redraw their figures;
+the stored tables were older than the code. They replace the numbers of the two entries above on these checks.
+* Multi-mass: chi2 changes by up to 4%, because white dwarfs below 0.5 Msun are now included (~3% of the mass).
+  Best multi-mass 1969 (W0=6, i=50) against single-mass 1153 (W0=8.5, i=50); distances move by <= 0.005 kpc.
+* Rotating families: 27 of 276 fits improve, all in "CL tangential + tanh" and "King + tanh"; in the old table their
+  scale radius was stuck at the same value whatever the inclination. Best CL tangential 4561 -> 3247. The best fits
+  of the other families, and the order of the families, are unchanged (King + tanh 1024, differential + CL radial 1114).
